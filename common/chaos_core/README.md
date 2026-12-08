@@ -28,10 +28,12 @@ for the reference consumer.
   share: a model supplies its derivative, outputs and escape test
 - `include/chaos_core/Registry.h` / `src/Registry.cpp` — `algos[]` and `N_ALGOS`
   (twelve), the shipping set in panel order, in banks of `kBankSize` (six)
-- `include/chaos_core/Candidates.h` / `src/Candidates.cpp` — measured models in
-  reserve for a later bank; host tools only (below)
+- `include/chaos_core/Candidates.h` / `src/Candidates.cpp` — measured models not
+  yet in the registry: three in reserve and the twelve candidates for Secret's
+  second twelve; host tools only (below)
 - `tools/characterise.cpp`: bounds, cost and level gains (below)
-- `tools/periodmap.cpp`: where on the CHAOS × CHAR plane the attractor is periodic
+- `tools/periodmap.cpp`: where on the CHAOS × CHAR plane the attractor is periodic,
+  chaotic, silent, or outside its bounded range (`x`: the guard re-seeded it)
 - `tools/pitchmap.cpp`: natural frequency and jitter per point; `--emit` writes
   `PitchTables.h`
 - `tools/tametest.cpp`: plays notes through `setPitch()` and measures them,
@@ -335,12 +337,25 @@ g++ -O2 -std=c++17 -DCHAOS_CANDIDATES -I common/chaos_core/include -I common/cha
   their tables, written separately so the firmware's `PitchTables.h` is never
   touched.
 - `tametest <index>`: TAME 1 must be periodic and in tune.
-- `audition <dir>`: one WAV per candidate: CHAOS, CHAR and TAME sweeps and an
-  arpeggio, free and tamed.
+- `audition <dir> [first model]`: one WAV per model from bank 2 on: CHAOS, CHAR
+  and TAME sweeps and an arpeggio, free and tamed. `audition <dir> 12` renders
+  the reserve and the second twelve's candidates only.
 
 Bank 2 was chosen from nine candidates on 2026-10-01 and promoted into the
 registry (`Bank2.h`, models 6–11). The three in reserve are models 12–14 in the
 tools: Rikitake, Shimizu–Morioka and Genesio–Tesi.
+
+Models 15–26 are the candidates for Secret's second twelve (2026-12-08), for a
+firmware with twelve models on B1 (pitched) and twelve on B2 (wild): Arneodo,
+Sprott jerk, Ueda, Sprott K, Sprott G, Halvorsen, Thomas, Dadras,
+Rabinovich–Fabrikant, Aizawa, Sprott P and Sprott H. Nine slots are open, and
+the choice is by ear. Their measurements, and the two that were dropped, are in
+[`docs/SECRET.md`](../../docs/SECRET.md), section 3.
+
+Give a candidate two real parameters. Rescaling x, y, z and time absorbs four
+coefficients, so a five-term flow has only one parameter and a six-term flow
+two; a knob on an absorbed coefficient changes level and speed and nothing else,
+and its rows in `periodmap` come out identical.
 
 ## Adding an algorithm
 

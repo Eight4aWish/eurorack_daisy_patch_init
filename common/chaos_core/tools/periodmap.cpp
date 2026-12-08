@@ -15,6 +15,10 @@
 // window is a period-doubling cascade, so period-2 and period-4 would read as
 // noise. Counting clusters finds the whole cascade.
 //
+// An 'x' means the trajectory left its attractor and the divergence guard
+// re-seeded it: the point is outside the bounded range (added 2026-12-08, to set
+// the ranges of the second twelve's candidates).
+//
 // A '!' means no local maxima were found at all: the trajectory settled to a
 // fixed point. That is silence, not chaos, and not a guard trip -- Lorenz does it
 // below the chaos onset near rho = 24.74, and at sigma below ~3.5.
@@ -50,7 +54,7 @@ constexpr long kWarm = 300000, kRun = 2500000;
 constexpr size_t kMaxima = 200, kTail = 60;
 
 // -1 = fixed point (silent) or non-finite; otherwise the period order.
-int periodOrder(ChaosBase* a, float chaos, float charV) {
+int periodOrderRaw(ChaosBase* a, float chaos, float charV) {
     a->init();
     a->setParams(chaos, a->dtBase, charV);
     for (long i = 0; i < kWarm; i++) {
@@ -84,6 +88,13 @@ int periodOrder(ChaosBase* a, float chaos, float charV) {
     return (int)clusters.size();
 }
 
+// As periodOrderRaw, but -2 if the divergence guard re-seeded it on the way.
+int periodOrder(ChaosBase* a, float chaos, float charV) {
+    const uint32_t before = a->guardTrips;
+    const int n = periodOrderRaw(a, chaos, charV);
+    return (a->guardTrips != before) ? -2 : n;
+}
+
 float lerp(float a, float b, int i, int n) {
     return (n <= 1) ? a : a + (b - a) * (float)i / (float)(n - 1);
 }
@@ -104,7 +115,7 @@ int main(int argc, char** argv) {
     const float hHi = (argc > 5) ? (float)std::atof(argv[5]) : a->charMax;
 
     std::printf("%s — period order at dtBase = %g\n", a->name, a->dtBase);
-    std::printf("digit = period-n (PITCHED), '.' = chaotic, '!' = fixed point (silent)\n");
+    std::printf("digit = period-n (PITCHED), '.' = chaotic, '!' = fixed point (silent), 'x' = escaped (re-seeded)\n");
     std::printf("CHAOS (%s) %g..%g down, CHAR (%s) %g..%g across%s\n\n",
                 a->chaosLabel, cLo, cHi, a->charLabel, hLo, hHi,
                 (argc > 2) ? "  [range overridden]" : "  [declared range]");
@@ -113,19 +124,20 @@ int main(int argc, char** argv) {
     for (int j = 0; j < kCols; j++) std::printf("%5.2f", lerp(hLo, hHi, j, kCols));
     std::printf("\n");
 
-    int pitched = 0, silent = 0;
+    int pitched = 0, silent = 0, escapedN = 0;
     for (int i = 0; i < kRows; i++) {
         const float chaos = lerp(cLo, cHi, i, kRows);
         std::printf("  %7.2f ", chaos);
         for (int j = 0; j < kCols; j++) {
             const int n = periodOrder(a, chaos, lerp(hLo, hHi, j, kCols));
-            if (n < 0)       { std::printf("    !"); silent++; }
+            if (n == -2)     { std::printf("    x"); escapedN++; }
+            else if (n < 0)  { std::printf("    !"); silent++; }
             else if (n <= 8) { std::printf("    %d", n); pitched++; }
             else               std::printf("    .");
         }
         std::printf("\n");
     }
-    std::printf("\n  %d of %d points pitched, %d silent (fixed point)\n",
-                pitched, kRows * kCols, silent);
+    std::printf("\n  %d of %d points pitched, %d silent (fixed point), %d escaped\n",
+                pitched, kRows * kCols, silent, escapedN);
     return 0;
 }

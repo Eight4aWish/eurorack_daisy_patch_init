@@ -525,7 +525,8 @@ First by David's design: B1 short press steps, long press switches between the b
 and patch levels, B1's top LED shows the bank and its bottom LED the patch, in one
 sequence of six colours. It was built and flashed, and dropped the same day once
 played: B1 stays one list of twelve, and more models come as another **volume** of
-twelve, a separate firmware, rather than as banks.* The first idea, kept for the
+twelve, a separate firmware, rather than as banks. The volumes went in turn on
+2026-12-08: twelve models on each of B1 and B2 (below).* The first idea, kept for the
 record: in
 bank-select mode each ring can show one model of the bank in its colour, and B1's
 colour coding carries straight over. Each bank is balanced between FORCE and SYNC
@@ -561,10 +562,87 @@ membrane rests near −0.93 and the output DC blocker pushed its spikes past ful
 scale.
 
 **On the module, 2026-10-01: one list of twelve.** Bank 2 follows bank 1 on B1,
-twelve colours on both of its LEDs. (Still so: a third set of models becomes a
-second volume, not a bank.) The
+twelve colours on both of its LEDs. (More models were to come as a second
+volume; since 2026-12-08 they go on B2, below.) The
 six moved from `Candidates.h` into the registry (`Bank2.h`, sharing `OdeModel.h`'s
 stepper, tables in `PitchTablesBank2.h`), and the reserve three stayed behind.
+
+### Twenty-four on two buttons: B1 pitched, B2 wild (2026-12-08)
+
+David's design, in place of volumes: one firmware, twenty-four models. **B1 steps
+through twelve that hold a pitch, B2 through twelve that don't**, and whichever
+button was pressed last owns the voice. Agreed with it:
+
+- Each button keeps its place in its own twelve. The first press of the other
+  button switches to that button's model without stepping; further presses step.
+- The active button is lit in its model's colour and the other is dark. Both
+  lists use the same twelve colours.
+- B2 was free: it has had no job since SYNC went on 2026-10-09.
+
+This is not the banks dropped on 2026-10-09. Those were two levels on B1, with a
+long press between them; here B1 is still one flat list.
+
+**Secret (Teensy) gets the same models**, with a different way to choose them
+(David, 2026-12-08). To design: it has a screen and one button.
+
+The split, with what exists today:
+
+| | B1: pitched (coherent and forced) | B2: wild (lobe switching, bursting) |
+| --- | --- | --- |
+| Shipping in v1.1.0 | Rössler, Coupled Rössler, Van der Pol, Duffing, Pendulum, Brusselator, Colpitts, Moore–Spiegel | Lorenz, Chua, Lorenz–Lü–Chen, Hindmarsh–Rose |
+| In reserve since 2026-10-01 | Genesio–Tesi | Shimizu–Morioka, Rikitake |
+| Open | 3 | 6 |
+
+So B1's order changes from v1.1.0's: four of its twelve move to B2.
+
+**Twelve candidates for the nine open slots**, written into `Candidates.h` (host
+tools only), each with its range set from `periodmap`, levels from
+`characterise`, a pitch table, a TAME gain from a sweep of gains and variables,
+and a pass from `tametest`. "Free clarity" is the McLeod clarity (1 is exactly
+periodic) of the untamed voice at the model's chaotic spot, at 110 and 220 Hz:
+the measure of which bank a model belongs in. For scale, the shipping models run
+from Duffing's 0.40 to Coupled Rössler's 0.86.
+
+| Model | Equations; CHAOS / CHAR | Free clarity | TAME | Cost | Notes |
+| --- | --- | --- | --- | --- | --- |
+| **Sprott K** | dx = xy − z, dy = x − by, dz = x + az; a 0.18–0.38 / b 0.6–1.3 | 0.87 | through z, 1% control | P | A period 1-2-4 cascade into chaos as a rises. For B1 |
+| **Sprott jerk** | x‴ = −Ax″ − Bx′ + \|x\| − 1; A 0.80–0.56 (reversed) / B 1.0–1.12 | 0.81 | through x, 1% | P | The simplest chaotic circuit's equation. Period doubling as A falls; B moves where it happens. For B1 |
+| **Ueda** | x″ + kx′ + x³ = B cos t; B 2–13 / k 0.02–0.3 | 0.70 | through x, under 1% | T (`cos`) | Duffing with no linear spring; pitch is the drive's. Chaos between B 6 and 12. For B1 |
+| **Aizawa** | the Langford torus; c 0.48–1.0 / d (the spin) 1–6 | 0.71 | through x, under 1% | P | Two rates at once, the spin and the slow cycle through the tube. Either bank |
+| **Rabinovich–Fabrikant** | dx = y(z − 1 + x²) + γx, dy = x(3z + 1 − x²) + γy, dz = −2z(α + xy); γ 0.4–0.78 / α 1.02–1.2 | 0.73 | through y, 13% | P | Bounded only in a strip; the published point (γ 0.87, α 1.1) escapes in single precision. A stutter corner at high γ, low α, which moves with pitch. Either bank |
+| **Thomas** | dx = sin y − bx, cyclic, with z's damping scaled by c; b 0.28–0.08 (reversed) / c 0.5–1.4 | 0.80 at b 0.19 | free | T (three `sin`) | A limit cycle, then chaos, then at low b a walk through a lattice of cells. The costliest per step. Either bank |
+| **Halvorsen** | dx = −ax − 4y − cz − y², cyclic; a 2.4–1.35 (reversed) / c 3.2–5.6 | 0.60 | through x, 20% | P | Three-fold symmetric. For B2 |
+| **Sprott P** | dx = ay + z, dy = −x + y², dz = x + by; a 3.0–2.63 (reversed) / b 0.82–1.0 | 0.34–0.52 | through x, 26% | P | Period 1 over most of the plane, chaos only at the end of CHAOS with CHAR up. For B2 |
+| **Sprott G** | dx = ax + z, dy = xz − by, dz = −x + y; a 0.2–0.43 / b 0.7–1.9 | 0.30 | through x, 6% | P | The widest change under TAME: 0.30 to 1.00. For B2 |
+| **Dadras** | dx = y − ax + 2.7yz, dy = cy − xz + z, dz = 2xy − 9z; c 1.2–2.8 / a 1.5–5 | 0.17 | through y, 17% at the spot; 0.15 → 0.42 over the range | P | Chaos over the upper two thirds of CHAOS. For B2 |
+| **Arneodo** | x‴ = −x″ − bx′ + ax − x³; a 3.0–5.4 / b 3.3–4.5 | 0.16 | free | P | Expected to be a clean spiral; it is a double scroll that switches lobes. For B2 |
+| **Sprott H** | dx = −y + z², dy = x + ay, dz = x − bz; a 0.24–0.5 / b 0.8–1.5 | 0.13 | free | P | Loud with both knobs at the top. For B2 |
+
+What the measuring changed:
+
+- **The classes in the catalogue above were expectations, and three were wrong.**
+  Arneodo is wild, not coherent. Aizawa, Thomas and Rabinovich–Fabrikant hold a
+  pitch about as well as Rössler does.
+- **A second knob has to be a real parameter.** Rescaling x, y, z and time absorbs
+  four coefficients, so a five-term flow has one parameter and a six-term flow two.
+  A knob on an absorbed coefficient changes level and speed and nothing else: its
+  rows in `periodmap` come out identical. Found on Sprott O and Sprott G, and on
+  Halvorsen, whose usual a and b are one parameter (the map depends on a / b
+  alone); its CHAR is now the split between its two couplings.
+- **Dropped before audition:** Sprott D (five terms, so one parameter) and Sprott O
+  (its chaos is a sliver on the edge of escape). Sprott G and Sprott P took their
+  places.
+- `periodmap` now marks a point where the divergence guard re-seeded with `x`,
+  which is what the ranges were set from.
+
+**Auditions**: `tools/audition.cpp <dir> 12` renders the three in reserve and the
+twelve candidates, files `13_rikitake.wav` to `27_sprott_h.wav`. All fifteen have
+signal in every section; two reach full scale, Arneodo once where section 3
+starts and Sprott H at the end of its CHAR sweep.
+
+**Not done yet:** choosing by ear; promoting the nine into the registry; step caps
+on the board (`make BENCH=1`: the candidates carry the P-class default, not a
+measurement); B2 in `secret.cpp`; the Teensy's selector.
 
 ### Step caps, measured on the board (2026-10-01)
 
@@ -658,6 +736,10 @@ the Teensy's OLED phase plot, and at a much larger size.
 5. **A series of firmwares, not one.** See below. The next banks need engine
    code the ODE flows don't (delay lines, discrete maps, audio-in forcing), so
    each family can be its own firmware on the shared platform layer.
+   **The ODE flows grow inside Secret first** (2026-12-08): twelve on B1, twelve
+   on B2, nine of them new (section 3). Twelve candidates are measured and
+   rendered; next is David's choice by ear, then promotion, step caps on the
+   board, B2 in `secret.cpp`, and the same models on Secret (Teensy).
 6. Constant-rate oversampling and decimation (V2 doc), then FREEZE, EXT DRIVE and
    the LED state display.
 
