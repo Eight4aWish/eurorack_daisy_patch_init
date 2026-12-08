@@ -13,28 +13,13 @@
 
 namespace chaos_core {
 
-    CandRikitake        candRikitake;
-    CandShimizuMorioka  candShimizuMorioka;
-    CandGenesioTesi     candGenesioTesi;
-    // The second twelve's candidates (2026-12-08), models 15-26 in the tools.
-    CandArneodo             candArneodo;
+    // Models 24-26 in the tools, after the twenty-four that ship.
     CandSprottJerk          candSprottJerk;
-    CandUeda                candUeda;
-    CandSprottK             candSprottK;
-    CandSprottG             candSprottG;
     CandHalvorsen           candHalvorsen;
-    CandThomas              candThomas;
-    CandDadras              candDadras;
     CandRabinovichFabrikant candRabinovichFabrikant;
-    CandAizawa              candAizawa;
-    CandSprottP             candSprottP;
-    CandSprottH             candSprottH;
 
     ChaosBase* candidates[N_CANDIDATES] = {
-        &candRikitake, &candShimizuMorioka, &candGenesioTesi,
-        &candArneodo, &candSprottJerk, &candUeda, &candSprottK, &candSprottG,
-        &candHalvorsen, &candThomas, &candDadras, &candRabinovichFabrikant,
-        &candAizawa, &candSprottP, &candSprottH,
+        &candSprottJerk, &candHalvorsen, &candRabinovichFabrikant,
     };
 
 #ifdef CHAOS_HAVE_CANDIDATE_TABLES
@@ -42,21 +27,9 @@ namespace chaos_core {
     // constructed before this object in the same translation unit.
     static struct BindTables {
         BindTables() {
-            candRikitake.pitchGrid       = &kPitchGrid_RIKITAKE;
-            candShimizuMorioka.pitchGrid = &kPitchGrid_SHIMIZU_MORIOKA;
-            candGenesioTesi.pitchGrid    = &kPitchGrid_GENESIO_TESI;
-            candArneodo.pitchGrid             = &kPitchGrid_ARNEODO;
             candSprottJerk.pitchGrid          = &kPitchGrid_SPROTT_JERK;
-            candUeda.pitchGrid                = &kPitchGrid_UEDA;
-            candSprottK.pitchGrid             = &kPitchGrid_SPROTT_K;
-            candSprottG.pitchGrid             = &kPitchGrid_SPROTT_G;
             candHalvorsen.pitchGrid           = &kPitchGrid_HALVORSEN;
-            candThomas.pitchGrid              = &kPitchGrid_THOMAS;
-            candDadras.pitchGrid              = &kPitchGrid_DADRAS;
             candRabinovichFabrikant.pitchGrid = &kPitchGrid_RABINOVICH_FABRIKANT;
-            candAizawa.pitchGrid              = &kPitchGrid_AIZAWA;
-            candSprottP.pitchGrid             = &kPitchGrid_SPROTT_P;
-            candSprottH.pitchGrid             = &kPitchGrid_SPROTT_H;
         }
     } bindTables_;
 #endif

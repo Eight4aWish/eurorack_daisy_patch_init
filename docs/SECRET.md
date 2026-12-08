@@ -640,9 +640,98 @@ twelve candidates, files `13_rikitake.wav` to `27_sprott_h.wav`. All fifteen hav
 signal in every section; two reach full scale, Arneodo once where section 3
 starts and Sprott H at the end of its CHAR sweep.
 
-**Not done yet:** choosing by ear; promoting the nine into the registry; step caps
-on the board (`make BENCH=1`: the candidates carry the P-class default, not a
-measurement); B2 in `secret.cpp`; the Teensy's selector.
+**Chosen by ear (David, 2026-12-08)**, from the fifteen files: four for B1, eight
+for B2, three left out. That filled every open place exactly.
+
+- **For B1:** Sprott K, Ueda, Thomas, Aizawa.
+- **For B2:** Genesio–Tesi, Sprott P, Sprott G, Shimizu–Morioka, Rikitake,
+  Arneodo, Dadras, Sprott H. Genesio–Tesi was marked for B1 in the table above
+  and went to B2 by ear.
+- **Left out**, and kept in `Candidates.h` as the reserve: Sprott jerk,
+  Halvorsen, Rabinovich–Fabrikant.
+
+**The two lists, as built.** A slot is a colour, the same twelve on both buttons,
+and the first twelve models keep the slot and colour they had in v1.1.0,
+whichever button they are on now. The new ones fill the gaps.
+
+| Slot | Colour | B1: pitched | B2: wild |
+| --- | --- | --- | --- |
+| 1 | orange | Rössler | *Genesio–Tesi* |
+| 2 | yellow | Van der Pol | *Sprott P* |
+| 3 | blue | *Sprott K* | Lorenz |
+| 4 | magenta | *Ueda* | Chua |
+| 5 | green | Duffing | *Sprott G* |
+| 6 | white | Coupled Rössler | *Shimizu–Morioka* |
+| 7 | red | Driven pendulum | *Rikitake* |
+| 8 | cyan | *Aizawa* | Lorenz–Lü–Chen |
+| 9 | violet | Moore–Spiegel | *Arneodo* |
+| 10 | lime | Forced Brusselator | *Dadras* |
+| 11 | pink | Chaotic Colpitts | *Sprott H* |
+| 12 | teal | *Thomas* | Hindmarsh–Rose |
+
+The order is one table, `kPanel` in `Registry.h`, so it is cheap to change.
+
+**Promoted the same day.** The twelve moved from `Candidates.h` into
+`SecondTwelve.h`, with their tables in `PitchTablesSecondTwelve.h`
+(`pitchmap --emit-second`; regenerated after the move and identical, value for
+value, to the tables they were auditioned with). `N_ALGOS` is 24. A model's index
+in `algos[]` is its identity and never changes: 0–11 are the first twelve as
+before, 12–23 the second twelve (Rikitake, Shimizu–Morioka, Genesio–Tesi,
+Arneodo, Ueda, Sprott K, Sprott G, Thomas, Dadras, Aizawa, Sprott P, Sprott H),
+and the tools' candidates follow at 24–26. The panel order is `kPanel`, apart
+from that. So the audition files' numbers, written before the promotion, are not
+today's indices. `tametest` passes on all twenty-seven.
+
+**TAME on the three that came from the reserve.** They had no gain when they
+were auditioned. Swept the same way as the others: Genesio–Tesi locks through y
+at gain 0.1 (clarity 0.58 → 1.00 at its spot, within 2 cents of the note across
+its range), and has it. Rikitake and Shimizu–Morioka each lock at their one
+published point and not across their range (Rikitake settles two octaves from
+the note; Shimizu–Morioka stays at 0.40–0.48), so TAME leaves them free, as it
+does Lorenz. Five of B2's twelve are free that way: Lorenz, Chua,
+Lorenz–Lü–Chen, Rikitake and Shimizu–Morioka, with Arneodo and Sprott H a sixth
+and seventh; on B1 only Thomas.
+
+**Secret 1.2.0-dev has both buttons** (`daisy_chaos/src/secret.cpp`): B1 and B2
+are each a twelve-way selector with a tap handler, the handler switching lists on
+the first press and stepping after it, and a render hook darkens the button that
+is not playing. **Flashed to David's module on 2026-12-08**: it boots, reports
+1.2.0-dev over HostLink and starts on Rössler on B1. The buttons and the twelve
+new models have not been played on it yet.
+
+**Step caps of the second twelve, measured on the board the same day**
+(`make BENCH=1`, 480 MHz), the way the first twelve's were: each set so its worst
+block, at the cap, takes about 65% of its time. A second run at the new caps
+read 60–65% for all twelve, and 52–66% for the first twelve, unchanged. The
+models on the shared `OdeModel` stepper cost about 400–490 cycles a step against
+250–280 for the first six's hand-written ones.
+
+| Model | Cycles per step | Cap (steps/s) | Top pitch, mid settings |
+| --- | ---: | ---: | ---: |
+| Rikitake | ~400 | 730,000 | ~1.0 kHz |
+| Shimizu–Morioka | ~383 | 770,000 | ~1.6 kHz |
+| Genesio–Tesi | ~430 | 550,000 | ~4.6 kHz |
+| Arneodo | ~401 | 730,000 | ~3.7 kHz |
+| Ueda | ~923 (`cos`) | 290,000 | ~2.3 kHz |
+| Sprott K | ~416 | 580,000 | ~4.2 kHz |
+| Sprott G | ~394 | 600,000 | ~4.7 kHz |
+| Thomas | ~1980 (three `sin`) | 140,000 | **~560 Hz** |
+| Dadras | ~459 | 530,000 | **~510 Hz** |
+| Aizawa | ~488 | 500,000 | ~5.6 kHz |
+| Sprott P | ~388 | 600,000 | ~6.1 kHz |
+| Sprott H | ~382 | 770,000 | ~2.6 kHz |
+
+Top pitch is from each model's own pitch table, at the median cell of its
+CHAOS × CHAR grid; above it a note plateaus. Two top out inside the playing
+range, as four of the first twelve do. Dadras takes small steps (0.005) and is
+slowest where it barely turns: about 80 Hz at its slowest cell. Thomas is the
+costliest step of the twenty-four, three sines a stage, and it is on the pitched
+button: about 240 Hz at its slowest cell. A polynomial sine would cut its step
+to perhaps 800 cycles and lift its top to about 1.4 kHz, at a small change to
+the model David auditioned. Not done; his call.
+
+**Not done yet:** playing it; the Teensy's selector and its copy of the second
+twelve; the release (version, page, faceplate lettering for B2).
 
 ### Step caps, measured on the board (2026-10-01)
 
@@ -737,9 +826,9 @@ the Teensy's OLED phase plot, and at a much larger size.
    code the ODE flows don't (delay lines, discrete maps, audio-in forcing), so
    each family can be its own firmware on the shared platform layer.
    **The ODE flows grow inside Secret first** (2026-12-08): twelve on B1, twelve
-   on B2, nine of them new (section 3). Twelve candidates are measured and
-   rendered; next is David's choice by ear, then promotion, step caps on the
-   board, B2 in `secret.cpp`, and the same models on Secret (Teensy).
+   on B2, twelve of them new (section 3). Chosen by ear and promoted on
+   2026-12-08, with step caps measured on the board, and 1.2.0-dev is on David's
+   module; next is playing it, then the same models on Secret (Teensy).
 6. Constant-rate oversampling and decimation (V2 doc), then FREEZE, EXT DRIVE and
    the LED state display.
 

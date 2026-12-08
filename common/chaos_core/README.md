@@ -24,13 +24,16 @@ for the reference consumer.
   written out per `stepSample()`
 - `include/chaos_core/Bank2.h` — bank 2, six more (2026-10-01); tables in
   `PitchTablesBank2.h`, **generated** by `pitchmap --emit-bank2`
-- `include/chaos_core/OdeModel.h` — the RK4 stepper bank 2 and the candidates
-  share: a model supplies its derivative, outputs and escape test
+- `include/chaos_core/SecondTwelve.h` — twelve more (2026-12-08); tables in
+  `PitchTablesSecondTwelve.h`, **generated** by `pitchmap --emit-second`
+- `include/chaos_core/OdeModel.h` — the RK4 stepper every model after the first
+  six shares: a model supplies its derivative, outputs and escape test
 - `include/chaos_core/Registry.h` / `src/Registry.cpp` — `algos[]` and `N_ALGOS`
-  (twelve), the shipping set in panel order, in banks of `kBankSize` (six)
+  (twenty-four), the shipping set. A model's index is its identity and never
+  changes; new models are appended. The panel's order is a separate table,
+  `kPanel`: two lists of twelve, `LIST_PITCHED` and `LIST_WILD`, one to a button
 - `include/chaos_core/Candidates.h` / `src/Candidates.cpp` — measured models not
-  yet in the registry: three in reserve and the twelve candidates for Secret's
-  second twelve; host tools only (below)
+  in the registry: three in reserve; host tools only (below)
 - `tools/characterise.cpp`: bounds, cost and level gains (below)
 - `tools/periodmap.cpp`: where on the CHAOS × CHAR plane the attractor is periodic,
   chaotic, silent, or outside its bounded range (`x`: the guard re-seeded it)
@@ -314,16 +317,16 @@ on the Alchemy Lab, and nothing at TAME 0 or on a model whose gain is 0.
 
 ## Candidates (host tools only)
 
-`include/chaos_core/Candidates.h` and `src/Candidates.cpp` hold models being
-auditioned for future banks, with their own measured pitch tables in
+`include/chaos_core/Candidates.h` and `src/Candidates.cpp` hold models measured
+and auditioned but not chosen, with their own measured pitch tables in
 `PitchTablesCandidates.h`. The firmware builds `src/Registry.cpp` and nothing
 here, so a candidate never changes what Secret plays until it is promoted.
 They share one RK4 stepper (`OdeModel`): a model supplies only its derivative,
 outputs and escape test.
 
 Every tool takes them when built with `-DCHAOS_CANDIDATES` and
-`src/Candidates.cpp`; indices 0–5 are still the shipping six, and candidates follow
-(`tools/models.h`):
+`src/Candidates.cpp`; indices 0–23 are the shipping models in `algos[]` order, and
+candidates follow from 24 (`tools/models.h`):
 
 ```
 g++ -O2 -std=c++17 -DCHAOS_CANDIDATES -I common/chaos_core/include -I common/chaos_core/tools \
@@ -337,20 +340,23 @@ g++ -O2 -std=c++17 -DCHAOS_CANDIDATES -I common/chaos_core/include -I common/cha
   their tables, written separately so the firmware's `PitchTables.h` is never
   touched.
 - `tametest <index>`: TAME 1 must be periodic and in tune.
-- `audition <dir> [first model]`: one WAV per model from bank 2 on: CHAOS, CHAR
+- `audition <dir> [first model]`: one WAV per model from model 6 on: CHAOS, CHAR
   and TAME sweeps and an arpeggio, free and tamed. `audition <dir> 12` renders
-  the reserve and the second twelve's candidates only.
+  the second twelve and the reserve only, `24` the reserve only.
 
 Bank 2 was chosen from nine candidates on 2026-10-01 and promoted into the
-registry (`Bank2.h`, models 6–11). The three in reserve are models 12–14 in the
-tools: Rikitake, Shimizu–Morioka and Genesio–Tesi.
+registry (`Bank2.h`, models 6–11), leaving Rikitake, Shimizu–Morioka and
+Genesio–Tesi in reserve.
 
-Models 15–26 are the candidates for Secret's second twelve (2026-12-08), for a
-firmware with twelve models on B1 (pitched) and twelve on B2 (wild): Arneodo,
-Sprott jerk, Ueda, Sprott K, Sprott G, Halvorsen, Thomas, Dadras,
-Rabinovich–Fabrikant, Aizawa, Sprott P and Sprott H. Nine slots are open, and
-the choice is by ear. Their measurements, and the two that were dropped, are in
-[`docs/SECRET.md`](../../docs/SECRET.md), section 3.
+The second twelve were chosen by ear on 2026-12-08 from those three and twelve
+new candidates, for a Secret with twelve models on B1 (pitched) and twelve on
+B2 (wild), and promoted into the registry (`SecondTwelve.h`, models 12–23):
+Rikitake, Shimizu–Morioka, Genesio–Tesi, Arneodo, Ueda, Sprott K, Sprott G,
+Thomas, Dadras, Aizawa, Sprott P and Sprott H. The three left out are the reserve
+now, models 24–26 in the tools: Sprott jerk, Halvorsen and Rabinovich–Fabrikant.
+The measurements, the two dropped before audition, and the two lists are in
+[`docs/SECRET.md`](../../docs/SECRET.md), section 3. Their step caps were measured on the
+Alchemy Lab the same day, as the first twelve's were.
 
 Give a candidate two real parameters. Rescaling x, y, z and time absorbs four
 coefficients, so a five-term flow has only one parameter and a six-term flow
@@ -359,9 +365,12 @@ and its rows in `periodmap` come out identical.
 
 ## Adding an algorithm
 
-Subclass `ChaosBase` in `Attractors.h`, set the metadata in the constructor
-(including `maxStepsPerSecond`, scaled by the new system's per-step cost), then add
-an instance to `Registry.cpp` and bump `N_ALGOS`. No platform file changes.
+Subclass `OdeModel` (as `SecondTwelve.h` does), set the metadata in the
+constructor (including `maxStepsPerSecond`, scaled by the new system's per-step
+cost), then append an instance to `algos[]` in `Registry.cpp` and bump `N_ALGOS`.
+Append, never insert: an index is a model's identity. Where it appears on a
+panel is `kPanel`'s business, and a platform with names or colours per model
+(Secret's `kModelNames`) needs one more of each.
 
 For TAME it also needs:
 

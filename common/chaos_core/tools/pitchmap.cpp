@@ -100,8 +100,9 @@ float lerp(float a, float b, int i, int n) {
 
 constexpr int kEmitRows = 17, kEmitCols = 9;
 
-// Write one bank's tables: --emit for bank 1 (PitchTables.h), --emit-bank2 for
-// bank 2 (PitchTablesBank2.h), --emit-candidates for the reserve
+// Write one set's tables: --emit for models 0-5 (PitchTables.h), --emit-bank2
+// for 6-11 (PitchTablesBank2.h), --emit-second for the second twelve, 12-23
+// (PitchTablesSecondTwelve.h), --emit-candidates for the reserve
 // (PitchTablesCandidates.h). Separate files, so regenerating one never touches
 // another. That matters: the chaotic cells differ in the last digits between
 // machines, so a full regeneration on another host would quietly move bank 1.
@@ -170,6 +171,8 @@ int main(int argc, char** argv) {
     if (argc > 1 && std::strcmp(argv[1], "--emit") == 0) return emit(0, kBankSize, "--emit");
     if (argc > 1 && std::strcmp(argv[1], "--emit-bank2") == 0)
         return emit(kBankSize, 2 * kBankSize, "--emit-bank2");
+    if (argc > 1 && std::strcmp(argv[1], "--emit-second") == 0)
+        return emit(2 * kBankSize, N_ALGOS, "--emit-second");
 #ifdef CHAOS_CANDIDATES
     if (argc > 1 && std::strcmp(argv[1], "--emit-candidates") == 0)
         return emit(N_ALGOS, nModels(), "--emit-candidates");

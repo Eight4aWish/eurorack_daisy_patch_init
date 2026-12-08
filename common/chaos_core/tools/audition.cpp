@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 David Baghurst
 //
-// chaos_core auditions — one WAV per model, so a bank's slots can be chosen
-// by ear before any of them goes near the module. Renders bank 2, the three in
-// reserve (bank 2 was chosen from those nine on 2026-10-01) and the twelve
-// candidates for the second twelve (2026-12-08). Host build.
+// chaos_core auditions — one WAV per model, so a set's places can be chosen
+// by ear before any of them goes near the module. Renders models 6 onwards: the
+// second six, the second twelve (chosen from fifteen on 2026-12-08) and the
+// three candidates left in reserve. Host build.
 //
 // Each file is 48 kHz 16-bit stereo (L = X, R = Y, as J9/J10), rendered through
 // Voice::setPitch() with the envelope off (drone), in four
@@ -24,8 +24,9 @@
 //       common/chaos_core/src/Registry.cpp common/chaos_core/src/Candidates.cpp
 //       -o /tmp/audition && /tmp/audition <output directory> [first model]
 //   (one line; split here for readability)
-//   [first model] skips the ones before it: 12 renders the reserve and the new
-//   candidates only, 15 the new candidates only.
+//   [first model] skips the ones before it: 12 renders the second twelve and
+//   the reserve, 24 the reserve only. The files of 2026-12-08 were numbered
+//   before the promotion, so their numbers differ from today's.
 
 #include "models.h"
 #include "chaos_core/Voice.h"
@@ -109,7 +110,7 @@ int main(int argc, char** argv) {
     std::printf("Writing to %s\n", dir.c_str());
 
     // Each model's spot: its best-known chaotic setting. Indices are models.h's:
-    // bank 2 is 6-11, the candidates in reserve 12-14, the second twelve's 15-26.
+    // 6-11 the second six, 12-23 the second twelve, 24-26 the candidates in reserve.
     struct Spot { int model; float chaos, charV; const char* why; };
     const Spot spots[] = {
         {6,  1.15f,  0.667f, "Baker & Gollub: g 1.15, drive 2/3"},
@@ -122,17 +123,17 @@ int main(int argc, char** argv) {
         {13, 0.81f,  0.375f, "Shimizu & Morioka: lambda 0.81, alpha 0.375"},
         {14, 0.44f,  1.1f,   "Genesio & Tesi: a 0.44, b 1.1"},
         {15, 5.0f,   3.5f,   "the double scroll: a 5, b 3.5"},
-        {16, 0.6f,   1.0f,   "Sprott's own: A 0.6, B 1"},
-        {17, 7.5f,   0.05f,  "Ueda's attractor: B 7.5, k 0.05"},
-        {18, 0.3f,   1.0f,   "Sprott's case K: a 0.3, b 1"},
-        {19, 0.4f,   1.0f,   "Sprott's case G: a 0.4, b 1"},
-        {20, 1.4f,   4.0f,   "a 1.4, with the symmetric coupling of 4"},
-        {21, 0.19f,  1.0f,   "just into chaos: b 0.19, symmetric"},
-        {22, 1.7f,   3.0f,   "Dadras & Momeni: c 1.7, a 3"},
-        {23, 0.75f,  1.08f,  "inside the chaotic strip: g 0.75, alpha 1.08"},
-        {24, 0.6f,   3.5f,   "the gallery set: c 0.6, d 3.5"},
-        {25, 2.7f,   1.0f,   "Sprott's case P: a 2.7, b 1"},
-        {26, 0.5f,   1.0f,   "Sprott's case H: a 0.5, b 1"},
+        {16, 7.5f,   0.05f,  "Ueda's attractor: B 7.5, k 0.05"},
+        {17, 0.3f,   1.0f,   "Sprott's case K: a 0.3, b 1"},
+        {18, 0.4f,   1.0f,   "Sprott's case G: a 0.4, b 1"},
+        {19, 0.19f,  1.0f,   "just into chaos: b 0.19, symmetric"},
+        {20, 1.7f,   3.0f,   "Dadras & Momeni: c 1.7, a 3"},
+        {21, 0.6f,   3.5f,   "the gallery set: c 0.6, d 3.5"},
+        {22, 2.7f,   1.0f,   "Sprott's case P: a 2.7, b 1"},
+        {23, 0.5f,   1.0f,   "Sprott's case H: a 0.5, b 1"},
+        {24, 0.6f,   1.0f,   "Sprott's own: A 0.6, B 1"},
+        {25, 1.4f,   4.0f,   "a 1.4, with the symmetric coupling of 4"},
+        {26, 0.75f,  1.08f,  "inside the chaotic strip: g 0.75, alpha 1.08"},
     };
     const float notes[] = {110.0f, 138.59f, 164.81f, 220.0f};
 

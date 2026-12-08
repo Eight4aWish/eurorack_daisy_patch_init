@@ -1,7 +1,8 @@
-// Storage for the algorithm instances and the panel-order table.
+// Storage for the model instances. The panel order is in Registry.h.
 
 #include "chaos_core/Registry.h"
 #include "chaos_core/Bank2.h"
+#include "chaos_core/SecondTwelve.h"
 
 namespace chaos_core {
 
@@ -19,11 +20,28 @@ namespace chaos_core {
     ChaosColpitts        algoColpitts;
     ChaosHindmarshRose   algoHindmarshRose;
 
+    ChaosRikitake        algoRikitake;
+    ChaosShimizuMorioka  algoShimizuMorioka;
+    ChaosGenesioTesi     algoGenesioTesi;
+    ChaosArneodo         algoArneodo;
+    ChaosUeda            algoUeda;
+    ChaosSprottK         algoSprottK;
+    ChaosSprottG         algoSprottG;
+    ChaosThomas          algoThomas;
+    ChaosDadras          algoDadras;
+    ChaosAizawa          algoAizawa;
+    ChaosSprottP         algoSprottP;
+    ChaosSprottH         algoSprottH;
+
     ChaosBase* algos[N_ALGOS] = {
-        &algoRossler, &algoVanDerPol, &algoLorenz,
-        &algoChua, &algoDuffing, &algoCoupledRossler,
-        &algoPendulum, &algoUnified, &algoMooreSpiegel,
-        &algoBrusselator, &algoColpitts, &algoHindmarshRose,
+        &algoRossler, &algoVanDerPol, &algoLorenz,                  //  0  1  2
+        &algoChua, &algoDuffing, &algoCoupledRossler,               //  3  4  5
+        &algoPendulum, &algoUnified, &algoMooreSpiegel,             //  6  7  8
+        &algoBrusselator, &algoColpitts, &algoHindmarshRose,        //  9 10 11
+        &algoRikitake, &algoShimizuMorioka, &algoGenesioTesi,       // 12 13 14
+        &algoArneodo, &algoUeda, &algoSprottK,                      // 15 16 17
+        &algoSprottG, &algoThomas, &algoDadras,                     // 18 19 20
+        &algoAizawa, &algoSprottP, &algoSprottH,                    // 21 22 23
     };
 
 }  // namespace chaos_core

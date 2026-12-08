@@ -1,5 +1,13 @@
 # daisy_chaos: Secret
 
+> **In development: 1.2.0-dev, twenty-four models on two buttons (2026-12-08).**
+> B1 steps through twelve that hold a pitch, B2 through twelve wild ones; twelve of
+> the twenty-four are new, chosen by ear from fifteen measured candidates
+> (`docs/SECRET.md`, section 3). On David's module since that day, with every new
+> model's step cap measured there (`make BENCH=1`: 60–65% of a block at the cap).
+> **The buttons and the new models have not been played yet.** Not released: v1.1.0
+> is still the download. What follows the release notes below describes 1.2.0-dev.
+>
 > **Released: v1.1.0, 2026-10-12.** Tag `secret-v1.1.0`, assets `secret-v1.1.0.bin`
 > and `secret-v1.1.0-NOTICES.txt`; the page is at
 > <https://eight4awish.com/modules/secret/>. Played on David's module before release.
@@ -80,13 +88,14 @@ panel (`docs/TEENSY_CHAOS.md` there).
 | P4 **TAME** | delayed feedback, from none (0) to the model's full gain (1); plus CV on J6 |
 | P5 **AD** | envelope attack + decay |
 | P6 **SR** | envelope sustain + release |
-| B1 | model, twelve in one list (see below) |
-| B2 | no job; kept for a later one (TAME's mode, Auto / Force / Sync, until 2026-10-09) |
+| B1 | the twelve pitched models (see below) |
+| B2 | the twelve wild models (in v1.1.0: no job) |
 | B3 | envelope: Drone (VCA open) or Gated by J4 |
 
-Each button sits between the knobs it belongs with: B2 beside TAME, B3 between AD and SR
-(swapped 2026-10-02; until then B2 was the envelope and B3 the TAME mode). The faceplate
-leaves B2 unlabelled until it has its new job.
+The button that is playing shows its model's colour and the other is dark. Each
+keeps its place: the first press of the dark button comes back to the model it was
+left on, and each press after that steps to its next. B3 sits between AD and SR,
+the knobs it belongs with. The faceplate made for v1.1.0 leaves B2 unlabelled.
 
 | Jack | Job |
 | --- | --- |
@@ -97,20 +106,31 @@ leaves B2 unlabelled until it has its new job.
 | J7 / J8 | X / Y CV out: the raw attractor, for a scope (Tiliqua `xbeam`) |
 | J9 / J10 | audio L (X) / R (Y) |
 
-**B1's twelve models**, in order, by the colour of its LEDs:
+**The twenty-four models**, in order on each button, by the colour of its LEDs.
+The colours are the same twelve on both. *Italics* are new in 1.2.0-dev; the others
+keep the colour they had in v1.1.0, and Lorenz, Chua, Lorenz–Lü–Chen and
+Hindmarsh–Rose have moved from B1 to B2.
 
-| | 1–6 | | 7–12 |
-| --- | --- | --- | --- |
-| orange | Rössler | red | Driven pendulum |
-| yellow | Van der Pol | cyan | Lorenz–Lü–Chen |
-| blue | Lorenz | violet | Moore–Spiegel |
-| magenta | Chua | lime | Forced Brusselator |
-| green | Duffing | pink | Chaotic Colpitts |
-| white | Coupled Rössler | teal | Hindmarsh–Rose |
+| | B1: pitched | B2: wild |
+| --- | --- | --- |
+| orange | Rössler | *Genesio–Tesi* |
+| yellow | Van der Pol | *Sprott P* |
+| blue | *Sprott K* | Lorenz |
+| magenta | *Ueda* | Chua |
+| green | Duffing | *Sprott G* |
+| white | Coupled Rössler | *Shimizu–Morioka* |
+| red | Driven pendulum | *Rikitake* |
+| cyan | *Aizawa* | Lorenz–Lü–Chen |
+| violet | Moore–Spiegel | *Arneodo* |
+| lime | Forced Brusselator | *Dadras* |
+| pink | Chaotic Colpitts | *Sprott H* |
+| teal | *Thomas* | Hindmarsh–Rose |
 
-The second six's colours sit in the hue gaps between the first six's. More models
-will come as another volume of twelve, a separate firmware, not as banks: banks of
-six on B1's two levels were built on 2026-10-09 and dropped the same day.
+**v1.1.0, the released build, has the first twelve on B1** in this order: Rössler,
+Van der Pol, Lorenz, Chua, Duffing, Coupled Rössler, Driven pendulum,
+Lorenz–Lü–Chen, Moore–Spiegel, Forced Brusselator, Chaotic Colpitts,
+Hindmarsh–Rose. Banks of six on B1's two levels were built on 2026-10-09 and
+dropped the same day; a button to each list needs no menu.
 
 **TAME, model by model.** TAME is delayed feedback control (Pyragas, 1992): it
 adds to one equation the difference between a variable now and one note period
@@ -129,6 +149,13 @@ host measurements (`chaos_core/tools/tametest.cpp`, 2026-10-10):
 | Hindmarsh–Rose | subtle: its bursts grow more regular, through its slow current |
 | Van der Pol, Forced Brusselator | periodic already: nothing to tame |
 | Lorenz, Chua, Lorenz–Lü–Chen | none: the feedback only cleans them by forcing, so TAME leaves them free |
+| *Sprott K, Ueda, Aizawa* | rough to clean, with almost no push (1% or less) |
+| *Genesio–Tesi, Sprott G, Sprott P* | rough to clean; Sprott G changes most |
+| *Dadras* | clean at its best-known setting, partly elsewhere |
+| *Thomas, Arneodo, Sprott H, Rikitake, Shimizu–Morioka* | none found across their range, so TAME leaves them free |
+
+The rows in italics are 1.2.0-dev's, from host measurements on 2026-12-08, not yet
+checked by ear on the module.
 
 What each one is, and why it was chosen, is in `docs/SECRET.md`, section 3.
 
@@ -272,8 +299,8 @@ the clicks can be read against what was being played.
 
 In order, so a failure points at one thing:
 
-1. **It boots.** The rings show the six knob positions, and B1's LED is orange
-   (Rössler).
+1. **It boots.** The rings show the six knob positions, B1's LED is orange
+   (Rössler) and B2 is dark.
 2. **Sound.** J9/J10 into the mixer, TUNE at noon (~155 Hz), TAME at 0: Rössler's
    rough, pitched drone.
 3. **TAME.** Turn it up on Rössler: rough, then smoother by halfway, then a clean

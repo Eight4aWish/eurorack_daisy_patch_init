@@ -3,7 +3,7 @@
 //
 // Secret -- a chaotic-attractor oscillator for the Hermetic Modular Alchemy Lab V2.
 //
-// The DSP is common/chaos_core, unchanged: six RK4 attractors in a Voice, played
+// The DSP is common/chaos_core, unchanged: twenty-four RK4 attractors in a Voice, played
 // through Voice::setPitch() so V/Oct plays notes and TAME runs from free chaos to
 // a locked tone (docs/SECRET.md). This file is only the platform layer: panel,
 // jacks, the audio callback, and a load governor.
@@ -19,14 +19,17 @@
 //   P5 AD     envelope attack + decay
 //   P6 SR     envelope sustain + release
 //
-//   B1        model, one of twelve, each in its own colour: Rossler, Van der Pol,
-//             Lorenz, Chua, Duffing, Coupled Rossler, Pendulum, Lorenz-Lu-Chen,
-//             Moore-Spiegel, Brusselator, Colpitts, Hindmarsh-Rose
-//   B2        unused, kept for a later job (TAME's mode button until 2026-10-09)
+//   B1        the twelve pitched models, the ones that hold a note: Rossler,
+//             Van der Pol, Sprott K, Ueda, Duffing, Coupled Rossler, Pendulum,
+//             Aizawa, Moore-Spiegel, Brusselator, Colpitts, Thomas
+//   B2        the twelve wild models, the ones that switch lobes or burst:
+//             Genesio-Tesi, Sprott P, Lorenz, Chua, Sprott G, Shimizu-Morioka,
+//             Rikitake, Lorenz-Lu-Chen, Arneodo, Dadras, Sprott H, Hindmarsh-Rose
 //   B3        envelope: Drone (VCA open) or Gated by J4
-// Each button sits between the knobs it belongs with: B3 between AD and SR, and
-// B2 beside TAME, whose mode it chose. Swapped 2026-10-02, when the panel layout
-// made the old order look wrong.
+// The button that is playing shows its model's colour and the other is dark.
+// Each keeps its place: the first press of the dark one comes back to the model
+// it was on, and each press after that steps to its next. The twelve colours
+// are the same on both, slot for slot.
 //
 //   J3 V/OCT in   J4 GATE in       J5 CHAOS CV in  J6 TAME CV in
 //   J7 X CV out   J8 Y CV out      J9 L (X) audio  J10 R (Y) audio
@@ -113,42 +116,75 @@ static VirtualKnob sustainRelease = VirtualKnob(kPotBottomRight, "SR")
     .Ring(Level({0x80, 0x80, 0x80}));
 
 /* ── Buttons ────────────────────────────────────────────────────────────── */
-static uint8_t s_model = 0, s_env = 0;   // kept in step by Bind()
+// Twenty-four models on two buttons (2026-12-08): B1 the pitched twelve, B2 the
+// wild twelve, in chaos_core's kPanel order. Banks of six on B1's two levels were
+// tried on 2026-10-09 and dropped the same day; a button each needs no menu.
+static uint8_t s_slot[kLists] = {0, 0};   // each button's place, kept in step by Bind()
+static uint8_t s_list = LIST_PITCHED;     // the button that is playing
+static uint8_t s_env  = 0;                // kept in step by Bind()
 
-// One list of twelve. Banks of six on B1's two levels were tried on 2026-10-09 and
-// dropped the same day: more models come as another volume of twelve, not banks.
-static_assert(N_ALGOS == 12, "one name and one colour per model");
-static const char* kModelNames[N_ALGOS] = {
+static_assert(N_ALGOS == 24 && kLists == 2 && kListSize == 12,
+              "one name per model, one colour per slot, one button per list");
+// In algos[] order, which is not the panel's: kPanel maps a button's slot to it.
+static constexpr const char* kModelNames[N_ALGOS] = {
     "Rossler", "Van der Pol", "Lorenz", "Chua", "Duffing", "Coupled Rossler",
     "Pendulum", "Lorenz-Lu-Chen", "Moore-Spiegel", "Brusselator", "Colpitts",
-    "Hindmarsh-Rose"};
-static constexpr LedPanel::Rgb kModelColors[N_ALGOS] = {
-    {0xFF, 0x60, 0x00},   // Rossler          orange
-    {0xFF, 0xFF, 0x40},   // Van der Pol      yellow
-    {0x40, 0x80, 0xFF},   // Lorenz           blue
-    {0xFF, 0x00, 0xC0},   // Chua             magenta
-    {0x00, 0xFF, 0x60},   // Duffing          green
-    {0xFF, 0xFF, 0xFF},   // Coupled Rossler  white
-    {0xFF, 0x00, 0x00},   // Pendulum         red
-    {0x00, 0xD0, 0xFF},   // Lorenz-Lu-Chen   cyan, Lorenz's relative
-    {0x80, 0x00, 0xFF},   // Moore-Spiegel    violet
-    {0xA0, 0xFF, 0x00},   // Brusselator      lime
-    {0xFF, 0x60, 0x90},   // Colpitts         pink
-    {0x00, 0xFF, 0xC0}};  // Hindmarsh-Rose   teal
+    "Hindmarsh-Rose",
+    "Rikitake", "Shimizu-Morioka", "Genesio-Tesi", "Arneodo", "Ueda", "Sprott K",
+    "Sprott G", "Thomas", "Dadras", "Aizawa", "Sprott P", "Sprott H"};
+
+// Each button's twelve labels, built from kPanel so they cannot drift from it.
+struct ListLabels { const char* name[kListSize]; };
+static constexpr ListLabels LabelsOf(uint8_t list) {
+    ListLabels l{};
+    for (uint8_t i = 0; i < kListSize; i++) l.name[i] = kModelNames[kPanel[list][i]];
+    return l;
+}
+static constexpr ListLabels kPitchedNames = LabelsOf(LIST_PITCHED);
+static constexpr ListLabels kWildNames    = LabelsOf(LIST_WILD);
+
+// One colour per slot, the same on both buttons. The first twelve models keep
+// the slot and the colour they had in v1.1.0, whichever button they are on now.
+static constexpr LedPanel::Rgb kSlotColors[kListSize] = {
+    {0xFF, 0x60, 0x00},   // orange   Rossler          Genesio-Tesi
+    {0xFF, 0xFF, 0x40},   // yellow   Van der Pol      Sprott P
+    {0x40, 0x80, 0xFF},   // blue     Sprott K         Lorenz
+    {0xFF, 0x00, 0xC0},   // magenta  Ueda             Chua
+    {0x00, 0xFF, 0x60},   // green    Duffing          Sprott G
+    {0xFF, 0xFF, 0xFF},   // white    Coupled Rossler  Shimizu-Morioka
+    {0xFF, 0x00, 0x00},   // red      Pendulum         Rikitake
+    {0x00, 0xD0, 0xFF},   // cyan     Aizawa           Lorenz-Lu-Chen
+    {0x80, 0x00, 0xFF},   // violet   Moore-Spiegel    Arneodo
+    {0xA0, 0xFF, 0x00},   // lime     Brusselator      Dadras
+    {0xFF, 0x60, 0x90},   // pink     Colpitts         Sprott H
+    {0x00, 0xFF, 0xC0}};  // teal     Thomas           Hindmarsh-Rose
+
+// The model playing: the active button's list, at that button's place.
+static inline uint8_t CurrentModel() {
+    const uint8_t list = s_list < kLists ? s_list : 0;
+    const uint8_t slot = s_slot[list] < kListSize ? s_slot[list] : 0;
+    return kPanel[list][slot];
+}
 
 static const char* kEnvNames[2] = {"Drone", "Gated"};
 static constexpr LedPanel::Rgb kEnvColors[2] = {{0x20, 0x20, 0x20}, {0xFF, 0xA0, 0x20}};
 
-static VirtualButton modelButton = VirtualButton(kButtonB1, "Model")
-    .Ident("model").Selector(kModelNames).Colors(kModelColors).Bind(&s_model);
+// A tap calls TapPitched / TapWild in place of the selector's own cycling, so
+// the first press of the dark button can switch to it without stepping.
+static void TapPitched(void*);
+static void TapWild(void*);
+static VirtualButton pitchedButton = VirtualButton(kButtonB1, "Pitched")
+    .Ident("pitched").Selector(kPitchedNames.name).Colors(kSlotColors)
+    .Tap(TapPitched, "Next pitched model").Bind(&s_slot[LIST_PITCHED]);
+static VirtualButton wildButton = VirtualButton(kButtonB2, "Wild")
+    .Ident("wild").Selector(kWildNames.name).Colors(kSlotColors)
+    .Tap(TapWild, "Next wild model").Bind(&s_slot[LIST_WILD]);
 static VirtualButton envButton = VirtualButton(kButtonB3, "Envelope")
     .Ident("env").Selector(kEnvNames).Colors(kEnvColors).Bind(&s_env);
 
-// B2 has no job: it chose TAME's mode until sync went (2026-10-09), and is kept
-// free for a later one. Left off the page, so it does nothing and stays dark.
 static Page page = Page(0)
     .Knobs(tune, chaos, character, tame, attackDecay, sustainRelease)
-    .Buttons(modelButton, envButton);  // B1, B3
+    .Buttons(pitchedButton, wildButton, envButton);  // B1, B2, B3
 
 /* ── Hardware and engine ────────────────────────────────────────────────── */
 static AlchemyLab         hw;
@@ -157,20 +193,39 @@ static ButtonBank         buttons;
 static Voice              voice;
 static daisy::CpuLoadMeter cpu;
 
+// The first press of the button that is not playing makes it the one that is,
+// on the model it was left at; a press of the playing button steps to its next.
+// SetZone() reaches s_slot through Bind() on the next control frame.
+static void TapList(uint8_t list, const VirtualButton& b)
+{
+    if (s_list != list) { s_list = list; return; }
+    buttons.SetZone(b, static_cast<uint8_t>((buttons.ZoneOf(b) + 1u) % kListSize));
+}
+static void TapPitched(void*) { TapList(LIST_PITCHED, pitchedButton); }
+static void TapWild(void*)    { TapList(LIST_WILD, wildButton); }
+
+// After the SDK has painted both buttons in their models' colours: the one that
+// is not playing goes dark.
+static void Render(uint32_t /*t_ms*/)
+{
+    hw.leds.SetButtonPair(s_list == LIST_PITCHED ? kButtonB2 : kButtonB1, {0x00, 0x00, 0x00});
+}
+
 /* ── HostLink: reflashing and diagnostics over the front USB-C ──────────── */
 // Identity only, no presets yet. It is what lets `make program-live` reboot the
 // module into its bootloader with no buttons, and it carries the gauges and the
 // click log below to hostlink-cli and the web programmer's Device console:
 //   node deps/alchemy-sdk/tools/hostlink-cli/hostlink.mjs -p /dev/cu.usbmodem<serial> watch
 // On macOS use the cu.* node; the CLI's tty.* default blocks on open.
-static hostlink::Host        host("secret", "Secret", "1.1.0", SECRET_GIT_HASH);
+static hostlink::Host        host("secret", "Secret", "1.2.0-dev", SECRET_GIT_HASH);
 static hostlink::Diagnostics debug;
 
 static hostlink::Gauge<float>    g_cpuAvg ("cpu.avg",   "CPU average");
 static hostlink::Gauge<float>    g_cpuMax ("cpu.max",   "CPU peak since model change");
 static hostlink::Gauge<float>    g_gov    ("gov.scale", "Load governor (1 = not throttling)");
 static hostlink::Gauge<float>    g_steps  ("steps",     "RK4 steps per sample");
-static hostlink::Gauge<uint32_t> g_model  ("model",     "Model (B1)");
+static hostlink::Gauge<uint32_t> g_model  ("model",     "Model (0-23, chaos_core's order)");
+static hostlink::Gauge<uint32_t> g_list   ("list",      "Button playing (0 = B1 pitched, 1 = B2 wild)");
 static hostlink::Gauge<float>    g_hz     ("hz",        "Pitch");
 static hostlink::Gauge<float>    g_chaos  ("chaos",     "CHAOS value");
 static hostlink::Gauge<float>    g_char   ("char",      "CHAR value");
@@ -354,7 +409,7 @@ static void Poll(uint32_t /*t_ms*/)
     if (!s_gateHigh && g > kGateOn)       s_gateHigh = true;
     else if (s_gateHigh && g < kGateOff)  s_gateHigh = false;
 
-    const uint8_t model = s_model < N_ALGOS ? s_model : 0;
+    const uint8_t model = CurrentModel();
     const ChaosBase* a  = algos[model];
 
     Params p;
@@ -401,7 +456,11 @@ static void Frame()
 
     // Panel changes, so the click log can be read against what was played.
     static uint8_t model = 0xFF, env = 0xFF;
-    if (s_model != model) { model = s_model; debug.Info("Model: %s", kModelNames[model < N_ALGOS ? model : 0]); }
+    if (CurrentModel() != model) {
+        model = CurrentModel();
+        debug.Info("Model: %s (%s)", kModelNames[model], s_list == LIST_WILD ? "B2, wild" : "B1, pitched");
+    }
+    g_list.Set(s_list);
     if (s_env   != env)   { env   = s_env;   debug.Info("Envelope: %s", kEnvNames[env ? 1 : 0]); }
 
     const uint32_t now = daisy::System::GetNow();
@@ -485,8 +544,8 @@ static void Bench()
             steps    = v.stepsPerSample();
         }
         const float cycPerStep = avg[0] * budget * cyclesPerTick / (steps * kEngineBlockSamples);
-        debug.Info("bench %-15s cap %4.1f st/smp, %3.0f cyc/st | TAME0 %3.0f%% (worst %3.0f%%), TAME1 %3.0f%% (%3.0f%%)",
-                   kModelNames[m], (double)steps, (double)cycPerStep,
+        debug.Info("bench %2d %-15s cap %4.1f st/smp, %3.0f cyc/st | TAME0 %3.0f%% (worst %3.0f%%), TAME1 %3.0f%% (%3.0f%%)",
+                   m, kModelNames[m], (double)steps, (double)cycPerStep,
                    (double)(avg[0] * 100.0f), (double)(worst[0] * 100.0f),
                    (double)(avg[1] * 100.0f), (double)(worst[1] * 100.0f));
     }
@@ -523,7 +582,7 @@ int main()
     g_hz.Unit("Hz");
     hostlink::GaugeBase* gauges[] = {&g_cpuAvg, &g_cpuMax, &g_gov,  &g_steps, &g_model,
                                      &g_hz,     &g_chaos,  &g_char, &g_tame,  &g_gate,
-                                     &g_env,    &g_guard,  &g_jumps, &g_cal};
+                                     &g_env,    &g_guard,  &g_jumps, &g_cal,  &g_list};
     for (hostlink::GaugeBase* g : gauges) debug.Watch(*g);
     g_cal.Set(hw.IsCalibrated());
     host.Extend(debug);
@@ -538,7 +597,8 @@ int main()
         .Use(buttons)
         .Use(host)
         .OnPoll(Poll)
-        .OnFrame(Frame);
+        .OnFrame(Frame)
+        .OnRender(Render);
 
     if (!host.ConfigurationOk() || !debug.ConfigurationOk())
         debug.Error("HostLink setup failed");

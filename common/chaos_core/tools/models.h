@@ -1,8 +1,8 @@
 #pragma once
-// The models a host tool works over: the shipping six (Registry.h), plus the
-// bank-2 candidates when the tool is built with -DCHAOS_CANDIDATES and
-// src/Candidates.cpp. Indices 0..N_ALGOS-1 are the shipping six, so every
-// existing command line means what it did; candidates follow from N_ALGOS.
+// The models a host tool works over: the shipping twenty-four (Registry.h),
+// plus the candidates in reserve when the tool is built with -DCHAOS_CANDIDATES
+// and src/Candidates.cpp. Indices 0..N_ALGOS-1 are the shipping models, in
+// algos[] order, which never changes; candidates follow from N_ALGOS.
 
 #include "chaos_core/Registry.h"
 #ifdef CHAOS_CANDIDATES
