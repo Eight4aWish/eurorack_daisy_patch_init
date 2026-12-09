@@ -7,8 +7,8 @@
 > model's step cap measured there (`make BENCH=1`: 60–65% of a block at the cap).
 > Played on 2026-12-09: "the new models sound great." Since that day the source
 > spends about 80% of an audio block at a model's step cap, up from 65%, which
-> lifts every model's top note about three and a half semitones; that build is not
-> flashed or measured yet. Not released: v1.1.0 is still the download. What follows
+> lifts every model's top note about three and a half semitones. Measured on the
+> module that day: 63–80% of a block at the cap, across all twenty-four. Not released: v1.1.0 is still the download. What follows
 > the release notes below describes 1.2.0-dev.
 >
 > **Released: v1.1.0, 2026-10-12.** Tag `secret-v1.1.0`, assets `secret-v1.1.0.bin`

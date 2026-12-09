@@ -787,14 +787,20 @@ once at start-up with `scaleStepCaps()`:
 | Secret (Teensy) | about 80% (was at most 51%) | × 1.57 | about 8 semitones higher than before, 4 above the Alchemy Lab |
 
 Both governors moved with it: they throttle above 92% of a block (was 75%) and
-give the steps back under 70% (was 50%). **Both build; neither is flashed or
-measured at the new share yet.** Load is close to proportional to steps, so the
-shares are the bench figures scaled; each bench build prints what it actually
-gets. The step-cap tables in this file are at the 65% caps: multiply a top pitch
+give the steps back under 70% (was 50%). Load is close to proportional to steps,
+so the shares are the bench figures scaled; each bench build prints what it
+actually gets.
+
+**Measured on the Alchemy Lab, 2026-12-09** (`make BENCH=1` at the scaled caps):
+the worst block of every one of the twenty-four is between 63% (Van der Pol) and
+80% (the pendulum and Sprott G) of its time, and 72–80% for twenty-two of them.
+The playing build is on David's module (`10c7df8`). Not yet read from the audio
+callback itself with a model held at its cap, where the callback's own work adds
+a few percent. **Secret (Teensy) builds and is not flashed or measured yet.** The step-cap tables in this file are at the 65% caps: multiply a top pitch
 by the scale.
 
-**Not done yet:** flashing and benching both at the new share; playing the
-Teensy's menu; the release (version, page, faceplate lettering for B2); the
+**Not done yet:** flashing and benching the Teensy at the new share; playing its
+menu; the release (version, page, faceplate lettering for B2); the
 video's animations.
 
 ### Step caps, measured on the board (2026-10-01)
