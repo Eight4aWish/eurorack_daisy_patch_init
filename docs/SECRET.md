@@ -730,8 +730,46 @@ button: about 240 Hz at its slowest cell. A polynomial sine would cut its step
 to perhaps 800 cycles and lift its top to about 1.4 kHz, at a small change to
 the model David auditioned. Not done; his call.
 
-**Not done yet:** playing it; the Teensy's selector and its copy of the second
-twelve; the release (version, page, faceplate lettering for B2).
+**Played, 2026-12-09.** David: "the new models sound great." Thomas stays as it
+is. **No presets for Hermetic's web page** (David, the same day).
+
+**Four families, from the pictures.** Every model drawn from the real engine at
+its best-known setting (X against Y, and both outputs against time, free and at
+TAME 1) sorts into four kinds by how its shape makes its wave. Six each, and the
+first two are B1's twelve, the last two B2's:
+
+| | Family | Models | What TAME does |
+| --- | --- | --- | --- |
+| A | **Loops**: one loop that does not quite close, so each turn is a little bigger or smaller than the last | Rössler, Coupled Rössler, Sprott K, Colpitts, Van der Pol, Moore–Spiegel | closes it into one loop |
+| B | **Driven**: a clock inside the equations sets the note. Aizawa and Thomas have no clock but the same steady note with something slower under it | Duffing, Ueda, Driven pendulum, Forced Brusselator, Aizawa, Thomas | falls into step with the clock (Thomas: free) |
+| C | **Butterflies**: two wings, and no telling when it crosses | Lorenz, Lorenz–Lü–Chen, Shimizu–Morioka, Rikitake, Chua, Arneodo | none: all six stay free |
+| D | **Wild spirals and bursts** | Genesio–Tesi, Sprott P, Sprott G, Sprott H, Dadras, Hindmarsh–Rose | the biggest changes: one loop (Sprott G, Dadras), a two-turn loop (Genesio–Tesi, Sprott P), steadier bursts (Hindmarsh–Rose); Sprott H free |
+
+Two things the pictures show that a video has to say. The X and Y outputs are two
+of each model's three variables, and not always the ones called x and y: Lorenz,
+Lorenz–Lü–Chen, Shimizu–Morioka, Chua, Aizawa and Sprott K, G and H send z to Y,
+Colpitts sends its second and third, and Coupled Rössler sends one x from each of
+its two halves. And the flat picture hides the third variable, which is why its
+lines seem to cross.
+
+**Animation sketch for the video (2026-12-09)**, not agreed yet: a dot moves
+round the X–Y shape with the arrow the equations give it, its two shadows draw
+the Y output to the right and the X output below, and a scope view shows the
+same two. For TAME, the variable it watches is drawn now and one note ago, with
+the gap between them shaded: that gap is the push, and it closes as the orbit
+starts to repeat. One real take per model (free, TAME rising, TAME full) drives
+it. The proposal is three animations: equations to waves on a ladder of Van der
+Pol, Rössler, Lorenz; the four families; and TAME on Rössler against Lorenz.
+
+**Secret (Teensy): David's direction, 2026-12-09**, to be worked through before
+it is built: a long press opens a main menu; its items are four banks, A to D, of
+six models each, and Settings, which holds the envelope. The four families above
+are offered as the four banks. The Teensy runs each model at about half a block
+at caps measured for the Alchemy Lab's 65%, so its caps can be 30% higher: the
+models that top out would reach four to five semitones further.
+
+**Not done yet:** the Teensy's menu and its copy of the second twelve; the
+release (version, page, faceplate lettering for B2); the video's animations.
 
 ### Step caps, measured on the board (2026-10-01)
 
