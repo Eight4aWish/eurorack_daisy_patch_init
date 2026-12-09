@@ -801,8 +801,19 @@ Pol) to 82% (the pendulum), and its playing build is on David's module; the tabl
 `eurorack_modules/docs/TEENSY_CHAOS.md`. The step-cap tables in this file are at the 65%
 caps: multiply a top pitch by the scale.
 
-**Not done yet:** playing the Teensy's menu; the release (version, page, faceplate lettering for B2); the
-video's animations.
+**The video's animations, 2026-12-09**, built and not yet seen by David: three
+Remotion compositions in `eight4awish-video` (`src/SecretChaos.tsx`, spec
+`slides/secret-animations.md`), driven by `common/chaos_core/tools/animtakes.cpp`.
+Two things the recordings measured. Rössler at c 5.7, a 0.2, playing 111 Hz: with
+TAME brought up over 48 note periods the orbit closes within about 45, and the
+feedback term settles at 0.8% of x's own rate of change (RMS over RMS, per
+period). And Lorenz at ρ 28, σ 10, given a gain it does not ship with: at 0.05 it
+stays chaotic and the term never fades; at 0.2, 0.3, 0.5, 1 and 2 it is drawn
+onto the fixed point at the centre of one wing (x = y = ±8.49, z = 27) and stays
+there, which is silence. That is the picture the third animation uses for why the
+butterflies have no TAME.
+
+**Not done yet:** playing the Teensy's menu; the release (version, page, faceplate lettering for B2).
 
 ### Step caps, measured on the board (2026-10-01)
 

@@ -49,6 +49,9 @@ for the reference consumer.
 - `tools/registermap.cpp`: the octave a driven model actually sounds in, over its
   whole CHAOS × CHAR plane
 - `tools/tamerender.cpp`: audition WAVs of TAME sweeps and arpeggios
+- `tools/animtakes.cpp`: recordings for the Secret video's animations: the state and
+  its rates of change for three models, the outputs of all twenty-four, and TAME's
+  own feedback term as it rises. `eight4awish-video`'s `npm run secret:takes` runs it
 
 This library moved here from `eurorack_modules/libs/chaos_core` on 2026-09-30,
 with the Alchemy Lab port (**Secret**, [`daisy_chaos/`](../../daisy_chaos/)). This one is
