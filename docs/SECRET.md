@@ -796,11 +796,12 @@ the worst block of every one of the twenty-four is between 63% (Van der Pol) and
 80% (the pendulum and Sprott G) of its time, and 72–80% for twenty-two of them.
 The playing build is on David's module (`10c7df8`). Not yet read from the audio
 callback itself with a model held at its cap, where the callback's own work adds
-a few percent. **Secret (Teensy) builds and is not flashed or measured yet.** The step-cap tables in this file are at the 65% caps: multiply a top pitch
-by the scale.
+a few percent. **Secret (Teensy), the same day** (`teensy_chaos_bench`): 65% (Van der
+Pol) to 82% (the pendulum), and its playing build is on David's module; the table is in
+`eurorack_modules/docs/TEENSY_CHAOS.md`. The step-cap tables in this file are at the 65%
+caps: multiply a top pitch by the scale.
 
-**Not done yet:** flashing and benching the Teensy at the new share; playing its
-menu; the release (version, page, faceplate lettering for B2); the
+**Not done yet:** playing the Teensy's menu; the release (version, page, faceplate lettering for B2); the
 video's animations.
 
 ### Step caps, measured on the board (2026-10-01)
