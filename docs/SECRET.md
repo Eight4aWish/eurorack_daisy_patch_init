@@ -768,8 +768,34 @@ are offered as the four banks. The Teensy runs each model at about half a block
 at caps measured for the Alchemy Lab's 65%, so its caps can be 30% higher: the
 models that top out would reach four to five semitones further.
 
-**Not done yet:** the Teensy's menu and its copy of the second twelve; the
-release (version, page, faceplate lettering for B2); the video's animations.
+**Agreed, 2026-12-09** (David, yes to all four): the four families are the
+Teensy's banks A to D; a bank opens straight onto the play screen and a short
+press steps through its six, each bank keeping its place; in the menu CHAOS moves
+the highlight through A, B, C, D and Settings, a short press opens and a long
+press goes back; and the three animations. The families are in `Registry.h` as
+`kFamily` and `kFamilyNames`, beside `kPanel`.
+
+**More of the block, 2026-12-09.** David: use more of the processor's headroom on
+both modules; Mirth runs higher (its README: 64% with a capture, up to 76% on a
+filter). The caps in the model files stay as measured, each putting its model's
+worst block at about 65% of the Alchemy Lab's, and a platform now scales them
+once at start-up with `scaleStepCaps()`:
+
+| | Share of a block at the cap | Scale on the caps | Top notes |
+| --- | --- | --- | --- |
+| Secret on the Alchemy Lab | about 80% (was 65%) | × 1.23 | about 3.5 semitones higher |
+| Secret (Teensy) | about 80% (was at most 51%) | × 1.57 | about 8 semitones higher than before, 4 above the Alchemy Lab |
+
+Both governors moved with it: they throttle above 92% of a block (was 75%) and
+give the steps back under 70% (was 50%). **Both build; neither is flashed or
+measured at the new share yet.** Load is close to proportional to steps, so the
+shares are the bench figures scaled; each bench build prints what it actually
+gets. The step-cap tables in this file are at the 65% caps: multiply a top pitch
+by the scale.
+
+**Not done yet:** flashing and benching both at the new share; playing the
+Teensy's menu; the release (version, page, faceplate lettering for B2); the
+video's animations.
 
 ### Step caps, measured on the board (2026-10-01)
 

@@ -5,8 +5,11 @@
 > the twenty-four are new, chosen by ear from fifteen measured candidates
 > (`docs/SECRET.md`, section 3). On David's module since that day, with every new
 > model's step cap measured there (`make BENCH=1`: 60–65% of a block at the cap).
-> **The buttons and the new models have not been played yet.** Not released: v1.1.0
-> is still the download. What follows the release notes below describes 1.2.0-dev.
+> Played on 2026-12-09: "the new models sound great." Since that day the source
+> spends about 80% of an audio block at a model's step cap, up from 65%, which
+> lifts every model's top note about three and a half semitones; that build is not
+> flashed or measured yet. Not released: v1.1.0 is still the download. What follows
+> the release notes below describes 1.2.0-dev.
 >
 > **Released: v1.1.0, 2026-10-12.** Tag `secret-v1.1.0`, assets `secret-v1.1.0.bin`
 > and `secret-v1.1.0-NOTICES.txt`; the page is at

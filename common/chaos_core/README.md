@@ -31,7 +31,11 @@ for the reference consumer.
 - `include/chaos_core/Registry.h` / `src/Registry.cpp` — `algos[]` and `N_ALGOS`
   (twenty-four), the shipping set. A model's index is its identity and never
   changes; new models are appended. The panel's order is a separate table,
-  `kPanel`: two lists of twelve, `LIST_PITCHED` and `LIST_WILD`, one to a button
+  `kPanel`: two lists of twelve, `LIST_PITCHED` and `LIST_WILD`, one to a button.
+  `kFamily` is the same twenty-four as four families of six (loops, driven,
+  butterflies, wild), the banks on Secret (Teensy). `scaleStepCaps(k)` multiplies
+  every step cap once at start-up: the caps are set for 65% of the Alchemy Lab's
+  block, and each platform says how much of its own it will spend
 - `include/chaos_core/Candidates.h` / `src/Candidates.cpp` — measured models not
   in the registry: three in reserve; host tools only (below)
 - `tools/characterise.cpp`: bounds, cost and level gains (below)

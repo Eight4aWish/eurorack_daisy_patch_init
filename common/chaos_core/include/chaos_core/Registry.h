@@ -39,4 +39,30 @@ constexpr uint8_t kPanel[kLists][kListSize] = {   // -> index into algos[]
     {14, 22,  2,  3, 18, 13,  12,  7, 15, 20, 23, 11},
 };
 
+// The same twenty-four as four families of six, by how each one's shape makes its
+// wave (docs/SECRET.md, section 3): the banks of a platform with a screen to name
+// them on. LOOPS and DRIVEN together are the PITCHED list, BUTTERFLIES and WILD the
+// WILD list.
+constexpr uint8_t kFamilies   = 4;
+constexpr uint8_t kFamilySize = 6;
+constexpr uint8_t kFamily[kFamilies][kFamilySize] = {   // -> index into algos[]
+    // Rossler, Coupled Rossler, Sprott K, Colpitts, Van der Pol, Moore-Spiegel
+    { 0,  5, 17, 10,  1,  8},
+    // Duffing, Ueda, Pendulum, Brusselator, Aizawa, Thomas
+    { 4, 16,  6,  9, 21, 19},
+    // Lorenz, Lorenz-Lu-Chen, Shimizu-Morioka, Rikitake, Chua, Arneodo
+    { 2,  7, 13, 12,  3, 15},
+    // Genesio-Tesi, Sprott P, Sprott G, Sprott H, Dadras, Hindmarsh-Rose
+    {14, 22, 18, 23, 20, 11},
+};
+constexpr const char* kFamilyNames[kFamilies] = {"LOOPS", "DRIVEN", "BUTTERFLIES", "WILD"};
+
+// A step cap (maxStepsPerSecond) is a share of one chip's audio block. The caps in
+// the model files put a model's worst block at about 65% of the Alchemy Lab's, at
+// 480 MHz. A platform that can spend more, or has a faster chip, calls this once at
+// start-up, before any audio runs: every cap times k, so every top note times k.
+// Load is close to proportional to steps, so 65% x k is the share to expect; check
+// it with the platform's bench build.
+void scaleStepCaps(float k);
+
 }  // namespace chaos_core

@@ -44,4 +44,9 @@ namespace chaos_core {
         &algoAizawa, &algoSprottP, &algoSprottH,                    // 21 22 23
     };
 
+    void scaleStepCaps(float k) {
+        if (!(k > 0.0f)) return;   // false for NaN too
+        for (ChaosBase* a : algos) a->maxStepsPerSecond *= k;
+    }
+
 }  // namespace chaos_core

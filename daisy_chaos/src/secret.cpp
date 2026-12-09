@@ -285,11 +285,22 @@ static inline float Clamp5(float v) {
     return v > 5.0f ? 5.0f : (v < -5.0f ? -5.0f : v);
 }
 
+/* ── How much of a block to spend ───────────────────────────────────────── */
+// The step caps in chaos_core put each model's worst block at about 65% of this
+// board's (make BENCH=1). Since 2026-12-09 Secret spends about 80%: every cap,
+// and so every model's top note, is 80/65 higher, about three and a half
+// semitones. Mirth runs its filters at up to 76% on a patch.init. The governor
+// below is what makes the last 20% safe to approach.
+static constexpr float kBlockShare = 0.80f;
+static constexpr float kCapScale   = kBlockShare / 0.65f;
+
 /* ── Load governor ──────────────────────────────────────────────────────── */
-// The step caps in chaos_core are measured on this board (make BENCH=1), but a
-// block can still run long: the callback's own work comes on top, and a cap may
-// be set close. If one does, run fewer integration steps -- the pitch goes flat
-// -- rather than overrun.
+// A block can still run long: the callback's own work comes on top of the
+// integration, and interrupts land inside it. If one does, run fewer integration
+// steps -- the pitch goes flat -- rather than overrun. It throttles above 92% of
+// a block, and gives the steps back only once the load is under 70%, which at a
+// cap means once the pitch has come down: a throttle that let go sooner would
+// catch again at once, and the pitch would wobble.
 //
 // It has to live here, in the audio callback. The first build ran it from the
 // control loop's frame, but an overrunning callback starves the control loop,
@@ -308,10 +319,10 @@ static float GovernLoad(uint32_t elapsedTicks, size_t n)
     // Read back from the voice, not mirrored: setAlgo() resets it to 1 because a
     // throttle describes the cost of the model that earned it.
     float sc = voice.loadScale();
-    if (used > 0.75f * budget) {                        // over 75% of the block
+    if (used > 0.92f * budget) {                        // over 92% of the block
         sc *= 0.85f;                                    // ~4 blocks to halve
         if (sc < 0.02f) sc = 0.02f;
-    } else if (used < 0.5f * budget && sc < 1.0f) {     // under 50%: creep back
+    } else if (used < 0.70f * budget && sc < 1.0f) {    // under 70%: creep back
         sc += 0.02f;
         if (sc > 1.0f) sc = 1.0f;
     }
@@ -518,9 +529,9 @@ static void Bench()
     const float budget = (float)kEngineBlockSamples * s_ticksPerSample;
     const float cyclesPerTick =
         (float)daisy::System::GetSysClkFreq() / (float)daisy::System::GetTickFreq();
-    debug.Info("bench: %lu MHz, %.0f timer ticks per %u-sample block",
+    debug.Info("bench: %lu MHz, %.0f timer ticks per %u-sample block, caps x%.2f for %.0f%% of a block",
                (unsigned long)(daisy::System::GetSysClkFreq() / 1000000u), (double)budget,
-               (unsigned)kEngineBlockSamples);
+               (unsigned)kEngineBlockSamples, (double)kCapScale, (double)(kBlockShare * 100.0f));
     v.setSampleRate(hw.SampleRate());
     for (int m = 0; m < N_ALGOS; m++) {
         ChaosBase* a = algos[m];
@@ -568,6 +579,7 @@ int main()
 {
     hw.Init();
 
+    scaleStepCaps(kCapScale);       // before the bench and before any audio
     voice.setSampleRate(hw.SampleRate());
     voice.setAlgo(algos[0]);
     voice.setReseedOnGate(true);    // Gated: a gate re-seeds, from silence only
