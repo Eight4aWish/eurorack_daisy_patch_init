@@ -16,9 +16,9 @@ drill file and the edges are left bare (see drilled()). Every hole position, cop
 LED window and rule is Hermetic's, so the template's MIT notice (© Hermetic Modular LLC) is
 kept beside the outputs, in LICENSE-hermetic.txt.
 
-Labels (daisy_chaos/src/secret.cpp, v1.1.0, on a working Alchemy Lab): knobs TUNE CHAOS /
-CHAR TAME / AD SR; buttons MODEL and ENV, with B2 unlabelled (unused since v1.1.0; it was
-TAME's mode, and B2 and B3 were swapped 2026-10-02 so each sits by its knobs); jacks V/OCT
+Labels (daisy_chaos/src/secret.cpp, v1.2.0): knobs TUNE CHAOS / CHAR TAME / AD SR; buttons
+PITCHED, WILD and ENV (David, 2026-12-10: B1 and B2 are the two lists of twelve models; the
+boards made for v1.1.0 read MODEL on B1 and leave B2 blank); jacks V/OCT
 CHAOS X over GATE TAME Y, the stock panel's CV1-CV6 taken as J3-J8; the audio-in column
 unlabelled (Secret leaves J1/J2 unused); OUT as Hermetic labels it.
 
@@ -47,7 +47,7 @@ KICAD_CLI = "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"
 KNOB_X = (69.16, 104.16)              # knob columns
 KNOB_Y = (53.39, 81.40, 109.40)       # knob / button rows
 KNOBS = {(0, 0): "TUNE", (1, 0): "CHAOS", (0, 1): "CHAR", (1, 1): "TAME", (0, 2): "AD", (1, 2): "SR"}
-BUTTONS = {0: "MODEL", 1: "", 2: "ENV"}  # B2 unused since v1.1.0
+BUTTONS = {0: "PITCHED", 1: "WILD", 2: "ENV"}  # v1.2.0: a list of twelve on each of B1 and B2
 JACK_X = (63.13, 74.92, 86.69, 98.42, 110.31)  # jack columns
 JACKS = {  # (column, label row: 0 under the top jacks, 1 under the bottom ones)
     (1, 0): "V/OCT", (2, 0): "CHAOS", (3, 0): "X",
@@ -62,8 +62,9 @@ LABEL_SIZE, BRAND_SIZE = 2.6, 3.0
 WIDTH_RATIO, THICK_RATIO = 0.72, 0.17
 # Label centres, mm, from the template's geometry (every label is centred on its x and y):
 KNOB_LABEL_Y = (66.9, 94.9, 122.9)       # 3.85 below each knob row's LED dash (y 63.05, 91.05, 119.05)
-BUTTON_LABEL_Y = {0: 63.9, 2: 119.0}     # MODEL 3.85 below its dash (60.03); ENV midway between its
-                                         # dash (116.32) and the USB slot's ring (121.08)
+BUTTON_LABEL_Y = {0: 63.9, 1: 91.9, 2: 119.0}  # PITCHED and WILD 3.85 below their dashes (60.03,
+                                         # 88.04); ENV midway between its dash (116.32) and the
+                                         # USB slot's ring (121.08)
 JACK_LABEL_Y = (138.7, 151.8)            # midway between the jack rings (135.81, 141.55); midway
                                          # between OUT's copper (149.61) and the bottom rule (154.06)
 # The name midway between the board's top edge (y 32.09) and the top rule's upper edge

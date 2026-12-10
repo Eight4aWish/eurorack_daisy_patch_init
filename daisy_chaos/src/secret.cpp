@@ -217,7 +217,7 @@ static void Render(uint32_t /*t_ms*/)
 // click log below to hostlink-cli and the web programmer's Device console:
 //   node deps/alchemy-sdk/tools/hostlink-cli/hostlink.mjs -p /dev/cu.usbmodem<serial> watch
 // On macOS use the cu.* node; the CLI's tty.* default blocks on open.
-static hostlink::Host        host("secret", "Secret", "1.2.0-dev", SECRET_GIT_HASH);
+static hostlink::Host        host("secret", "Secret", "1.2.0", SECRET_GIT_HASH);
 static hostlink::Diagnostics debug;
 
 static hostlink::Gauge<float>    g_cpuAvg ("cpu.avg",   "CPU average");

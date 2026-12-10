@@ -894,10 +894,9 @@ onto the fixed point at the centre of one wing (x = y = ±8.49, z = 27) and stay
 there, which is silence. That is the picture the third animation uses for why the
 butterflies have no TAME.
 
-**Not done yet:** playing the Teensy's menu; the release (version, page, faceplate). The lettering is
-decided (David, 2026-12-10): **B1 PITCHED, B2 WILD**. The series render carries it
-(build123d `panels/alchemy_secret.py`, used in the video); the site's render and the panel in
-`daisy_chaos/panel/` still read 1.1.0's MODEL and TAME MODE until the release.
+**Released as v1.2.0 on 2026-12-10** (tag `secret-v1.2.0`), lettered **B1 PITCHED, B2 WILD** (David,
+that day) on the site's render and in the panel files (`daisy_chaos/panel/`; the boards made for
+v1.1.0 read MODEL and leave B2 blank). **Not done yet:** playing the Teensy's menu.
 
 ### Step caps, measured on the board (2026-10-01)
 

@@ -1,20 +1,21 @@
 # daisy_chaos: Secret
 
-> **In development: 1.2.0-dev, twenty-four models on two buttons (2026-12-08).**
-> B1 steps through twelve that hold a pitch, B2 through twelve wild ones; twelve of
-> the twenty-four are new, chosen by ear from fifteen measured candidates
-> (`docs/SECRET.md`, section 3). On David's module since that day, with every new
-> model's step cap measured there (`make BENCH=1`: 60–65% of a block at the cap).
-> Played on 2026-12-09: "the new models sound great." Since that day the source
-> spends about 80% of an audio block at a model's step cap, up from 65%, which
-> lifts every model's top note about three and a half semitones. Measured on the
-> module that day: 63–80% of a block at the cap, across all twenty-four. Not released: v1.1.0 is still the download. What follows
-> the release notes below describes 1.2.0-dev.
+> **Released: v1.2.0, 2026-12-10.** Tag `secret-v1.2.0`, assets `secret-v1.2.0.bin`
+> and `secret-v1.2.0-NOTICES.txt`; the page is at
+> <https://eight4awish.com/modules/secret/>. Twenty-four models on two buttons: B1,
+> PITCHED, steps through twelve that hold a pitch, and B2, WILD, through twelve that
+> wander. Twelve of the twenty-four are new, chosen by ear from fifteen measured
+> candidates (`docs/SECRET.md`, section 3). A model may spend about 80% of an audio
+> block at its step cap, up from 65%, which lifts every top note about three and a
+> half semitones. It ran on David's module as 1.2.0-dev from 2026-12-08: played on
+> 2026-12-09 ("the new models sound great"), and measured there that day at 63–80%
+> of a block at the cap, across all twenty-four. The released binary is that source
+> with the version string changed, built from the tagged commit; it was not flashed
+> to a module again before release.
 >
-> **Released: v1.1.0, 2026-10-12.** Tag `secret-v1.1.0`, assets `secret-v1.1.0.bin`
-> and `secret-v1.1.0-NOTICES.txt`; the page is at
-> <https://eight4awish.com/modules/secret/>. Played on David's module before release.
-> The four low-topping models still ship as they are, listed as a known limit.
+> **v1.1.0, 2026-10-12.** Tag `secret-v1.1.0`, assets `secret-v1.1.0.bin` and
+> `secret-v1.1.0-NOTICES.txt`. Twelve models on B1. Played on David's module before
+> release.
 >
 > **v1.0.0, 2026-10-02.** Tag `secret-v1.0.0` on `a29bb01`, asset `secret-v1.0.0.bin`.
 >
@@ -91,14 +92,15 @@ panel (`docs/TEENSY_CHAOS.md` there).
 | P4 **TAME** | delayed feedback, from none (0) to the model's full gain (1); plus CV on J6 |
 | P5 **AD** | envelope attack + decay |
 | P6 **SR** | envelope sustain + release |
-| B1 | the twelve pitched models (see below) |
-| B2 | the twelve wild models (in v1.1.0: no job) |
+| B1 **PITCHED** | the twelve models that hold a pitch (see below) |
+| B2 **WILD** | the twelve that wander round the note (in v1.1.0: no job) |
 | B3 | envelope: Drone (VCA open) or Gated by J4 |
 
 The button that is playing shows its model's colour and the other is dark. Each
 keeps its place: the first press of the dark button comes back to the model it was
 left on, and each press after that steps to its next. B3 sits between AD and SR,
-the knobs it belongs with. The faceplate made for v1.1.0 leaves B2 unlabelled.
+the knobs it belongs with. The faceplate boards made for v1.1.0 read MODEL on B1 and
+leave B2 blank; the panel files now letter them PITCHED and WILD.
 
 | Jack | Job |
 | --- | --- |
@@ -110,7 +112,7 @@ the knobs it belongs with. The faceplate made for v1.1.0 leaves B2 unlabelled.
 | J9 / J10 | audio L (X) / R (Y) |
 
 **The twenty-four models**, in order on each button, by the colour of its LEDs.
-The colours are the same twelve on both. *Italics* are new in 1.2.0-dev; the others
+The colours are the same twelve on both. *Italics* are new in 1.2.0; the others
 keep the colour they had in v1.1.0, and Lorenz, Chua, Lorenz–Lü–Chen and
 Hindmarsh–Rose have moved from B1 to B2.
 
@@ -129,7 +131,7 @@ Hindmarsh–Rose have moved from B1 to B2.
 | pink | Chaotic Colpitts | *Sprott H* |
 | teal | *Thomas* | Hindmarsh–Rose |
 
-**v1.1.0, the released build, has the first twelve on B1** in this order: Rössler,
+**v1.1.0 had the first twelve on B1** in this order: Rössler,
 Van der Pol, Lorenz, Chua, Duffing, Coupled Rössler, Driven pendulum,
 Lorenz–Lü–Chen, Moore–Spiegel, Forced Brusselator, Chaotic Colpitts,
 Hindmarsh–Rose. Banks of six on B1's two levels were built on 2026-10-09 and
@@ -157,8 +159,8 @@ host measurements (`chaos_core/tools/tametest.cpp`, 2026-10-10):
 | *Dadras* | clean at its best-known setting, partly elsewhere |
 | *Thomas, Arneodo, Sprott H, Rikitake, Shimizu–Morioka* | none found across their range, so TAME leaves them free |
 
-The rows in italics are 1.2.0-dev's, from host measurements on 2026-12-08, not yet
-checked by ear on the module.
+The rows in italics are 1.2.0's, from host measurements on 2026-12-08. The new models
+were played on the module the next day, but these rows were not checked one by one.
 
 What each one is, and why it was chosen, is in `docs/SECRET.md`, section 3.
 
