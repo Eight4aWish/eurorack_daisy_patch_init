@@ -896,7 +896,8 @@ butterflies have no TAME.
 
 **Released as v1.2.0 on 2026-12-10** (tag `secret-v1.2.0`), lettered **B1 PITCHED, B2 WILD** (David,
 that day) on the site's render and in the panel files (`daisy_chaos/panel/`; the boards made for
-v1.1.0 read MODEL and leave B2 blank). **Not done yet:** playing the Teensy's menu.
+v1.1.0 read MODEL and leave B2 blank). The Teensy's menu was played the same day: "teensy menu
+works fine. module continues to sound awesome" (David).
 
 ### Step caps, measured on the board (2026-10-01)
 
