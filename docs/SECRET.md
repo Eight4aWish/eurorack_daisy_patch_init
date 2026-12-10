@@ -501,6 +501,87 @@ guaranteed lock to the note:
 - [Weingartner, DAFx 2025](https://dafx25.dii.univpm.it/wp-content/uploads/2025/09/DAFx25_paper_68.pdf)
 - [US 6,137,045](https://patents.google.com/patent/US6137045A/en)
 
+### Checked again, 2026-12-10
+
+David asked for a fact check before the video: are a few of the twenty-four really new
+to Eurorack, and is TAME someone else's idea to acknowledge or something of ours. The
+search above covered the first twelve models and the old TAME, so it was run again.
+
+**Read first-hand:** Pyragas's 1992 paper (the PDF, all eight pages); the abstracts of
+five later papers on its limits, and the first two pages of Pyragas and Novičenko (2013);
+every manifest in the VCV Library repository (642 plugins, grepped for each system's name
+and for "Pyragas", "delayed feedback" and "chaos control"); the READMEs or docs of the
+chaos plugins that turned up; the release notes of the firmware below; ModWiggler's "All
+Eurorack Chaos modules" thread from the Wayback Machine (its June 2024 copy); and
+thirteen web searches.
+
+**TAME.**
+
+- It is Pyragas's method, unchanged in form. The paper (Physics Letters A 170, 421–428)
+  adds `K[y(t − τ) − y(t)]` to the equation of one variable, with `τ` the period of the
+  orbit wanted, and its main results are on Rössler with 0.2, 0.2 and 5.7: Secret's
+  constants. Delayed feedback is shown there on Rössler and on a driven Duffing
+  oscillator; Lorenz appears only under the paper's other method, an external
+  oscillator.
+- **What is ours** is the musical use: the delay is always one period of the played note,
+  with the model's own clock scaled so that its turn matches; the gain is a knob and a
+  CV; and which variable is fed, and how hard, was chosen per model by measurement. He
+  fed y at a fixed delay; Secret feeds x on Rössler.
+- **No other synthesizer was found that does this.** Nothing in the 642 manifests names
+  the method, the web searches returned only physics, and GitHub's repositories matching
+  "pyragas" are simulations. The neighbours in the list above stand, with two more from
+  research: Rodet's time-delayed Chua's circuit as an instrument model (IEEE Trans. CAS,
+  1993), where the delay is a resonator and not a control term, and US 6,137,045, which
+  steers a double scroll onto periodic orbits by a different method.
+- **Lorenz is a known hard case, which corrects our own explanation.** The animation
+  first said Lorenz has "no one turn to repeat". It has: the 1992 paper itself holds Lorenz's
+  period-two orbit, with its other method. What the literature says is that plain delayed feedback cannot hold them.
+  Pyragas and Novičenko (2013) take Lorenz at 10, 28 and 8/3, Secret's numbers, as their
+  example of orbits with one real Floquet multiplier above one, "considered as
+  uncontrollable by time-delayed feedback methods", and design a special feedback matrix
+  to hold one; Chua is their second example. (The theorem behind that, Nakajima's, was
+  refuted for autonomous systems by Fiedler et al. in 2006 and corrected by Hooton and
+  Amann in 2012; Postlethwaite and Silber, 2007, hold a Lorenz orbit near its subcritical
+  Hopf bifurcation with a chosen gain matrix.) So the models the host measurements of
+  2026-10-10 left free include the two the physicists use as hard cases.
+- **Stopping on a fixed point is in the 1992 paper too:** between the delays that match
+  an orbit, the method "can stabilize unstable fixed points as well". That is what the
+  Lorenz take in the video does: it ends at (8.49, 8.49, 27), the middle of one wing.
+
+**The models.** The question, as before: a pitched oscillator in a Eurorack module.
+
+- **Found nowhere**, in hardware, in the 642 manifests or on the web, where the searches
+  return Secret itself: forced Brusselator, chaotic Colpitts, Moore–Spiegel,
+  Genesio–Tesi. These four are the ones the video names.
+- **Also in no module and no VCV plugin:** coupled Rössler, the driven pendulum,
+  Rikitake, Shimizu–Morioka, Arneodo, Ueda by name, and Sprott G, H, K and P. The
+  pendulums in VCV are double pendulums giving CV (OhMyPendulum, vanTies Sjoegele,
+  SignalFunctionSet Gravity), not a driven one played as a voice.
+- **New neighbours since October's table:** Tides Symbiote (leandrob13, 2024) puts
+  Lorenz, Rössler, Thomas and Chua on a Mutable Tides "as noise oscillators"; its 1 V/oct
+  tracking is claimed for its other two modes. JulioChaos (VCV, 2025) has Rössler, Chua
+  and Lorenz-84 on a Rate knob. wiqid's anomalies (VCV) has Halvorsen, Lorenz, Thomas,
+  Sakarya, Dadras and Sprott–Linz F as LFOs. Coalescent's Soma is confirmed as a
+  Hindmarsh–Rose voice with a V/OCT input and open-loop pitch, in VCV only.
+- No chaos firmware for the Alchemy Lab other than Secret was found.
+
+**Coverage limits.** ModWiggler still refuses automated reading, so its catalogue was
+read from a 2024 copy, and the ModularGrid rack it points to was not read. The VCV
+Library's API wants a login; the repository of manifests was used instead. A module
+released in the last weeks, or one that never names its equations, would not show up.
+So the video says "I can't find", not "nobody has".
+
+**Sources added:**
+- [Pyragas 1992](https://doi.org/10.1016/0375-9601(92)90745-8)
+- [Pyragas and Novičenko 2013](https://arxiv.org/abs/1305.1507)
+- [Fiedler et al. 2006](https://arxiv.org/abs/nlin/0609056)
+- [Hooton and Amann 2012](https://arxiv.org/abs/1109.1138)
+- [Postlethwaite and Silber 2007](https://arxiv.org/abs/0706.3687)
+- [VCV Library manifests](https://github.com/VCVRack/library)
+- [Tides Symbiote](https://github.com/leandrob13/eurorack/releases/tag/v0.1.0-tides)
+- [JulioChaos](https://github.com/JulioArgudo/JulioChaos-modules)
+- [Rodet 1993](https://cnmat.berkeley.edu/node/4470)
+
 ### A first 16, in four banks
 
 *Drawn up on 2026-09-30 from the quick check. The search above changes its
@@ -813,7 +894,10 @@ onto the fixed point at the centre of one wing (x = y = ±8.49, z = 27) and stay
 there, which is silence. That is the picture the third animation uses for why the
 butterflies have no TAME.
 
-**Not done yet:** playing the Teensy's menu; the release (version, page, faceplate lettering for B2).
+**Not done yet:** playing the Teensy's menu; the release (version, page, faceplate). The lettering is
+decided (David, 2026-12-10): **B1 PITCHED, B2 WILD**. The series render carries it
+(build123d `panels/alchemy_secret.py`, used in the video); the site's render and the panel in
+`daisy_chaos/panel/` still read 1.1.0's MODEL and TAME MODE until the release.
 
 ### Step caps, measured on the board (2026-10-01)
 
