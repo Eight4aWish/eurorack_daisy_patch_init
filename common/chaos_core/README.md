@@ -51,7 +51,7 @@ for the reference consumer.
 - `tools/tamerender.cpp`: audition WAVs of TAME sweeps and arpeggios
 - `tools/screentake.cpp`: what the Teensy's play screen holds for one model at one note (its
   96-point trail, labels and plot window), for the panel render in build123d
-  (`render/screens/make_teensychaos_screen.py`).
+  (`render/screens/make_teensysecret_screen.py`).
 - `tools/animtakes.cpp`: recordings for the Secret video's animations: the state and
   its rates of change for three models, the outputs of all twenty-four, and TAME's
   own feedback term as it rises. `eight4awish-video`'s `npm run secret:takes` runs it
