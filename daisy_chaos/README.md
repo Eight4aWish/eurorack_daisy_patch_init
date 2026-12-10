@@ -10,8 +10,11 @@
 > half semitones. It ran on David's module as 1.2.0-dev from 2026-12-08: played on
 > 2026-12-09 ("the new models sound great"), and measured there that day at 63–80%
 > of a block at the cap, across all twenty-four. The released binary is that source
-> with the version string changed, built from the tagged commit; it was not flashed
-> to a module again before release.
+> with the version string changed, built from the tagged commit. It went onto
+> David's module after the release, the same day (`make program-live`; the build
+> folder's file and the release asset have the same SHA-256): the module reports
+> firmware 1.2.0 at `4101214`, boots on Rössler on B1 in Drone, and logs a peak load
+> of 10% on Rössler at 338 Hz, one step a sample.
 >
 > **v1.1.0, 2026-10-12.** Tag `secret-v1.1.0`, assets `secret-v1.1.0.bin` and
 > `secret-v1.1.0-NOTICES.txt`. Twelve models on B1. Played on David's module before
