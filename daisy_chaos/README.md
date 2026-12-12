@@ -299,7 +299,7 @@ hang is the port, not the firmware.
 | `gov.scale` | load governor: 1 = not throttling |
 | `steps` | RK4 steps per sample the current pitch asks for, which sets the cost |
 | `model`, `hz`, `chaos`, `char`, `tame`, `gate`, `env` | what the DSP is getting |
-| `tune`, `voct` | the two halves of `hz`: TUNE in semitones above 55 Hz (a whole number once it has settled on a note), and the volts on J3 |
+| `tune` | TUNE's share of `hz`, in semitones above 55 Hz: a whole number once the knob has settled on a note. The rest of `hz` is V/OCT. The sixteenth gauge, which is the SDK's limit |
 | `guard` | divergence-guard re-seeds on the current model |
 | `jumps` | output discontinuities seen (see below) |
 | `cal` | whether the board's CV calibration record was found |

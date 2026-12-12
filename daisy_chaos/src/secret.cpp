@@ -232,7 +232,6 @@ static hostlink::Gauge<uint32_t> g_model  ("model",     "Model (0-23, chaos_core
 static hostlink::Gauge<uint32_t> g_list   ("list",      "Button playing (0 = B1 pitched, 1 = B2 wild)");
 static hostlink::Gauge<float>    g_hz     ("hz",        "Pitch");
 static hostlink::Gauge<float>    g_tune   ("tune",      "TUNE, semitones above 55 Hz (whole = settled on a note)");
-static hostlink::Gauge<float>    g_voct   ("voct",      "V/OCT (J3), volts");
 static hostlink::Gauge<float>    g_chaos  ("chaos",     "CHAOS value");
 static hostlink::Gauge<float>    g_char   ("char",      "CHAR value");
 static hostlink::Gauge<float>    g_tame   ("tame",      "TAME");
@@ -437,10 +436,8 @@ static void Poll(uint32_t t_ms)
     Params p;
     p.chaos  = a->chaosMin + chaos.Norm()     * (a->chaosMax - a->chaosMin);
     p.charV  = a->charMin  + character.Norm() * (a->charMax  - a->charMin);
-    const float voct = hw.cv_jacks[kJackVoct].Volts();
-    p.hz     = s_tune.update(tune.Norm(), dtMs) * exp2f(voct);
+    p.hz     = s_tune.update(tune.Norm(), dtMs) * exp2f(hw.cv_jacks[kJackVoct].Volts());
     g_tune.Set(s_tune.semitones());
-    g_voct.Set(voct);
     p.tame   = tame.Norm();
     const float adN = attackDecay.Norm(), srN = sustainRelease.Norm();
     p.atkMs   = ExpoMap(adN, kAtkMinMs, kAtkMaxMs);
@@ -608,7 +605,8 @@ int main()
     g_hz.Unit("Hz");
     hostlink::GaugeBase* gauges[] = {&g_cpuAvg, &g_cpuMax, &g_gov,  &g_steps, &g_model,
                                      &g_hz,     &g_chaos,  &g_char, &g_tame,  &g_gate,
-                                     &g_env,    &g_guard,  &g_jumps, &g_cal,  &g_list};
+                                     &g_env,    &g_guard,  &g_jumps, &g_cal,  &g_list,
+                                     &g_tune};   // sixteen: Diagnostics' limit
     for (hostlink::GaugeBase* g : gauges) debug.Watch(*g);
     g_cal.Set(hw.IsCalibrated());
     host.Extend(debug);
