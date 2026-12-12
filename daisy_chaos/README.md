@@ -6,8 +6,12 @@
 > glides onto the nearest semitone and stays there. V/OCT adds to it as before, and
 > reaches the octaves above and below. David's decision, after finding the five-octave
 > knob hard to tune by (`docs/SECRET.md`, "Tuning by the knob", with a measurement of
-> which models hold a note). Built; not yet flashed or played. **v1.2.0 is the release,
-> and the paragraphs below describe it.**
+> which models hold a note). **On David's module since 2026-12-12** (`make program-live`,
+> built at `28f3f16`, SHA-256 `15b09f86…`): it reports that commit, and its new `tune`
+> gauge read 20.0000 semitones with the knob at rest, then followed the knob as he turned
+> it. Not yet played for a verdict. That day `hz` sat two and a half octaves below the
+> knob, which is −2.51 V on J3: right if something was patched there, a fault to look at
+> if nothing was. **v1.2.0 is the release, and the paragraphs below describe it.**
 >
 > **Released: v1.2.0, 2026-12-10.** Tag `secret-v1.2.0`, assets `secret-v1.2.0.bin`
 > and `secret-v1.2.0-NOTICES.txt`; the page is at

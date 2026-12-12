@@ -973,7 +973,10 @@ firmwares, and `tools/tunetest.cpp` checks it on the host against a pot with the
 Teensy's steps and noise: a pot at rest plays one pitch exactly on a semitone, a
 sweep (3 s or 20 s) follows the pot with no jump and never settles on the way, and a
 stop lands on the nearest semitone within half a second. Built for both modules as
-**1.3.0-dev**; not yet flashed or played, and 1.2.0 is still the release.
+**1.3.0-dev**, and 1.2.0 is still the release. **On David's Alchemy Lab since
+2026-12-12** (`28f3f16`): its `tune` gauge read exactly 20 semitones with the knob at
+rest and followed the knob when he turned it. Not yet played for a verdict; the Teensy
+is built and not flashed.
 
 ### Step caps, measured on the board (2026-10-01)
 
