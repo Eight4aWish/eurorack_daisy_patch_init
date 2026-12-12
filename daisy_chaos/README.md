@@ -1,5 +1,14 @@
 # daisy_chaos: Secret
 
+> **In the source since 2026-12-12, unreleased (1.3.0-dev): TUNE is three octaves and
+> stops on a note.** It spans A1 to A4, 55–440 Hz, where it ran 27.5–880 Hz. While the
+> knob turns the pitch follows it; a quarter of a second after it stops, the pitch
+> glides onto the nearest semitone and stays there. V/OCT adds to it as before, and
+> reaches the octaves above and below. David's decision, after finding the five-octave
+> knob hard to tune by (`docs/SECRET.md`, "Tuning by the knob", with a measurement of
+> which models hold a note). Built; not yet flashed or played. **v1.2.0 is the release,
+> and the paragraphs below describe it.**
+>
 > **Released: v1.2.0, 2026-12-10.** Tag `secret-v1.2.0`, assets `secret-v1.2.0.bin`
 > and `secret-v1.2.0-NOTICES.txt`; the page is at
 > <https://eight4awish.com/modules/secret/>. Twenty-four models on two buttons: B1,
@@ -89,7 +98,7 @@ panel (`docs/TEENSY_CHAOS.md` there).
 
 | Control | Job |
 | --- | --- |
-| P1 **TUNE** | 27.5–880 Hz, exponential; plus V/OCT on J3 |
+| P1 **TUNE** | 55–440 Hz (A1 to A4), exponential, settling on the nearest semitone when the knob stops; plus V/OCT on J3, unquantised. In v1.2.0 and before: 27.5–880 Hz, with no settle |
 | P2 **CHAOS** | the bifurcation parameter; plus CV on J5 |
 | P3 **CHAR** | the secondary parameter |
 | P4 **TAME** | delayed feedback, from none (0) to the model's full gain (1); plus CV on J6 |

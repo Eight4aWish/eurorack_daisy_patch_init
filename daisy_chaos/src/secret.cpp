@@ -12,7 +12,8 @@
 // in (J2), FREEZE, a two-point V/Oct calibration of our own, and LED display of
 // the attractor's state. The rings show the knobs, CV included.
 //
-//   P1 TUNE   27.5-880 Hz, exponential; + V/OCT (J3)
+//   P1 TUNE   55-440 Hz (A1-A4), exponential, settling on the nearest semitone
+//             when the knob stops (chaos_core/TuneKnob.h); + V/OCT (J3)
 //   P2 CHAOS  the bifurcation parameter; + CV (J5)
 //   P3 CHAR   the secondary parameter
 //   P4 TAME   delayed feedback onto the system's own orbits, none (0) to full (1); + CV (J6)
@@ -58,6 +59,7 @@
 #include "alchemy/surface/virtual_knob.h"
 
 #include "chaos_core/Registry.h"
+#include "chaos_core/TuneKnob.h"
 #include "chaos_core/Voice.h"
 
 #include <math.h>
@@ -94,8 +96,10 @@ static constexpr float kDecMinMs = 2.0f, kDecMaxMs = 2000.0f;
 static constexpr float kRelMinMs = 2.0f, kRelMaxMs = 4000.0f;
 
 /* ── Knobs ──────────────────────────────────────────────────────────────── */
+// The pitch itself comes from TuneKnob, fed tune.Norm() in Poll(): the pot's travel
+// with a note where it stops. Exp() here is the same range, for the host's display.
 static VirtualKnob tune = VirtualKnob(kPotTopLeft, "Tune")
-    .Exp(27.5f, 880.0f)
+    .Exp(TuneKnob::kLowHz, TuneKnob::kLowHz * 8.0f)
     .Ring(Level({0xFF, 0xB0, 0x40}));
 
 static VirtualKnob chaos = VirtualKnob(kPotTopRight, "Chaos")
@@ -217,7 +221,7 @@ static void Render(uint32_t /*t_ms*/)
 // click log below to hostlink-cli and the web programmer's Device console:
 //   node deps/alchemy-sdk/tools/hostlink-cli/hostlink.mjs -p /dev/cu.usbmodem<serial> watch
 // On macOS use the cu.* node; the CLI's tty.* default blocks on open.
-static hostlink::Host        host("secret", "Secret", "1.2.0", SECRET_GIT_HASH);
+static hostlink::Host        host("secret", "Secret", "1.3.0-dev", SECRET_GIT_HASH);
 static hostlink::Diagnostics debug;
 
 static hostlink::Gauge<float>    g_cpuAvg ("cpu.avg",   "CPU average");
@@ -409,10 +413,15 @@ static void AudioCallback(daisy::AudioHandle::InputBuffer  /*in*/,
 }
 
 /* ── 1 ms poll: gate, V/Oct, knobs + CV -> Params ───────────────────────── */
-static bool s_gateHigh = false;
+static bool     s_gateHigh = false;
+static TuneKnob s_tune;
 
-static void Poll(uint32_t /*t_ms*/)
+static void Poll(uint32_t t_ms)
 {
+    static uint32_t lastMs = t_ms;
+    const float dtMs = static_cast<float>(t_ms - lastMs);
+    lastMs = t_ms;
+
     // GATE, with hysteresis. Only Gated acts on it, and the voice does that itself
     // (setReseedOnGate in main): each note's attack waits for its channel to cross
     // zero, and a gate re-seeds the attractor only from silence.
@@ -426,7 +435,7 @@ static void Poll(uint32_t /*t_ms*/)
     Params p;
     p.chaos  = a->chaosMin + chaos.Norm()     * (a->chaosMax - a->chaosMin);
     p.charV  = a->charMin  + character.Norm() * (a->charMax  - a->charMin);
-    p.hz     = tune.Value() * exp2f(hw.cv_jacks[kJackVoct].Volts());
+    p.hz     = s_tune.update(tune.Norm(), dtMs) * exp2f(hw.cv_jacks[kJackVoct].Volts());
     p.tame   = tame.Norm();
     const float adN = attackDecay.Norm(), srN = sustainRelease.Norm();
     p.atkMs   = ExpoMap(adN, kAtkMinMs, kAtkMaxMs);

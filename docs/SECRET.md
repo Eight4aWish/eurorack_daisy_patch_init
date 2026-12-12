@@ -899,6 +899,82 @@ that day) on the site's render and in the panel files (`daisy_chaos/panel/`; the
 v1.1.0 read MODEL and leave B2 blank). The Teensy's menu was played the same day: "teensy menu
 works fine. module continues to sound awesome" (David).
 
+### Tuning by the knob (2026-12-12)
+
+David, after playing 1.2.0 on both modules: "it is quite hard to tune any of the chaos
+models using the coarse tuning knob." Two causes, and they are separate.
+
+**The knob.** TUNE ran five octaves, 27.5–880 Hz, in one turn with no fine control:
+about 5° of the pot to a semitone, and on the Teensy's 10-bit pot a count was 6 cents,
+with a count or two of noise. No model can be put on a note by hand like that, Van der
+Pol included.
+
+**The models.** `tools/tunewalk.cpp` plays one note, 220 Hz, at 81 knob positions
+(9 CHAOS × 9 CHAR, 5% to 95% of each pot) and measures the pitch heard with McLeod's
+method, searching two and a half octaves either side. A position is *clear* if its
+clarity is 0.8 or more (the same clarity as the "free clarity" above: 1 is exactly
+periodic), *on the note* if it is clear and within 50 cents of 220 Hz, and *octave
+below* if it is clear and within 50 cents of 110 Hz. Out of 81, step caps lifted:
+
+| Model | TAME 0: clear / on the note / octave below | TAME 0.5 | TAME 1 |
+| --- | --- | --- | --- |
+| Van der Pol | 81 / 81 / 0 | 81 / 81 / 0 | 81 / 81 / 0 |
+| Coupled Rössler | 80 / 67 / 0 | 81 / 81 / 0 | 81 / 81 / 0 |
+| Aizawa | 80 / 23 / 16 | 81 / 41 / 14 | 81 / 79 / 0 |
+| Forced Brusselator | 78 / 61 / 10 | 81 / 65 / 12 | 81 / 77 / 0 |
+| Ueda | 77 / 53 / 1 | 80 / 63 / 0 | 81 / 75 / 0 |
+| Driven pendulum | 56 / 41 / 4 | 53 / 53 / 0 | 74 / 71 / 0 |
+| Duffing | 55 / 44 / 3 | 67 / 46 / 6 | 74 / 62 / 0 |
+| Sprott G | 68 / 31 / 29 | 80 / 55 / 2 | 81 / 61 / 0 |
+| Rössler | 56 / 37 / 9 | 81 / 45 / 1 | 81 / 54 / 0 |
+| Sprott K | 72 / 18 / 43 | 78 / 27 / 29 | 81 / 51 / 0 |
+| Hindmarsh–Rose | 69 / 41 / 7 | 73 / 41 / 1 | 57 / 41 / 1 |
+| Sprott P | 77 / 45 / 28 | 81 / 39 / 36 | 81 / 40 / 36 |
+| Lorenz–Lü–Chen | 42 / 35 / 0 | 42 / 35 / 0 | 42 / 35 / 0 |
+| Genesio–Tesi | 66 / 28 / 28 | 77 / 29 / 30 | 78 / 34 / 26 |
+| Moore–Spiegel | 69 / 31 / 1 | 69 / 30 / 0 | 75 / 30 / 0 |
+| Chaotic Colpitts | 50 / 13 / 12 | 67 / 19 / 8 | 71 / 24 / 0 |
+| Thomas | 64 / 20 / 6 | 64 / 20 / 6 | 64 / 20 / 6 |
+| Rikitake | 24 / 17 / 0 | 24 / 17 / 0 | 24 / 17 / 0 |
+| Arneodo | 40 / 16 / 17 | 40 / 16 / 17 | 40 / 16 / 17 |
+| Shimizu–Morioka | 25 / 14 / 3 | 25 / 14 / 3 | 25 / 14 / 3 |
+| Sprott H | 53 / 12 / 28 | 53 / 12 / 28 | 53 / 12 / 28 |
+| Lorenz | 16 / 11 / 0 | 16 / 11 / 0 | 16 / 11 / 0 |
+| Chua | 32 / 7 / 6 | 32 / 7 / 6 | 32 / 7 / 6 |
+| Dadras | 22 / 11 / 1 | 25 / 10 / 1 | 27 / 4 / 1 |
+
+- **Ten models hold a note over most of their plane once TAME is up** (the first ten
+  rows, 51 to 81 positions of 81), so TAME is already the tuning control: tune with it
+  up, then back it off.
+- **Where a clear position is not on the note it has mostly jumped, not drifted**: an
+  octave below where a period has doubled, a twelfth or two octaves below where it has
+  tripled or quadrupled. Sprott K, Sprott P, Sprott H and Genesio–Tesi sit an octave
+  down over about a third or more of their planes. That is the sound of period doubling, a
+  sub-octave arriving under the note, and it is left alone: the pitch tables could be
+  re-referenced so the note stays and an overtone appears instead, but that is a
+  change of voicing, David's to ask for.
+- **Three are off by no musical interval.** Moore–Spiegel is two to three semitones
+  from the note over half its plane (`tametest`: 211–279 cents by zero crossings, about
+  340 by McLeod, at every pitch), and Chaotic Colpitts and Thomas wander. Their pitch
+  tables follow the zero-crossing rate to somewhere the ear does not. Measuring those
+  three tables by heard pitch is a host experiment not yet run.
+- **Seven have no note to tune** (Lorenz, Chua, Rikitake, Shimizu–Morioka, Arneodo,
+  Sprott H, Dadras: 4 to 17 positions on the note). Nothing short of forcing a pitch
+  on them would change that, and hard sync was ruled out on 2026-10-09. On those TUNE
+  is register and speed.
+
+**Decided (David, 2026-12-12): "three octaves with the semitone settle on both."**
+TUNE now spans A1 to A4, 55–440 Hz, about 8° to a semitone. While it is turned the
+pitch follows it; when it has been still for a quarter of a second the pitch glides
+onto the nearest semitone (A = 440 Hz) and stays until the knob is turned again.
+V/OCT adds to it unquantised, and reaches the octaves below 55 Hz and above 440 Hz
+that the knob no longer does. The law is `chaos_core/TuneKnob.h`, shared by both
+firmwares, and `tools/tunetest.cpp` checks it on the host against a pot with the
+Teensy's steps and noise: a pot at rest plays one pitch exactly on a semitone, a
+sweep (3 s or 20 s) follows the pot with no jump and never settles on the way, and a
+stop lands on the nearest semitone within half a second. Built for both modules as
+**1.3.0-dev**; not yet flashed or played, and 1.2.0 is still the release.
+
 ### Step caps, measured on the board (2026-10-01)
 
 `make BENCH=1` times every model at its step cap at power-on, before audio

@@ -18,6 +18,9 @@ for the reference consumer.
   the drive terms, state save/load)
 - `include/chaos_core/Voice.h`: one playable voice: oversampling schedule, TAME,
   envelope, DC blocking, limiter
+- `include/chaos_core/TuneKnob.h`: the TUNE pot's law, for both firmwares: three octaves
+  (55–440 Hz), following the pot while it turns and settling on the nearest semitone
+  when it stops (2026-12-12)
 - `include/chaos_core/PitchTables.h`: **generated** by `tools/pitchmap.cpp
   --emit`; the natural-frequency grids `Voice::setPitch()` tunes with
 - `include/chaos_core/Attractors.h` — bank 1, the six original attractors, RK4
@@ -46,6 +49,11 @@ for the reference consumer.
 - `tools/tametest.cpp`: plays notes through `setPitch()` and measures them,
   in cents and clarity, across pitch and TAME; fails if a model with no TAME
   (`tameGain` 0) changes at all with TAME
+- `tools/tunewalk.cpp`: with TUNE left alone, how many of 81 CHAOS × CHAR positions
+  stay on the note, drop an octave, or have no clear pitch, per model and TAME
+- `tools/tunetest.cpp`: `TuneKnob` against a pot with the Teensy's steps and noise:
+  one pitch at rest, no jump in a sweep, the nearest semitone at a stop
+- `tools/measure.h`: the pitch estimators `tametest` and `tunewalk` share
 - `tools/registermap.cpp`: the octave a driven model actually sounds in, over its
   whole CHAOS × CHAR plane
 - `tools/tamerender.cpp`: audition WAVs of TAME sweeps and arpeggios
