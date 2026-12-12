@@ -975,8 +975,10 @@ sweep (3 s or 20 s) follows the pot with no jump and never settles on the way, a
 stop lands on the nearest semitone within half a second. Built for both modules as
 **1.3.0-dev**, and 1.2.0 is still the release. **On David's Alchemy Lab since
 2026-12-12** (`28f3f16`): its `tune` gauge read exactly 20 semitones with the knob at
-rest and followed the knob when he turned it. Not yet played for a verdict; the Teensy
-is built and not flashed.
+rest and followed the knob when he turned it. **On the Teensy since the same day**
+(`eurorack_modules` `f5bee8f`). Neither has been played for a verdict: the first listen
+on the Alchemy Lab was through a mis-patched V/OCT (−3.1 V and falling), three octaves
+below the knob.
 
 ### Step caps, measured on the board (2026-10-01)
 
