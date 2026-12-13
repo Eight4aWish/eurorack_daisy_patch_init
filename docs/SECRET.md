@@ -998,7 +998,9 @@ unquantised. The centre is C3 (130.81 Hz) with 0 V on V/OCT, the convention
 Teensy's 10-bit pot is 0.4 cents, where it was 6 on three octaves. `tunetest` checks the
 new law: C3 at the centre, 200 cents to each end, a noisy pot at rest within 0.5 cents,
 and a tenth of the pot worth 40 cents anywhere on its travel. Built for both modules on
-2026-12-13 and on neither yet. Outside its reach: Moore–Spiegel, Colpitts and Thomas,
+2026-12-13. **On David's Alchemy Lab since that day** (`d183bba`, `make program-live`): it
+reports that commit, and its `tune` gauge read −0.18 semitones with the knob near its
+centre. Not yet on the Teensy, and not yet played. Outside its reach: Moore–Spiegel, Colpitts and Thomas,
 which sit two semitones or more from the note over much of their planes (above), and the
 octave drops, which are the sound.
 

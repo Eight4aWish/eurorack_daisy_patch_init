@@ -5,8 +5,9 @@
 > (130.81 Hz) with 0 V on J3, and V/OCT sets the note and the octave. David's decision
 > after playing the three-octave knob below: it stopped on a semitone and each model then
 > sat its own 20 to 40 cents off, so the knob's job is to trim a model by ear
-> (`docs/SECRET.md`, "Tuning by the knob"). Built, and not yet on the module, which runs
-> the build of 2026-12-12 described next.
+> (`docs/SECRET.md`, "Tuning by the knob"). **On David's module since 2026-12-13** (`make program-live`,
+> built at `d183bba`, SHA-256 `1395f12c…`): it reports that commit, and its `tune` gauge
+> read −0.18 semitones with the knob near its centre. Not yet played.
 >
 > **2026-12-12, superseded the next day: TUNE was three octaves and
 > stopped on a note.** It spanned A1 to A4, 55–440 Hz, where it ran 27.5–880 Hz. While the
