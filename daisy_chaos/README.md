@@ -1,7 +1,15 @@
 # daisy_chaos: Secret
 
-> **In the source since 2026-12-12, unreleased (1.3.0-dev): TUNE is three octaves and
-> stops on a note.** It spans A1 to A4, 55–440 Hz, where it ran 27.5–880 Hz. While the
+> **In the source since 2026-12-13, unreleased (1.3.0-dev): TUNE is a fine tune.** Two
+> semitones either side of its centre, even in cents and unquantised; the centre is C3
+> (130.81 Hz) with 0 V on J3, and V/OCT sets the note and the octave. David's decision
+> after playing the three-octave knob below: it stopped on a semitone and each model then
+> sat its own 20 to 40 cents off, so the knob's job is to trim a model by ear
+> (`docs/SECRET.md`, "Tuning by the knob"). Built, and not yet on the module, which runs
+> the build of 2026-12-12 described next.
+>
+> **2026-12-12, superseded the next day: TUNE was three octaves and
+> stopped on a note.** It spanned A1 to A4, 55–440 Hz, where it ran 27.5–880 Hz. While the
 > knob turns the pitch follows it; a quarter of a second after it stops, the pitch
 > glides onto the nearest semitone and stays there. V/OCT adds to it as before, and
 > reaches the octaves above and below. David's decision, after finding the five-octave
@@ -104,7 +112,7 @@ panel (`docs/TEENSY_CHAOS.md` there).
 
 | Control | Job |
 | --- | --- |
-| P1 **TUNE** | 55–440 Hz (A1 to A4), exponential, settling on the nearest semitone when the knob stops; plus V/OCT on J3, unquantised. In v1.2.0 and before: 27.5–880 Hz, with no settle |
+| P1 **TUNE** | a fine tune: two semitones either side of C3 (130.81 Hz) at its centre, unquantised; V/OCT on J3 sets the note and the octave. In v1.2.0 and before: 27.5–880 Hz across the knob |
 | P2 **CHAOS** | the bifurcation parameter; plus CV on J5 |
 | P3 **CHAR** | the secondary parameter |
 | P4 **TAME** | delayed feedback, from none (0) to the model's full gain (1); plus CV on J6 |
@@ -305,7 +313,7 @@ hang is the port, not the firmware.
 | `gov.scale` | load governor: 1 = not throttling |
 | `steps` | RK4 steps per sample the current pitch asks for, which sets the cost |
 | `model`, `hz`, `chaos`, `char`, `tame`, `gate`, `env` | what the DSP is getting |
-| `tune` | TUNE's share of `hz`, in semitones above 55 Hz: a whole number once the knob has settled on a note. The rest of `hz` is V/OCT. The sixteenth gauge, which is the SDK's limit |
+| `tune` | TUNE's trim, in semitones from C3: −2 to +2, 0 at the knob's centre. The rest of `hz` is V/OCT. The sixteenth gauge, which is the SDK's limit |
 | `guard` | divergence-guard re-seeds on the current model |
 | `jumps` | output discontinuities seen (see below) |
 | `cal` | whether the board's CV calibration record was found |
@@ -325,7 +333,7 @@ In order, so a failure points at one thing:
 
 1. **It boots.** The rings show the six knob positions, B1's LED is orange
    (Rössler) and B2 is dark.
-2. **Sound.** J9/J10 into the mixer, TUNE at noon (~155 Hz), TAME at 0: Rössler's
+2. **Sound.** J9/J10 into the mixer, TUNE at noon (C3, about 131 Hz, with nothing in J3; v1.2.0: ~155 Hz), TAME at 0: Rössler's
    rough, pitched drone.
 3. **TAME.** Turn it up on Rössler: rough, then smoother by halfway, then a clean
    tone. Try each model on B1 against the table above. These are the listening

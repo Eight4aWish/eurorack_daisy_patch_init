@@ -12,8 +12,8 @@
 // in (J2), FREEZE, a two-point V/Oct calibration of our own, and LED display of
 // the attractor's state. The rings show the knobs, CV included.
 //
-//   P1 TUNE   55-440 Hz (A1-A4), exponential, settling on the nearest semitone
-//             when the knob stops (chaos_core/TuneKnob.h); + V/OCT (J3)
+//   P1 TUNE   fine tune: two semitones either side of C3 at its centre, unquantised
+//             (chaos_core/TuneKnob.h); + V/OCT (J3), which sets the note and the octave
 //   P2 CHAOS  the bifurcation parameter; + CV (J5)
 //   P3 CHAR   the secondary parameter
 //   P4 TAME   delayed feedback onto the system's own orbits, none (0) to full (1); + CV (J6)
@@ -96,10 +96,10 @@ static constexpr float kDecMinMs = 2.0f, kDecMaxMs = 2000.0f;
 static constexpr float kRelMinMs = 2.0f, kRelMaxMs = 4000.0f;
 
 /* ── Knobs ──────────────────────────────────────────────────────────────── */
-// The pitch itself comes from TuneKnob, fed tune.Norm() in Poll(): the pot's travel
-// with a note where it stops. Exp() here is the same range, for the host's display.
+// The pitch itself comes from TuneKnob, fed tune.Norm() in Poll(): a fine tune, a whole
+// tone either side of C3. Exp() here is the same range, for the host's display.
 static VirtualKnob tune = VirtualKnob(kPotTopLeft, "Tune")
-    .Exp(TuneKnob::kLowHz, TuneKnob::kLowHz * 8.0f)
+    .Exp(TuneKnob::lowHz(), TuneKnob::highHz())
     .Ring(Level({0xFF, 0xB0, 0x40}));
 
 static VirtualKnob chaos = VirtualKnob(kPotTopRight, "Chaos")
@@ -231,7 +231,7 @@ static hostlink::Gauge<float>    g_steps  ("steps",     "RK4 steps per sample");
 static hostlink::Gauge<uint32_t> g_model  ("model",     "Model (0-23, chaos_core's order)");
 static hostlink::Gauge<uint32_t> g_list   ("list",      "Button playing (0 = B1 pitched, 1 = B2 wild)");
 static hostlink::Gauge<float>    g_hz     ("hz",        "Pitch");
-static hostlink::Gauge<float>    g_tune   ("tune",      "TUNE, semitones above 55 Hz (whole = settled on a note)");
+static hostlink::Gauge<float>    g_tune   ("tune",      "TUNE, semitones from C3 (-2 to +2; 0 = the knob's centre)");
 static hostlink::Gauge<float>    g_chaos  ("chaos",     "CHAOS value");
 static hostlink::Gauge<float>    g_char   ("char",      "CHAR value");
 static hostlink::Gauge<float>    g_tame   ("tame",      "TAME");

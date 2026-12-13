@@ -980,6 +980,28 @@ rest and followed the knob when he turned it. **On the Teensy since the same day
 on the Alchemy Lab was through a mis-patched V/OCT (−3.1 V and falling), three octaves
 below the knob.
 
+**Played, and changed again (David, 2026-12-13):** "the tuning is quantised but usually
+off pitch by 20-40 cents", and "the extent to which the sound is off key depends on the
+model". The knob landed on a semitone and the model then missed it by its own amount:
+the pitch tables above, which count anything within 50 cents as on the note. In
+`tunewalk` most of the pitched models have a median within 5 cents of the note, and a
+few sit further off at some TAME settings (Rössler 23 cents flat at TAME 0.5, Aizawa 20
+flat at 0.5, the pendulum 19 flat at TAME 1, Sprott K 16 sharp at TAME 1). So the
+settle bought nothing, and what the knob has to do is trim each model by ear. His
+decision: "the tuning knob needs to be fine tuning up and down say one whole note. If I
+want to move up or down further than that I would mess with the thing which is creating
+the 1v/oct pitch information."
+
+**TUNE is now a fine tune**: two semitones either side of its centre, even in cents,
+unquantised. The centre is C3 (130.81 Hz) with 0 V on V/OCT, the convention
+`daisy_multiosc` already uses, and V/OCT sets the note and the octave. A count of the
+Teensy's 10-bit pot is 0.4 cents, where it was 6 on three octaves. `tunetest` checks the
+new law: C3 at the centre, 200 cents to each end, a noisy pot at rest within 0.5 cents,
+and a tenth of the pot worth 40 cents anywhere on its travel. Built for both modules on
+2026-12-13 and on neither yet. Outside its reach: Moore–Spiegel, Colpitts and Thomas,
+which sit two semitones or more from the note over much of their planes (above), and the
+octave drops, which are the sound.
+
 ### Step caps, measured on the board (2026-10-01)
 
 `make BENCH=1` times every model at its step cap at power-on, before audio
