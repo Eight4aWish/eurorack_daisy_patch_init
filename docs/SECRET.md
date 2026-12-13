@@ -842,6 +842,11 @@ starts to repeat. One real take per model (free, TAME rising, TAME full) drives
 it. The proposal is three animations: equations to waves on a ladder of Van der
 Pol, Rössler, Lorenz; the four families; and TAME on Rössler against Lorenz.
 
+**Secret (Teensy), 2026-12-13: the menu below is gone.** After playing it David asked
+for the Alchemy Lab's two lists of twelve and no menu: one button, tap for the next
+model, hold for the other list, longer hold for the envelope page
+(`eurorack_modules/docs/TEENSY_CHAOS.md`). What follows is the record of the menu.
+
 **Secret (Teensy): David's direction, 2026-12-09**, to be worked through before
 it is built: a long press opens a main menu; its items are four banks, A to D, of
 six models each, and Settings, which holds the envelope. The four families above
@@ -1001,7 +1006,7 @@ and a tenth of the pot worth 40 cents anywhere on its travel. Built for both mod
 2026-12-13. **On David's Alchemy Lab since that day** (`d183bba`, `make program-live`): it
 reports that commit, and its `tune` gauge read −0.18 semitones with the knob near its
 centre. Played by him there the same day: "that works". On the Teensy since then too
-(`eurorack_modules` `af6b0f9`), not yet played there. Outside its reach: Moore–Spiegel, Colpitts and Thomas,
+(`eurorack_modules` `af6b0f9`). David, of both: "the tuning work really well". Outside its reach: Moore–Spiegel, Colpitts and Thomas,
 which sit two semitones or more from the note over much of their planes (above), and the
 octave drops, which are the sound.
 
