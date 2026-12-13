@@ -7,7 +7,7 @@
 > sat its own 20 to 40 cents off, so the knob's job is to trim a model by ear
 > (`docs/SECRET.md`, "Tuning by the knob"). **On David's module since 2026-12-13** (`make program-live`,
 > built at `d183bba`, SHA-256 `1395f12c…`): it reports that commit, and its `tune` gauge
-> read −0.18 semitones with the knob near its centre. Not yet played.
+> read −0.18 semitones with the knob near its centre. Played the same day: "that works" (David).
 >
 > **2026-12-12, superseded the next day: TUNE was three octaves and
 > stopped on a note.** It spanned A1 to A4, 55–440 Hz, where it ran 27.5–880 Hz. While the
