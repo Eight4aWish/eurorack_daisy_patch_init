@@ -1000,7 +1000,8 @@ new law: C3 at the centre, 200 cents to each end, a noisy pot at rest within 0.5
 and a tenth of the pot worth 40 cents anywhere on its travel. Built for both modules on
 2026-12-13. **On David's Alchemy Lab since that day** (`d183bba`, `make program-live`): it
 reports that commit, and its `tune` gauge read −0.18 semitones with the knob near its
-centre. Played by him there the same day: "that works". Not yet on the Teensy. Outside its reach: Moore–Spiegel, Colpitts and Thomas,
+centre. Played by him there the same day: "that works". On the Teensy since then too
+(`eurorack_modules` `af6b0f9`), not yet played there. Outside its reach: Moore–Spiegel, Colpitts and Thomas,
 which sit two semitones or more from the note over much of their planes (above), and the
 octave drops, which are the sound.
 
