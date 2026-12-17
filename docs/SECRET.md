@@ -1010,6 +1010,11 @@ centre. Played by him there the same day: "that works". On the Teensy since then
 which sit two semitones or more from the note over much of their planes (above), and the
 octave drops, which are the sound.
 
+**Released as v1.3.0 on 2026-12-17** (tag `secret-v1.3.0`), with one more change, David's
+idea that day: TAME's ring stays dark on the eight models it has no hold on
+(`tameGain` 0). On his module the same day: "the dark ring is clear". The Teensy shows
+`TAME --` on the same eight.
+
 ### Step caps, measured on the board (2026-10-01)
 
 `make BENCH=1` times every model at its step cap at power-on, before audio

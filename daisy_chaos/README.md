@@ -1,32 +1,21 @@
 # daisy_chaos: Secret
 
-> **In the source since 2026-12-13, unreleased (1.3.0-dev): TUNE is a fine tune.** Two
-> semitones either side of its centre, even in cents and unquantised; the centre is C3
-> (130.81 Hz) with 0 V on J3, and V/OCT sets the note and the octave. David's decision
-> after playing the three-octave knob below: it stopped on a semitone and each model then
-> sat its own 20 to 40 cents off, so the knob's job is to trim a model by ear
-> (`docs/SECRET.md`, "Tuning by the knob"). **On David's module since 2026-12-13** (`make program-live`,
-> built at `d183bba`, SHA-256 `1395f12c…`): it reports that commit, and its `tune` gauge
-> read −0.18 semitones with the knob near its centre. Played the same day: "that works" (David).
+> **Released: v1.3.0, 2026-12-17.** Tag `secret-v1.3.0`, assets `secret-v1.3.0.bin`
+> and `secret-v1.3.0-NOTICES.txt`; the page is at
+> <https://eight4awish.com/modules/secret/>. Two changes from v1.2.0, both played on
+> David's module first:
 >
-> **2026-12-12, superseded the next day: TUNE was three octaves and
-> stopped on a note.** It spanned A1 to A4, 55–440 Hz, where it ran 27.5–880 Hz. While the
-> knob turns the pitch follows it; a quarter of a second after it stops, the pitch
-> glides onto the nearest semitone and stays there. V/OCT adds to it as before, and
-> reaches the octaves above and below. David's decision, after finding the five-octave
-> knob hard to tune by (`docs/SECRET.md`, "Tuning by the knob", with a measurement of
-> which models hold a note). **On David's module since 2026-12-12** (`make program-live`,
-> built at `28f3f16`, SHA-256 `15b09f86…`): it reports that commit, and its new `tune`
-> gauge read 20.0000 semitones with the knob at rest, then followed the knob as he turned
-> it. On first play it sounded wrong ("a strange beating"): J3 read −3.1 V, falling about
-> 1.8 mV a second, so the voice was at 17–28 Hz. That was a patching mistake (David), not
-> the module, and it was the `tune` gauge beside `hz` that showed where the pitch had gone.
-> Not yet played for a verdict with J3 patched as meant. **v1.2.0 is the release, and the
-> paragraphs below describe it.**
+> - **TUNE is a fine tune.** Two semitones either side of its centre, even in cents and
+>   unquantised; the centre is C3 (130.81 Hz) with 0 V on J3, and V/OCT sets the note and
+>   the octave. It ran 27.5–880 Hz before. Each model sits its own distance off the note,
+>   so the knob's job is to trim a model by ear. On 2026-12-12 it was three octaves with a
+>   semitone settle, for a day; why that went is in `docs/SECRET.md`, "Tuning by the knob".
+>   On his module since 2026-12-13: "the tuning work really well".
+> - **TAME's ring stays dark on the eight models TAME has no hold on.** David's idea,
+>   2026-12-17, and on his module that day: "the dark ring is clear".
 >
-> **Released: v1.2.0, 2026-12-10.** Tag `secret-v1.2.0`, assets `secret-v1.2.0.bin`
-> and `secret-v1.2.0-NOTICES.txt`; the page is at
-> <https://eight4awish.com/modules/secret/>. Twenty-four models on two buttons: B1,
+> **v1.2.0, 2026-12-10.** Tag `secret-v1.2.0`, assets `secret-v1.2.0.bin`
+> and `secret-v1.2.0-NOTICES.txt`. Twenty-four models on two buttons: B1,
 > PITCHED, steps through twelve that hold a pitch, and B2, WILD, through twelve that
 > wander. Twelve of the twenty-four are new, chosen by ear from fifteen measured
 > candidates (`docs/SECRET.md`, section 3). A model may spend about 80% of an audio
@@ -106,7 +95,7 @@ turns. The ones that won't be tamed stay free.
 *Seven for a secret, never to be told.* **Secret** is the release name. It
 succeeds the Teensy 4.1 **Chaos** module in
 [`eurorack_modules`](https://github.com/Eight4aWish/eurorack_modules), whose
-hardware has run Secret too since 2026-11-11, with the same twelve models on its own
+hardware has run Secret too since 2026-11-11, with the same twenty-four models on its own
 panel (`docs/TEENSY_CHAOS.md` there).
 
 ## Panel
@@ -193,7 +182,7 @@ What each one is, and why it was chosen, is in `docs/SECRET.md`, section 3.
 
 CV into CHAOS and TAME: ±5 V sweeps the knob from its centre to either end. The
 rings show knob plus CV. TAME's ring stays dark on the eight models TAME has no hold
-on (after v1.2.0). Each button's LED shows its current choice by colour.
+on (since v1.3.0). Each button's LED shows its current choice by colour.
 
 Boot gestures belong to the board: **B3** held at power-on enters DFU for
 flashing, and **B1 + B2** runs the factory CV calibration.
