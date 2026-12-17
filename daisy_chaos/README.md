@@ -192,7 +192,8 @@ were played on the module the next day, but these rows were not checked one by o
 What each one is, and why it was chosen, is in `docs/SECRET.md`, section 3.
 
 CV into CHAOS and TAME: ±5 V sweeps the knob from its centre to either end. The
-rings show knob plus CV. Each button's LED shows its current choice by colour.
+rings show knob plus CV. TAME's ring stays dark on the eight models TAME has no hold
+on (after v1.2.0). Each button's LED shows its current choice by colour.
 
 Boot gestures belong to the board: **B3** held at power-on enters DFU for
 flashing, and **B1 + B2** runs the factory CV calibration.

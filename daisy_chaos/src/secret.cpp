@@ -208,11 +208,12 @@ static void TapList(uint8_t list, const VirtualButton& b)
 static void TapPitched(void*) { TapList(LIST_PITCHED, pitchedButton); }
 static void TapWild(void*)    { TapList(LIST_WILD, wildButton); }
 
-// After the SDK has painted both buttons in their models' colours: the one that
-// is not playing goes dark.
+// After the SDK has painted the rings and both buttons: the button that is not
+// playing goes dark, and so does TAME's ring on a model TAME has no hold on.
 static void Render(uint32_t /*t_ms*/)
 {
     hw.leds.SetButtonPair(s_list == LIST_PITCHED ? kButtonB2 : kButtonB1, {0x00, 0x00, 0x00});
+    if (algos[CurrentModel()]->tameGain == 0.0f) hw.leds.ClearRing(kPotMiddleRight);
 }
 
 /* ── HostLink: reflashing and diagnostics over the front USB-C ──────────── */
