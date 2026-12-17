@@ -68,7 +68,7 @@ C_DEFS += -DALCHEMY_BOARD_V2
 
 # Reported over HostLink and in the boot log line, so hostlink-cli and the web
 # programmer can tell which build is on the module.
-GIT_HASH := $(shell git -C $(_P_DIR) rev-parse --short HEAD 2>/dev/null || echo unknown)
+GIT_HASH := $(shell git -C $(_P_DIR) rev-parse --short=7 HEAD 2>/dev/null || echo unknown)
 C_DEFS += -DSECRET_GIT_HASH=\"$(GIT_HASH)\"
 
 # make clean && make BENCH=1: at power-on, before audio starts, time every model

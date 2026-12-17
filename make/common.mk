@@ -35,6 +35,14 @@ DAISYSP_DIR  ?= $(DAISY_ROOT)/DaisySP
 MUTABLE_EURORACK ?= $(DEPS_ROOT)/mutable/eurorack
 
 # ----------------------------------------------------------------------------
+# The same file from any folder
+#
+# __FILE__ (in an assert, say) puts a source file's full path into the firmware,
+# so the .bin depended on where the repo was cloned. Record paths from the repo's
+# root instead.
+C_DEFS += -ffile-prefix-map=$(REPO_ROOT)/=
+
+# ----------------------------------------------------------------------------
 # Toolchain auto-detection
 #
 # libDaisy's core Makefile uses arm-none-eabi-gcc from PATH unless GCC_PATH is

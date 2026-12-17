@@ -14,6 +14,10 @@
 > - **TAME's ring stays dark on the eight models TAME has no hold on.** David's idea,
 >   2026-12-17, and on his module that day: "the dark ring is clear".
 >
+> The file was replaced later that day, and the tag moved to match, so that anyone can build
+> the same one (see [Build](#build)). The first one held the path of the folder it was built
+> in. It plays the same, so there is no need to update from it.
+>
 > **v1.2.0, 2026-12-10.** Tag `secret-v1.2.0`, assets `secret-v1.2.0.bin`
 > and `secret-v1.2.0-NOTICES.txt`. Twenty-four models on two buttons: B1,
 > PITCHED, steps through twelve that hold a pitch, and B2, WILD, through twelve that
@@ -239,7 +243,26 @@ make libdaisy      # once
 make               # build/secret.bin
 ```
 
-Needs `arm-none-eabi-gcc` 12 or later. The newlib "`_close` is not implemented"
+**To get the released file, byte for byte**, build the release's tag in a fresh clone with
+the compiler the release was built with, xPack GNU Arm Embedded GCC
+[12.3.1-1.2](https://github.com/xpack-dev-tools/arm-none-eabi-gcc-xpack/releases/tag/v12.3.1-1.2),
+the `darwin-arm64` download (Apple Silicon):
+
+```sh
+git clone --branch secret-v1.3.0 https://github.com/Eight4aWish/eurorack_daisy_patch_init.git
+cd eurorack_daisy_patch_init
+git submodule update --init --recursive deps/alchemy-sdk
+cd daisy_chaos
+export GCC_PATH=/path/to/xpack-arm-none-eabi-gcc-12.3.1-1.2/bin
+make libdaisy && make
+shasum -a 256 build/secret.bin     # compare with the release notes
+```
+
+The folder doesn't matter. The compiler does: another version gives a working build that isn't
+the same file, and so does the same version for another system, because its C library
+carries the paths it was itself built in.
+
+Any other build needs `arm-none-eabi-gcc` 12 or later. The newlib "`_close` is not implemented"
 link warnings are normal: the SDK's own template gives the same eight.
 
 **Measuring step caps:** `make clean && make BENCH=1`, then flash. At power-on,
