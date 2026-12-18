@@ -71,14 +71,14 @@ did nothing: libDaisy's switch reports a press a millisecond before it reports t
 button held, and the host took that millisecond for a release, so every press was
 an instant tap. v2.1 reads the button from its edges (`common/multiosc_core/gestures.h`),
 and `make check` in `common/tools` now drives every gesture against libDaisy's
-debounce on the Mac. v2.1 is built, not yet flashed. FM4OP's new
+debounce on the Mac. **v2.1 is on David's module, checked 2026-12-18:** the splash reads v2.1, the
+module holds its calibration, and "buttons and waves all work as intended". FM4OP's new
 DSP ran on the Mac over every algorithm, ratio set, Index and Feedback at their
 ends and notes from C1 to C8: every sample finite and inside full scale. The panel
-check passes. To try on the module: load it by SD card; a module already
-calibrated for Joy keeps its calibration.
+check passes. Loaded by SD card; a module already calibrated for Joy keeps its calibration.
 
 Before the redesign, FM4OP, INTVL and SCAN were hardware-verified on the module,
-and WAVES (2026-10-24) was never bench-tested.
+and WAVES (2026-10-24) had not been; it was played on the module with v2.1.
 
 **BYTEBEAT was taken out on 2026-10-24.** The Ogham in the rack is the module its
 code came from, so the engine duplicated hardware already there. It was never

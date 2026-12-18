@@ -7,7 +7,8 @@ OLED. The silk is fixed; each firmware gives the positions its own meaning, and 
 >
 > - **The contract below is implemented** by [`daisy_multiosc/`](../daisy_multiosc/), which hosts
 >   FM4OP, INTVL, SCAN and WAVES. It was redesigned with David on 2026-11-22 to work as his other
->   patch.Init apps do (Joy, Mirth, Wish, Sorrow): built the same day, **not yet flashed or played**.
+>   patch.Init apps do (Joy, Mirth, Wish, Sorrow): built the same day, and as v2.1 on his module and played by 2026-12-18 ("buttons and waves all
+>   work as intended").
 > - **Joy** (`daisy_braids_oled/`) and **Joy Lite** (`daisy_joy_lite/`) are separate firmwares on
 >   this panel. The contract follows their layout, attack and decay at the bottom, where it can:
 >   their map is under [Joy and Joy Lite](#joy-and-joy-lite).
