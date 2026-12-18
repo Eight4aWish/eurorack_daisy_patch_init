@@ -58,6 +58,9 @@ Hold **B7 at power-up** to calibrate V/Oct (no screen needed):
    **Three long blinks** — the capture didn't make sense (nothing patched, the wrong voltage, a slip):
    nothing is saved, and the module keeps what it had.
 
+*The next three paragraphs describe the source. The released Joy Lite is still v1.4.0, which
+keeps its calibration in its own settings and does not measure FM.*
+
 Calibration also measures the empty FM jack, and Joy Lite takes that reading off FM: each module's
 input reads a little off 0 V, which FM's 6 semitones a volt turned into a fixed detune of its own (since
 2026-11-21; see Joy's README). If never calibrated, defaults measured on one module are used. A

@@ -17,8 +17,8 @@ tag, in daisy_braids_oled/, common/ and deps/.
       STMicroelectronics · BSD-3-Clause
   - CMSIS core and STM32H7xx device files (in libDaisy)
       Arm Limited, STMicroelectronics · Apache-2.0
-  - STM32 USB Device Library (in libDaisy), STMicroelectronics, SLA0044 (Ultimate
-    Liberty). Its clause 2 asks for no notices with a binary that is a software
+  - STM32 USB Device and Host Libraries (in libDaisy), STMicroelectronics, SLA0044 (Ultimate
+    Liberty). Their clause 2 asks for no notices with a binary that is a software
     update for an STMicroelectronics device, which this is. Listed for completeness.
 
 Not affiliated with, or endorsed by, Mutable Instruments, Electrosmith, STMicroelectronics or Arm.

@@ -111,13 +111,16 @@ ran twice as fast, and the band-limited tables were chosen for a Nyquist twice
 as high as the one actually in use, so bright models aliased more than they
 should.
 
-> **v1.5 (2026-11-21):** the V/Oct calibration is the module's, kept once for Joy, Joy Lite, Wish and
+> **Released: v1.5.0, 2026-12-18.** Tag `joy-v1.5.0`, assets `joy.bin` and
+> `joy-v1.5.0-NOTICES.txt`. Joy Lite stays at v1.4.0 for now. The V/Oct calibration is the module's, kept once for Joy, Joy Lite, Wish and
 > MultiOsc (see [Calibration](#calibration)); a calibration v1.4 saved is carried over the first time v1.5
 > starts, converted to libDaisy v9's scaling. Calibration also measures the empty FM jack, whose offset
 > detuned each module by its own amount, and a capture that doesn't make sense now says FAIL and saves
-> nothing. Built on libDaisy v9.0.0. Not yet released: the splash reads v1.5 so the build can be told apart.
+> nothing. Built on libDaisy v9.0.0. The splash reads v1.5.
 > On the bench (2026-11-21), three modules calibrated from Boy showed corrections of the order of 50
 > cents on DONE (not written down), and afterwards all three were in tune on a tuner to within 6 cents.
+> The released file is a clean build of the same source, played on David's module on 2026-12-18:
+> "sounds fine".
 
 > **Upgrading from v1.3 or earlier:** pitch drops an octave. Your saved V/Oct
 > calibration is unaffected and carries over — the calibration is in the CV
@@ -339,6 +342,27 @@ make
 stops at `cannot find -ldaisy`. When it
 finishes you'll have the firmware image at **`build/joy.bin`** — that's the file you flash to
 the module in the next step.
+
+**To get the released file, byte for byte**, build the release's tag in a fresh clone with
+the compiler the release was built with, xPack GNU Arm Embedded GCC
+[12.3.1-1.2](https://github.com/xpack-dev-tools/arm-none-eabi-gcc-xpack/releases/tag/v12.3.1-1.2),
+the `darwin-arm64` download (Apple Silicon):
+
+```bash
+git clone --branch joy-v1.5.0 https://github.com/Eight4aWish/eurorack_daisy_patch_init.git
+cd eurorack_daisy_patch_init
+git submodule update --init --recursive deps/daisy deps/mutable
+export GCC_PATH=/path/to/xpack-arm-none-eabi-gcc-12.3.1-1.2/bin
+make -C deps/daisy/libDaisy
+make -C deps/daisy/DaisySP
+cd daisy_braids_oled
+make
+shasum -a 256 build/joy.bin     # compare with the release notes
+```
+
+The folder doesn't matter. The compiler does: another version gives a working build that
+isn't the same file, and so does the same version for another system, because its C library
+carries the paths it was itself built in.
 
 > **Can't see `build/joy.bin` in your editor?** It's there on disk, but `build/` is
 > git-ignored, so editors set to hide ignored files won't show it. Check on the command

@@ -185,6 +185,9 @@ APPS = {
             BRAIDS,
             *libdaisy(DAISY / "libDaisy"),
         ],
+        # On libDaisy v9.0.0 the link keeps a little of ST's USB host library too
+        # (arm-none-eabi-nm on joy.elf, 2026-12-18): same licence as the device library.
+        "usb_host": True,
         "not_affiliated": "Mutable Instruments, Electrosmith, STMicroelectronics or Arm",
     },
     "joy_lite": {
@@ -265,7 +268,12 @@ def notices(key):
     for name, holder, lic, _ in app["components"]:
         out.append(f"  - {name.splitlines()[0].strip()}")
         out.append(f"      {holder} · {lic}")
-    out += ["  - " + USB_NOTE.replace("\n", "\n    "), ""]
+    usb_note = USB_NOTE
+    if app.get("usb_host"):
+        usb_note = usb_note.replace("STM32 USB Device Library (in libDaisy)",
+                                    "STM32 USB Device and Host Libraries (in libDaisy)") \
+                           .replace("Its clause 2", "Their clause 2")
+    out += ["  - " + usb_note.replace("\n", "\n    "), ""]
     out += [f"Not affiliated with, or endorsed by, {app['not_affiliated']}.", ""]
     for name, holder, lic, text in app["components"]:
         out += ["", RULE, f"{name} — {holder} — {lic}", "", text().rstrip(), ""]

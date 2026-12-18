@@ -12,7 +12,7 @@ Firmwares offered as finished modules are named after the nursery rhyme
 | Name | Firmware | Version | Based on | Licence |
 | --- | --- | --- | --- | --- |
 | **Sorrow** | [`daisy_grids/`](daisy_grids/) | v2.4.1 | Mutable Instruments Grids | **GPL-3.0-or-later** |
-| **Joy** | [`daisy_braids_oled/`](daisy_braids_oled/) | v1.4.0 | Mutable Instruments Braids | MIT |
+| **Joy** | [`daisy_braids_oled/`](daisy_braids_oled/) | v1.5.0 | Mutable Instruments Braids | MIT |
 | **Joy Lite** | [`daisy_joy_lite/`](daisy_joy_lite/) | v1.4.0 | Mutable Instruments Braids | MIT |
 | **Mirth** | [`daisy_neural/`](daisy_neural/) | v1.1.0 | NAM A2-Lite neural amp captures, nineteen not-amps and seven neural filters | MIT |
 | **Mirth Lite** | [`daisy_neural/`](daisy_neural/) (`make LITE=1`) | v1.1.0 | as Mirth, for a stock patch.init() | MIT |
@@ -20,8 +20,9 @@ Firmwares offered as finished modules are named after the nursery rhyme
 | **Wish** | [`daisy_beads/`](daisy_beads/) | v1.0.0 | Mutable Instruments Beads, on the Hermetic Modular Alchemy SDK | MIT |
 | **Wish on Daisy patch.Init()** | [`daisy_beads_patch_init/`](daisy_beads_patch_init/) | v1.0.0 | Mutable Instruments Beads, for a stock patch.init() | MIT |
 
-**Joy** and **Joy Lite** are the same macro-oscillator generation (shared calibration
-and DSP, so they carry the same version): Joy is the full 48-model version with an
+**Joy** and **Joy Lite** are the same macro-oscillator generation, on shared calibration
+and DSP. Joy v1.5.0 (2026-12-18) has the per-module calibration and libDaisy v9.0.0; Joy Lite's
+release is still v1.4.0, with the same changes in the source. Joy is the full 48-model version with an
 OLED navigator; Joy Lite is screenless — a curated 16 models (the ones Plaits
 doesn't cover) navigated by LED + button + toggle.
 
