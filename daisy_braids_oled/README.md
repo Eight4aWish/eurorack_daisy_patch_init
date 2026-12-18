@@ -326,14 +326,17 @@ current bank highlighted.
 
 ### Build it
 
-From this project's folder:
+Build the two libraries once, then the firmware, from the repo root:
 
 ```bash
+make -C deps/daisy/libDaisy
+make -C deps/daisy/DaisySP
 cd daisy_braids_oled
 make
 ```
 
-The first build also compiles the libDaisy/DaisySP libraries, so it takes a while. When it
+`make` in this folder does not build the libraries itself: without the first two lines it
+stops at `cannot find -ldaisy`. When it
 finishes you'll have the firmware image at **`build/joy.bin`** — that's the file you flash to
 the module in the next step.
 
