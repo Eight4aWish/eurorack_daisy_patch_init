@@ -91,8 +91,9 @@ C_INCLUDES += \
 
 C_DEFS += -DALCHEMY_BOARD_V2
 
-# Reported over HostLink and in the boot log line.
-GIT_HASH := $(shell git -C $(_P_DIR) rev-parse --short HEAD 2>/dev/null || echo unknown)
+# Reported over HostLink and in the boot log line. Seven characters, always: left to git, the
+# length follows the size of the clone, and the same commit would give two different files.
+GIT_HASH := $(shell git -C $(_P_DIR) rev-parse --short=7 HEAD 2>/dev/null || echo unknown)
 C_DEFS += -DWISH_GIT_HASH=\"$(GIT_HASH)\"
 
 # make clean && make BENCH=1: at power-on, before audio starts, run Beads'
