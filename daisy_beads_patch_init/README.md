@@ -1,10 +1,14 @@
 # daisy_beads_patch_init: Wish on Daisy patch.Init()
 
-> **Released: v1.0.0, 2026-10-12.** Tag `wish_patch_init-v1.0.0`, assets
-> `wish_patch_init-v1.0.0.bin` and `wish_patch_init-v1.0.0-NOTICES.txt`; the page is
-> at <https://eight4awish.com/modules/wish-patch-init/>.
+> **Released: v1.1.0, 2026-12-18.** Tag `wish_patch_init-v1.1.0`, assets
+> `wish_patch_init-v1.1.0.bin` and `wish_patch_init-v1.1.0-NOTICES.txt`; the page is
+> at <https://eight4awish.com/modules/wish-patch-init/>. New in 1.1.0: the V/OCT
+> calibration is the module's, shared with Joy and Joy Lite, a capture that makes no sense
+> is refused, and the build is on libDaisy v9.0.0. The released file is a clean build that
+> anyone can reproduce byte for byte (below), and David played that file before it went out
+> ("sounds fine"). v1.0.0 was 2026-10-12.
 >
-> First bench the same day, on David's patch.init(), flashed over USB: steps 1–5 of the
+> First bench on 2026-10-12, on David's patch.init(), flashed over USB: steps 1–5 of the
 > list at the bottom pass — sound, the knobs and their catch, all four qualities
 > including the live switch to 32 kHz, the gates, and V/OCT. The first flash had PLAY
 > and TONE on the wrong toggle positions; fixed in e753495. Steps 6 (load) and 7
@@ -104,6 +108,27 @@ make program-dfu     # through the Daisy bootloader's DFU, in its grace period
 It runs from SRAM through the Daisy bootloader (`BOOT_SRAM`), as Joy and Mirth do: copy
 `wish_patch_init.bin` to a FAT32 SD card on its own and power-cycle, or use `make
 program-dfu`. A module without the bootloader needs it once (`make program-boot`).
+
+**To get the released file, byte for byte**, build the release's tag in a fresh clone with
+the compiler the release was built with, xPack GNU Arm Embedded GCC
+[12.3.1-1.2](https://github.com/xpack-dev-tools/arm-none-eabi-gcc-xpack/releases/tag/v12.3.1-1.2),
+the `darwin-arm64` download (Apple Silicon):
+
+```bash
+git clone --branch wish_patch_init-v1.1.0 https://github.com/Eight4aWish/eurorack_daisy_patch_init.git
+cd eurorack_daisy_patch_init
+git submodule update --init --recursive deps/daisy deps/mutable
+export GCC_PATH=/path/to/xpack-arm-none-eabi-gcc-12.3.1-1.2/bin
+make -C deps/daisy/libDaisy
+make -C deps/daisy/DaisySP
+cd daisy_beads_patch_init
+make
+shasum -a 256 build/wish_patch_init.bin     # compare with the release notes
+```
+
+The folder doesn't matter. The compiler does: another version gives a working build that
+isn't the same file, and so does the same version for another system, because its C library
+carries the paths it was itself built in.
 
 ## Shared with daisy_beads
 

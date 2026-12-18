@@ -175,6 +175,8 @@ APPS = {
             BEADS,
             *libdaisy(DAISY / "libDaisy"),
         ],
+        # As Joy on libDaisy v9.0.0: seven USBH_ symbols in wish_patch_init.elf (2026-12-18).
+        "usb_host": True,
         "not_affiliated": "Mutable Instruments, Electrosmith, STMicroelectronics or Arm",
     },
     "joy": {
