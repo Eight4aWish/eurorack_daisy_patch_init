@@ -1,0 +1,80 @@
+# legio_chaos: Secret on the Noise Engineering Legio
+
+**Secret** is the chaotic-attractor oscillator from [`daisy_chaos/`](../daisy_chaos/README.md) (the
+Hermetic Modular Alchemy Lab). This folder puts it on Noise Engineering's **Legio**, a 6HP Daisy
+Seed2 DFM platform. It uses the same twenty-four models and the same `common/chaos_core` DSP, unchanged.
+
+**Status:** a first build. It compiles to 110,692 bytes of the 131,072 allowed, and its panel logic
+passes `make test-host`. It has not yet run on a module.
+
+## The panel
+
+| Control | Job |
+| --- | --- |
+| Knob 1 + CV 1 | **CHAOS**. The Legio sums each knob with its CV jack in hardware. |
+| Knob 2 + CV 2 | **TAME** |
+| Enc CV jack | **V/OCT**. The board calibrates it at power-on. C3 at 0 V. |
+| FSU jack | **GATE** |
+| Left switch | **Up:** the twelve pitched models. **Down:** the twelve wild ones. A flip to either end returns to the model that bank was left on, and the encoder steps through it, one model a click, wrapping. **Middle:** the encoder sets **CHAR**, and the bank chosen last keeps playing. |
+| Right switch | **Middle:** the encoder does what the left switch says. **Up:** the encoder is **TUNE**, a whole tone either side of C3 in 1.5-cent clicks; a press goes back to C3. **Down:** the envelope, **AD** then **SR**; a press moves from one to the other. When both switches are off the middle, the right switch wins. |
+| Encoder press | With the right switch in the middle: **mute**. |
+| Left LED | The model, in the Alchemy Lab's twelve slot colours, the same on both banks |
+| Right LED | TUNE in amber, turning green exactly at C3. AD in yellow, SR in blue, each brighter as it goes up. CHAR in blue for a second after a turn. Red while muted. Otherwise, the envelope while gated. |
+
+AD and SR are the Alchemy Lab's two envelope macros. AD sets the attack (0.5 ms to 1 s) and the decay
+(2 ms to 2 s) together. SR sets the sustain and the release (2 ms to 4 s) together.
+
+**The gate** works as Joy Lite's does. The voice drones until the first gate, which hands the VCA to the
+envelope. Unmuting brings the drone back until the next gate. A gate re-seeds the attractor only from
+silence, as on the Alchemy Lab.
+
+**Not yet here,** as on the Alchemy Lab's first flash:
+- Nothing is kept over a power cycle. The board saves only its own calibration and encoder state.
+- The two audio inputs do nothing yet.
+- There is no FREEZE.
+
+## Build
+
+```sh
+git submodule update --init deps/open-legio
+make -C legio_chaos setup       # once: open-legio's pinned GCC 13.3.1 (needs node 24 or newer)
+make -C legio_chaos             # build/ship/secret.bin
+make -C legio_chaos CONFIG=test # asserts on, and open-legio's USB log
+make -C legio_chaos test-host   # the panel and the voice on this computer, no hardware
+```
+
+It builds on Noise Engineering's [open-legio](https://github.com/noiseeng/open-legio), pinned as a
+submodule. It uses their board layer, linker script and compiler, not libDaisy. The image goes into the
+H750's 128 KB of internal flash and is copied into RAM at power-on, so 128 KB is the limit, and the link
+fails past it.
+
+There are two translation units, each with its own flags:
+- **`src/legio_secret.cpp`, the board half,** uses open-legio's own flags from its `build.json`.
+- **`src/engine.cpp` and chaos_core** use the Alchemy Lab's flags: `-O2` with IEEE floats.
+
+open-legio's flags include `-ffast-math`. That would let the compiler assume chaos_core's `isfinite()`
+divergence guard is always true. `engine.o` links ahead of the board, so chaos_core's models are
+constructed before the board's constructor starts the audio.
+
+The step caps and the load governor are the Alchemy Lab's, from the same H750 at 480 MHz, at 48 kHz in
+blocks of 24.
+
+## Flash
+
+1. **Write down which Noise Engineering firmware is on the module.** It can be put back at any time, free,
+   from [their firmware page](https://noiseengineering.us/portal/firmware/).
+2. Connect the Daisy Seed's USB on the back of the module to the computer, with the module powered in the
+   rack.
+3. Put the Seed into DFU mode: hold BOOT, tap RESET, then let go of BOOT. open-legio calls these button 1
+   and button 2.
+4. Run `make -C legio_chaos flash`. It uses `dfu-util`, writing to the STM32's own ROM bootloader at
+   0x08000000.
+
+open-legio's `npm run flash` writes the same image the same way. Once a build of this firmware is on the
+module, it can also switch the module into the bootloader itself, through its "Legio Hot Swap" USB
+interface. Holding the encoder at power-on is open-legio's hardware test mode, not this firmware.
+
+## Licence
+
+MIT, like the rest of this repository. open-legio is MIT, © Noise Engineering. This is an independent
+community firmware, not affiliated with or endorsed by Noise Engineering.

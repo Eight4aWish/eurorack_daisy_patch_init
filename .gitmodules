@@ -10,3 +10,6 @@
 [submodule "deps/alchemy-sdk"]
 	path = deps/alchemy-sdk
 	url = https://github.com/hermetic-modular/alchemy-sdk.git
+[submodule "deps/open-legio"]
+	path = deps/open-legio
+	url = https://github.com/noiseeng/open-legio.git

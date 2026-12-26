@@ -26,10 +26,10 @@ release is still v1.4.0, with the same changes in the source. Joy is the full 48
 OLED navigator; Joy Lite is screenless — a curated 16 models (the ones Plaits
 doesn't cover) navigated by LED + button + toggle.
 
-These are independent community works for the Electrosmith Daisy Patch Init, and Secret
-and Wish for the Hermetic Modular Alchemy Lab. Product names of other makers are used only to
-describe each firmware's origin — **not affiliated with, or endorsed by, Mutable
-Instruments, Electrosmith or Hermetic Modular.**
+These are independent community works for the Electrosmith Daisy Patch Init, Secret
+and Wish for the Hermetic Modular Alchemy Lab, and Secret for the Noise Engineering Legio. Product
+names of other makers are used only to describe each firmware's origin — **not affiliated with, or
+endorsed by, Mutable Instruments, Electrosmith, Hermetic Modular or Noise Engineering.**
 
 ## Build guides and downloads
 
@@ -60,6 +60,8 @@ Submodules are expected at:
 - `deps/daisy/libDaisy`
 - `deps/daisy/DaisySP`
 - `deps/mutable/eurorack`
+- `deps/alchemy-sdk` (Secret and Wish on the Alchemy Lab)
+- `deps/open-legio` (Secret on the Legio)
 
 ## Build
 
@@ -105,6 +107,7 @@ make DAISY_ROOT=/path/to/daisy
 - `daisy_beads/` – **Wish** — **released v1.0.0, 2026-10-12**: a granular texture synthesizer for the Hermetic Modular **Alchemy Lab** (V2), based on Mutable Instruments **Beads**, from the source Émilie Gillet published on 2026-10-12. Beads' own DSP behind six knobs on two layers (the attenuverters become randomisers on a held-B3 layer), three buttons and six CV/gate jacks. Built like Secret on the Alchemy SDK, with a Mac render check (`make host-test`). See its [README](daisy_beads/README.md)
 - `daisy_beads_patch_init/` – **Wish on Daisy patch.Init()** — **released v1.1.0, 2026-12-18** (v1.0.0 2026-10-12): Wish on a **stock** patch.init(), no screen. The same Beads DSP, pot laws and load governor as `daisy_beads/`, which it builds from; four knobs on three layers (PLAY, TONE, and RANDOM while B7 is held), FREEZE on B7, SEED and FREEZE on the gate inputs, Beads' grain gates on GATE OUT 1, and Joy's V/OCT calibration. See its [README](daisy_beads_patch_init/README.md)
 - `daisy_chaos/` – **Secret** — **released v1.3.0, 2026-12-17** (v1.2.0 2026-12-10, v1.1.0 2026-10-12, v1.0.0 2026-10-02), twenty-four models on two buttons: chaotic-attractor oscillator for the Hermetic Modular **Alchemy Lab** (V2), with V/Oct and a TAME control that settles each model on one of its own periodic orbits (delayed feedback control). Successor to the Teensy **Chaos** module in `eurorack_modules`. Unlike the other apps it builds against the Alchemy SDK's own pinned libDaisy (`deps/alchemy-sdk`, MIT). See its [README](daisy_chaos/README.md) and [docs/SECRET.md](docs/SECRET.md)
+- `legio_chaos/` – **Secret on the Legio**, a first build that has not yet run on a module: Secret's twenty-four models on Noise Engineering's 6HP **Legio**. It has two knobs with CV, an encoder and two three-way switches; the encoder picks the models, CHAR, TUNE or the AD and SR envelope, as the switches say. It builds on Noise Engineering's open-legio (`deps/open-legio`, MIT) rather than libDaisy, with their pinned GCC 13.3.1, and fits their 128 KB limit at 110,692 bytes. `make test-host` checks the panel on a computer. See its [README](legio_chaos/README.md)
 - `noise_test/` – **temporary test firmware, not a module**: one schedule of output silence, a tone and pass-through, with the screen off, still and redrawing, for the stock patch.init, the OLED patch.init and the hand-built Seed module, for the noise comparison in `eurorack_electronics/docs/noise_test.md`. See its [README](noise_test/README.md)
 - `seed_check/` – **a bench check, not a module**: is a Daisy Seed alive after it comes off a board? On USB alone it checks the clock, all 64 MB of SDRAM, two QSPI sectors, the codec and D0–D30 for shorts and solder bridges, and reboots into DFU on any byte from the PC. The Seed from the retired Seed MultiFX passes. See its [README](seed_check/README.md)
 
@@ -130,6 +133,7 @@ the ports here are community works and are not official or endorsed.
 | libDaisy, DaisySP | Electrosmith | MIT |
 | DaisySP-LGPL (linked by `daisy_interval_osc`, `daisy_multiosc`) | Electrosmith + upstreams | LGPL-2.1 |
 | Alchemy SDK (`deps/alchemy-sdk`, linked by `daisy_chaos` / **Secret** and `daisy_beads` / **Wish**) – Alchemy Lab board support and framework | Hermetic Modular ([`alchemy-sdk`](https://github.com/hermetic-modular/alchemy-sdk)) | MIT. Everything compiled into `secret.bin` and `wish.bin`, with the notices a binary must carry: [`daisy_chaos/NOTICES.txt`](daisy_chaos/NOTICES.txt), [`daisy_beads/NOTICES.txt`](daisy_beads/NOTICES.txt) |
+| open-legio (`deps/open-legio`, linked by `legio_chaos` / **Secret on the Legio**) – Legio board support, linker script and build tools | Noise Engineering ([`open-legio`](https://github.com/noiseeng/open-legio)) | MIT |
 | `daisy_chaos/panel/` (**Secret** faceplate) – the KiCad front-panel template it is made from | Hermetic Modular ([`alchemy-sdk/panel`](https://github.com/hermetic-modular/alchemy-sdk)) | MIT ([notice](daisy_chaos/panel/LICENSE-hermetic.txt)) |
 | `daisy_braids_oled` (**Joy**) – Braids DSP | Émilie Gillet (Mutable Instruments, [`eurorack`](https://github.com/pichenettes/eurorack)) | MIT |
 | `daisy_beads` (**Wish**) and `daisy_beads_patch_init` (**Wish on Daisy patch.Init()**) – Beads DSP, and the one header it changes ([`src/upstream/`](daisy_beads/src/upstream/)) | Émilie Gillet (Mutable Instruments, [`eurorack`](https://github.com/pichenettes/eurorack)) | MIT |
@@ -137,7 +141,7 @@ the ports here are community works and are not official or endorsed.
 | `daisy_neural` (**Mirth**) – NAM A2 runtime | Keith Shepherd ([bkshepherd/DaisySeedProjects](https://github.com/bkshepherd/DaisySeedProjects)), after forum code by nadavb | MIT ([notice](daisy_neural/LICENSE-daisyseedprojects.txt)) |
 | `daisy_neural` (**Mirth**) – the twelve starter captures, and the compiled-in fallback (Orange TH100) | their authors on TONE3000, each credited in [`STARTER_CAPTURES.md`](daisy_neural/STARTER_CAPTURES.md) | CC0 or CC BY, per capture. Captures are never committed; the starter set ships as a release asset |
 | `daisy_grids` (**Sorrow**) – Grids pattern generator | Émilie Gillet (Mutable Instruments) | **GPL-3.0-or-later** |
-| `daisy_multiosc` (host + SCAN engine), `daisy_scanned`, `daisy_fm4op`, `daisy_multifx_*`, `daisy_chaos`, `daisy_beads`, `common/`, integration and the ports of the above | David Baghurst | MIT |
+| `daisy_multiosc` (host + SCAN engine), `daisy_scanned`, `daisy_fm4op`, `daisy_multifx_*`, `daisy_chaos`, `legio_chaos`, `daisy_beads`, `common/`, integration and the ports of the above | David Baghurst | MIT |
 
 Notes:
 
