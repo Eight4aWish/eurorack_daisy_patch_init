@@ -4,8 +4,8 @@
 Hermetic Modular Alchemy Lab). This folder puts it on Noise Engineering's **Legio**, a 6HP Daisy
 Seed2 DFM platform. It uses the same twenty-four models and the same `common/chaos_core` DSP, unchanged.
 
-**Status:** a first build. It compiles to 110,692 bytes of the 131,072 allowed, and its panel logic
-passes `make test-host`. It has not yet run on a module.
+**Status:** a first build, on David's Legio since 2026-12-27 and working. It compiles to 110,692 bytes
+of the 131,072 allowed, and its panel logic passes `make test-host`.
 
 ## The panel
 
@@ -68,11 +68,14 @@ blocks of 24.
 3. Put the Seed into DFU mode: hold BOOT, tap RESET, then let go of BOOT. open-legio calls these button 1
    and button 2.
 4. Run `make -C legio_chaos flash`. It uses `dfu-util`, writing to the STM32's own ROM bootloader at
-   0x08000000.
+   0x08000000. It ends with `Error during download get_status` after `File downloaded successfully`,
+   and make reports Error 74. That is the module resetting into the new firmware, and it is harmless.
 
-open-legio's `npm run flash` writes the same image the same way. Once a build of this firmware is on the
-module, it can also switch the module into the bootloader itself, through its "Legio Hot Swap" USB
-interface. Holding the encoder at power-on is open-legio's hardware test mode, not this firmware.
+The USB IDs tell you what is on the module. Noise Engineering's own firmware shows up as "Legio Hot Swap"
+0483:4e4d, and an open-legio build like this one as 0483:4e4c. `dfu-util` can't flash through the Hot
+Swap interface: it stops at the first address, before erasing anything. Use the ROM bootloader.
+open-legio's `npm run flash` has its own DFU code, and can switch an open-legio build into the bootloader
+itself. Holding the encoder at power-on is open-legio's hardware test mode, not this firmware.
 
 ## Licence
 

@@ -130,9 +130,10 @@ test-host:
 
 # ── Flashing ─────────────────────────────────────────────────────────────────
 # The STM32's own ROM bootloader, at 0x08000000 on the Seed's USB: hold BOOT on
-# the back of the module, tap RESET, let go of BOOT (README.md). open-legio's
-# `npm run flash` writes the same image the same way, and once a build of ours
-# is on the module it can also switch it into the bootloader itself.
+# the back of the module, tap RESET, let go of BOOT (README.md). dfu-util can't
+# use the firmware's own "Legio Hot Swap" interface (it stops at SET_ADDRESS),
+# so the ROM bootloader it is. The run ends "Error during download get_status"
+# and make Error 74, after "File downloaded successfully": the reset on leave.
 DFU_UTIL   ?= dfu-util
 DFU_VIDPID ?= 0483:df11
 
