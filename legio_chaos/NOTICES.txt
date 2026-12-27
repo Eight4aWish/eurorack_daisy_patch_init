@@ -11,15 +11,11 @@ tag, in legio_chaos/, common/chaos_core/ and deps/open-legio/.
       David Baghurst · MIT
   - open-legio (Legio board support)
       Noise Engineering · MIT
-  - newlib maths: expf, exp2f, powf, sinf, cosf and their tables
-      Arm Ltd · BSD-3-Clause
-  - newlib maths: tanhf, expm1f, fabsf (fdlibm)
-      Sun Microsystems · fdlibm notice
-  - newlib C library: memset, errno
-      Red Hat · newlib licence (BSD)
-  - libgcc (GCC's runtime support: 64-bit division and double arithmetic), the Free
-    Software Foundation, GPL-3.0 with the GCC Runtime Library Exception, which asks
-    for no notices with a binary compiled by GCC. Listed for completeness.
+  - newlib 4.4.0 (the C library that comes with the compiler)
+      Red Hat, the University of California, Arm and others · BSD and similar permissive licences
+  - libgcc (GCC's runtime support), the Free Software Foundation, GPL-3.0 with
+    the GCC Runtime Library Exception, which asks for no notices with a binary
+    compiled by GCC. Listed for completeness.
 
 Not affiliated with, or endorsed by, Noise Engineering, Electrosmith or Arm.
 
@@ -77,49 +73,18 @@ SOFTWARE.
 
 
 ================================================================================
-newlib maths: expf, exp2f, powf, sinf, cosf and their tables — Arm Ltd — BSD-3-Clause
+newlib 4.4.0 (the C library that comes with the compiler) — Red Hat, the University of California, Arm and others — BSD and similar permissive licences
 
-Copyright (c) 2017-2018 Arm Ltd.  All rights reserved.
+newlib 4.4.0, the C library that comes with the compiler (Arm GNU Toolchain
+13.3.Rel1), supplies the routines in secret_legio.bin that come from the files
+listed below. Each of newlib's files carries its own notice, reproduced here
+with the files it covers. A file with no notice of its own is under the notice
+that heads newlib's COPYING.NEWLIB, or for the system-call stubs
+COPYING.LIBGLOSS: Red Hat's, first below. Where one of Arm's files picks a
+variant by processor, every variant it can include is listed.
 
-SPDX-License-Identifier: BSD-3-Clause
-
-Redistribution and use in source and binary forms, with or without
-modification, are permitted provided that the following conditions
-are met:
-1. Redistributions of source code must retain the above copyright
-   notice, this list of conditions and the following disclaimer.
-2. Redistributions in binary form must reproduce the above copyright
-   notice, this list of conditions and the following disclaimer in the
-   documentation and/or other materials provided with the distribution.
-3. The name of the company may not be used to endorse or promote
-   products derived from this software without specific prior written
-   permission.
-
-THIS SOFTWARE IS PROVIDED BY ARM LTD ``AS IS'' AND ANY EXPRESS OR IMPLIED
-WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
-MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
-IN NO EVENT SHALL ARM LTD BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
-SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED
-TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
-PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
-LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
-NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
-SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
-
-================================================================================
-newlib maths: tanhf, expm1f, fabsf (fdlibm) — Sun Microsystems — fdlibm notice
-
-Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
-
-Developed at SunPro, a Sun Microsystems, Inc. business.
-Permission to use, copy, modify, and distribute this
-software is freely granted, provided that this notice
-is preserved.
-
-
-================================================================================
-newlib C library: memset, errno — Red Hat — newlib licence (BSD)
+--------------------------------------------------------------------------------
+Files: libc/errno/errno.c, libc/reent/impure.c, libc/string/memset.c
 
 Copyright (c) 1994-2009  Red Hat, Inc. All rights reserved.
 
@@ -133,3 +98,65 @@ http://www.opensource.org/licenses. Any Red Hat trademarks that are
 incorporated in the source code or documentation are not subject to
 the BSD License and may only be used or replicated with the express
 permission of Red Hat, Inc.
+
+--------------------------------------------------------------------------------
+Files: libc/stdio/findfp.c
+
+Copyright (c) 1990 The Regents of the University of California.
+All rights reserved.
+
+Redistribution and use in source and binary forms are permitted
+provided that the above copyright notice and this paragraph are
+duplicated in all such forms and that any documentation,
+and/or other materials related to such
+distribution and use acknowledge that the software was developed
+by the University of California, Berkeley.  The name of the
+University may not be used to endorse or promote products derived
+from this software without specific prior written permission.
+THIS SOFTWARE IS PROVIDED ``AS IS'' AND WITHOUT ANY EXPRESS OR
+IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
+
+--------------------------------------------------------------------------------
+Files: libm/common/cosf.c, libm/common/math_errf.c, libm/common/sf_exp.c,
+  libm/common/sf_exp2.c, libm/common/sf_exp2_data.c, libm/common/sf_pow.c,
+  libm/common/sf_pow_log2_data.c, libm/common/sincosf_data.c, libm/common/sinf.c
+
+Copyright (c) 2018 Arm Ltd.  All rights reserved.
+Copyright (c) 2017-2018 Arm Ltd.  All rights reserved.
+Copyright (c) 2017 Arm Ltd.  All rights reserved.
+
+SPDX-License-Identifier: BSD-3-Clause
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+1. Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright
+notice, this list of conditions and the following disclaimer in the
+documentation and/or other materials provided with the distribution.
+3. The name of the company may not be used to endorse or promote
+products derived from this software without specific prior written
+permission.
+
+THIS SOFTWARE IS PROVIDED BY ARM LTD ``AS IS'' AND ANY EXPRESS OR IMPLIED
+WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+IN NO EVENT SHALL ARM LTD BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED
+TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+--------------------------------------------------------------------------------
+Files: libm/common/sf_expm1.c, libm/math/sf_fabs.c, libm/math/sf_tanh.c
+
+Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+
+Developed at SunPro, a Sun Microsystems, Inc. business.
+Permission to use, copy, modify, and distribute this
+software is freely granted, provided that this notice
+is preserved.

@@ -157,10 +157,12 @@ Notes:
   corresponding source under the GPL. It cannot be relicensed to MIT/CC0. The full
   GPL text is [`daisy_grids/COPYING`](daisy_grids/COPYING).
 - **Notices with every release binary.** A `.bin` is our code compiled together with
-  libDaisy, ST's HAL and CMSIS (and, by app, the Alchemy SDK, DaisySP or Braids), and
-  those licences ask for their notices to go with a binary as well as with the source.
-  [`common/tools/notices.py`](common/tools/notices.py) writes `<app>/NOTICES.txt` from the
-  licence files in the sources each build uses. Each release attaches it as
+  libDaisy, ST's HAL and CMSIS (and, by app, the Alchemy SDK, DaisySP or Braids), or for
+  Secret on Legio with open-legio, and with the parts of newlib, the compiler's C library,
+  that it uses. Those licences ask for their notices to go with a binary as well as with
+  the source. [`common/tools/notices.py`](common/tools/notices.py) writes
+  `<app>/NOTICES.txt` from the licence files in the sources each build uses, and newlib's
+  from the files the build's link map shows it took. Each release attaches it as
   `<tag>-NOTICES.txt` (Secret, Joy, Joy Lite and Sorrow since 2026-10-02; Wish and Wish
   patch.Init() from their first releases).
 - **LGPL.** `daisy_interval_osc` links Electrosmith's `DaisySP-LGPL`. Because

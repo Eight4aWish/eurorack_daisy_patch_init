@@ -10,7 +10,7 @@ each released firmware from the licence files and headers in the sources its bui
 so nothing is retyped. Each release attaches it as <tag>-NOTICES.txt.
 
 What each binary contains was read off its ELF (arm-none-eabi-nm) on 2026-10-02 and
-2026-10-12: every one links ST's HAL, CMSIS and ST's USB device library; Sorrow links
+2026-10-12: every Daisy one links ST's HAL, CMSIS and ST's USB device library; Sorrow links
 DaisySP; Mirth links FatFs for its captures, and Secret and Wish link it through the
 Alchemy SDK's SD-card mount in its board init; none links CMSIS-DSP. Re-check when a
 build adds a library.
@@ -18,12 +18,22 @@ build adds a library.
 The Mutable copyright years are those of every Mutable file a build compiles or
 includes, read off its .d files (2026-10-12), not one file's header.
 
-    python3 common/tools/notices.py             # every released app
-    python3 common/tools/notices.py secret      # one
+newlib, the C library that comes with the compiler, is in every binary too: which of its
+files, read off the build's link map, and their notices from newlib's own sources
+(newlib_notices.py, which says how to add a newlib version). Each app names its compiler's
+newlib and its map. Build the release first, so the map is the release's; a map from another
+build can be given with --map.
+
+    python3 common/tools/notices.py                           # every released app
+    python3 common/tools/notices.py secret                    # one
+    python3 common/tools/notices.py --map secret=path/to.map secret
 """
 
 import pathlib
 import sys
+import textwrap
+
+import newlib_notices
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 DAISY = ROOT / "deps" / "daisy"
@@ -138,66 +148,19 @@ def beads_notice():
             "the Codec::Frame declaration only).\n" + rest)
 
 
-# newlib, the C library in open-legio's GCC 13.3.1 (Arm GNU Toolchain 13.3.Rel1, newlib 4.4.0).
-# What Secret on Legio links was read off its map, 2026-12-27: expf, exp2f, powf, sinf, cosf and
-# their tables (Arm), tanhf, expm1f and fabsf (Sun's fdlibm), memset and errno (Red Hat). The
-# texts are newlib-4.4.0's own, from newlib/libm/common/sf_pow.c, newlib/libm/math/sf_tanh.c
-# and COPYING.NEWLIB part (1); the toolchain ships no sources to read them from.
-NEWLIB_ARM = """Copyright (c) 2017-2018 Arm Ltd.  All rights reserved.
+def gcc_note(libs):
+    """GCC's own runtime archives in the link: no notices asked for, listed for completeness."""
+    names = " and ".join(n for n, a in (("libgcc", "libgcc.a"), ("libstdc++", "libstdc++")) if any(l.startswith(a) for l in libs))
+    return textwrap.fill(f"{names} (GCC's runtime support), the Free Software Foundation, GPL-3.0 "
+                         "with the GCC Runtime Library Exception, which asks for no notices with a "
+                         "binary compiled by GCC. Listed for completeness.", 76)
 
-SPDX-License-Identifier: BSD-3-Clause
-
-Redistribution and use in source and binary forms, with or without
-modification, are permitted provided that the following conditions
-are met:
-1. Redistributions of source code must retain the above copyright
-   notice, this list of conditions and the following disclaimer.
-2. Redistributions in binary form must reproduce the above copyright
-   notice, this list of conditions and the following disclaimer in the
-   documentation and/or other materials provided with the distribution.
-3. The name of the company may not be used to endorse or promote
-   products derived from this software without specific prior written
-   permission.
-
-THIS SOFTWARE IS PROVIDED BY ARM LTD ``AS IS'' AND ANY EXPRESS OR IMPLIED
-WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
-MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
-IN NO EVENT SHALL ARM LTD BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
-SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED
-TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
-PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
-LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
-NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
-SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-"""
-NEWLIB_SUN = """Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
-
-Developed at SunPro, a Sun Microsystems, Inc. business.
-Permission to use, copy, modify, and distribute this
-software is freely granted, provided that this notice
-is preserved.
-"""
-NEWLIB_REDHAT = """Copyright (c) 1994-2009  Red Hat, Inc. All rights reserved.
-
-This copyrighted material is made available to anyone wishing to use,
-modify, copy, or redistribute it subject to the terms and conditions
-of the BSD License.   This program is distributed in the hope that
-it will be useful, but WITHOUT ANY WARRANTY expressed or implied,
-including the implied warranties of MERCHANTABILITY or FITNESS FOR
-A PARTICULAR PURPOSE.  A copy of this license is available at
-http://www.opensource.org/licenses. Any Red Hat trademarks that are
-incorporated in the source code or documentation are not subject to
-the BSD License and may only be used or replicated with the express
-permission of Red Hat, Inc.
-"""
-LIBGCC_NOTE = ("libgcc (GCC's runtime support: 64-bit division and double arithmetic), the Free\n"
-               "Software Foundation, GPL-3.0 with the GCC Runtime Library Exception, which asks\n"
-               "for no notices with a binary compiled by GCC. Listed for completeness.")
 
 BEADS = ("Mutable Instruments Beads and stmlib", "Emilie Gillet; Fred's Lab", "MIT", beads_notice)
 
 APPS = {
     "secret": {
+        "newlib": "4.3.0", "map": "daisy_chaos/build/secret.map",
         "dir": "daisy_chaos", "title": "Secret", "bin": "secret.bin",
         "src": "daisy_chaos/, common/chaos_core/ and deps/",
         "components": [
@@ -216,18 +179,13 @@ APPS = {
             ("Secret and chaos_core", "David Baghurst", "MIT", own_mit),
             ("open-legio (Legio board support)", "Noise Engineering", "MIT",
              file(OPEN_LEGIO / "LICENSE.md")),
-            ("newlib maths: expf, exp2f, powf, sinf, cosf and their tables", "Arm Ltd",
-             "BSD-3-Clause", lambda: NEWLIB_ARM),
-            ("newlib maths: tanhf, expm1f, fabsf (fdlibm)", "Sun Microsystems",
-             "fdlibm notice", lambda: NEWLIB_SUN),
-            ("newlib C library: memset, errno", "Red Hat", "newlib licence (BSD)",
-             lambda: NEWLIB_REDHAT),
         ],
         "usb_note": False,          # open-legio's USB is its own code, no ST library
-        "extra_notes": [LIBGCC_NOTE],
+        "newlib": "4.4.0", "map": "legio_chaos/build/ship/secret_legio.map",
         "not_affiliated": "Noise Engineering, Electrosmith or Arm",
     },
     "wish": {
+        "newlib": "4.3.0", "map": "daisy_beads/build/wish.map",
         "dir": "daisy_beads", "title": "Wish", "bin": "wish.bin",
         "src": "daisy_beads/ and deps/",
         "components": [
@@ -242,6 +200,7 @@ APPS = {
                            "STMicroelectronics or Arm"),
     },
     "wish_patch_init": {
+        "newlib": "4.3.0", "map": "daisy_beads_patch_init/build/wish_patch_init.map",
         "dir": "daisy_beads_patch_init", "title": "Wish on Daisy patch.Init()",
         "bin": "wish_patch_init.bin",
         "src": "daisy_beads_patch_init/, daisy_beads/src/, common/ and deps/",
@@ -255,6 +214,7 @@ APPS = {
         "not_affiliated": "Mutable Instruments, Electrosmith, STMicroelectronics or Arm",
     },
     "joy": {
+        "newlib": "4.3.0", "map": "daisy_braids_oled/build/joy.map",
         "dir": "daisy_braids_oled", "title": "Joy", "bin": "joy.bin",
         "src": "daisy_braids_oled/, common/ and deps/",
         "components": [
@@ -268,6 +228,8 @@ APPS = {
         "not_affiliated": "Mutable Instruments, Electrosmith, STMicroelectronics or Arm",
     },
     "joy_lite": {
+        # Its release was built with Arm's GNU Toolchain 10.3-2021.10 (newlib 4.1.0).
+        "newlib": "4.1.0", "map": "daisy_joy_lite/build/joy_lite.map",
         "dir": "daisy_joy_lite", "title": "Joy Lite", "bin": "joy_lite.bin",
         "src": "daisy_joy_lite/, common/ and deps/",
         "components": [
@@ -278,6 +240,8 @@ APPS = {
         "not_affiliated": "Mutable Instruments, Electrosmith, STMicroelectronics or Arm",
     },
     "sorrow": {
+        # Its release was built with Arm's GNU Toolchain 10.3-2021.10 (newlib 4.1.0).
+        "newlib": "4.1.0", "map": "daisy_grids/build/sorrow.map",
         "dir": "daisy_grids", "title": "Sorrow", "bin": "sorrow-vX.Y.Z.bin",
         "src": "daisy_grids/ and deps/",
         "gpl": True,
@@ -302,6 +266,7 @@ APPS = {
         "not_affiliated": "Mutable Instruments, Electrosmith, STMicroelectronics or Arm",
     },
     "mirth": {
+        "newlib": "4.3.0", "map": "daisy_neural/build/mirth.map",
         "dir": "daisy_neural", "title": "Mirth", "bin": "mirth-vX.Y.Z.bin",
         "src": "daisy_neural/, common/ and deps/",
         "components": mirth_components("Mirth"),
@@ -310,6 +275,7 @@ APPS = {
                            "captured, Electrosmith, STMicroelectronics or Arm"),
     },
     "mirth_lite": {
+        "newlib": "4.3.0", "map": "daisy_neural/build_lite/mirth_lite.map",
         "dir": "daisy_neural", "title": "Mirth Lite", "bin": "mirth_lite-vX.Y.Z.bin",
         "src": "daisy_neural/ and deps/",
         "components": mirth_components("Mirth Lite"),
@@ -322,8 +288,19 @@ APPS = {
 RULE = "=" * 80
 
 
-def notices(key):
-    app = APPS[key]
+def notices(key, maps={}):
+    app = dict(APPS[key])
+    app["components"] = list(app["components"])
+    mp = pathlib.Path(maps.get(key) or ROOT / app["map"])
+    nl = newlib_notices.section(app["newlib"], mp, app["bin"])
+    if nl:
+        holders, text = nl
+        who = ", ".join(holders[:3]) + (" and others" if len(holders) > 3 else "")
+        app["components"].append((f"newlib {app['newlib']} (the C library that comes with the compiler)",
+                                  who, "BSD and similar permissive licences",
+                                  lambda text=text: text))
+    gcc = newlib_notices.gcc_runtime(mp)
+    app["extra_notes"] = app.get("extra_notes", []) + ([gcc_note(gcc)] if gcc else [])
     out = [f"{app['title']} — licence notices for {app['bin']}", ""]
     out += [
         f"{app['bin']} is {app['title']}'s own code compiled together with the libraries",
@@ -367,11 +344,16 @@ def notices(key):
 
 
 def main():
-    keys = sys.argv[1:] or list(APPS)
+    args, maps = sys.argv[1:], {}
+    while args and args[0] == "--map":
+        app, _, path = args[1].partition("=")
+        maps[app] = path
+        args = args[2:]
+    keys = args or list(APPS)
     for k in keys:
         if k not in APPS:
             raise SystemExit(f"unknown app {k!r}; one of {', '.join(APPS)}")
-        notices(k)
+        notices(k, maps)
 
 
 if __name__ == "__main__":

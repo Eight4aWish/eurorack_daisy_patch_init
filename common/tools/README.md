@@ -42,8 +42,9 @@ them; it does.
 ## Release notices
 
 ```sh
-python3 common/tools/notices.py          # every released app
-python3 common/tools/notices.py secret   # one
+python3 common/tools/notices.py                                 # every released app
+python3 common/tools/notices.py secret                          # one
+python3 common/tools/notices.py --map secret=other/build.map    # with another build's link map
 ```
 
 Writes `<app>/NOTICES.txt` for each released firmware: the licence notices of everything
@@ -51,3 +52,10 @@ compiled into its `.bin`, taken from the licence files and headers in the source
 build uses. Attach it to the GitHub release as `<tag>-NOTICES.txt`. When an app starts
 linking a new library (check with `arm-none-eabi-nm` on its ELF), add it to the table in
 the script.
+
+newlib, the compiler's C library, is in every binary too. Which of its files a build took
+is read off the build's link map, so build the release first; each app in the table names
+its map and its compiler's newlib version. The toolchains ship no newlib sources, so
+[`newlib_notices.py`](newlib_notices.py) extracts each version's notices once, from the
+release tarball on sourceware.org, into [`newlib/`](newlib/). If a build links a newlib file
+the data hasn't got, `notices.py` stops and gives the `extract` command to run.
