@@ -1,11 +1,12 @@
-# legio_chaos: Secret on the Noise Engineering Legio
+# legio_chaos: Secret on Legio
 
 **Secret** is the chaotic-attractor oscillator from [`daisy_chaos/`](../daisy_chaos/README.md) (the
 Hermetic Modular Alchemy Lab). This folder puts it on Noise Engineering's **Legio**, a 6HP Daisy
 Seed2 DFM platform. It uses the same twenty-four models and the same `common/chaos_core` DSP, unchanged.
 
-**Status:** a first build, on David's Legio since 2026-12-27 and working. It compiles to 110,692 bytes
-of the 131,072 allowed, and its panel logic passes `make test-host`.
+**Released v1.0.0, 2026-12-27** (tag `secret_legio-v1.0.0`): `secret_legio-v1.0.0.bin` with its NOTICES.
+It compiles to 110,692 bytes of the 131,072 allowed, and its panel logic passes `make test-host`. Guide:
+https://eight4awish.com/modules/secret-legio/
 
 ## The panel
 
@@ -38,7 +39,7 @@ silence, as on the Alchemy Lab.
 ```sh
 git submodule update --init deps/open-legio
 make -C legio_chaos setup       # once: open-legio's pinned GCC 13.3.1 (needs node 24 or newer)
-make -C legio_chaos             # build/ship/secret.bin
+make -C legio_chaos             # build/ship/secret_legio.bin
 make -C legio_chaos CONFIG=test # asserts on, and open-legio's USB log
 make -C legio_chaos test-host   # the panel and the voice on this computer, no hardware
 ```
@@ -61,6 +62,13 @@ blocks of 24.
 
 ## Flash
 
+Without a compiler, the release's `.bin` goes on from Chrome with the
+[Daisy Web Programmer](https://flash.daisy.audio): put the Seed in DFU mode (steps 2 and 3), connect,
+choose the file under "Or select a file from your computer", and Program. On the STM32's ROM
+bootloader it writes from 0x08000000, the internal flash, which is where this firmware runs from.
+
+From the source:
+
 1. **Write down which Noise Engineering firmware is on the module.** It can be put back at any time, free,
    from [their firmware page](https://noiseengineering.us/portal/firmware/).
 2. Connect the Daisy Seed's USB on the back of the module to the computer, with the module powered in the
@@ -77,7 +85,27 @@ Swap interface: it stops at the first address, before erasing anything. Use the 
 open-legio's `npm run flash` has its own DFU code, and can switch an open-legio build into the bootloader
 itself. Holding the encoder at power-on is open-legio's hardware test mode, not this firmware.
 
+## Building the release file
+
+`secret_legio-v1.0.0.bin` is a clean build from its tag. On an Apple Silicon Mac, with the GCC open-legio
+pins (Arm GNU Toolchain 13.3.Rel1, darwin-arm64), these steps give the same file byte for byte:
+
+```sh
+git clone --branch secret_legio-v1.0.0 https://github.com/Eight4aWish/eurorack_daisy_patch_init.git
+cd eurorack_daisy_patch_init
+git submodule update --init deps/open-legio
+make -C legio_chaos setup
+make -C legio_chaos
+shasum -a 256 legio_chaos/build/ship/secret_legio.bin
+```
+
+Any folder will do. Another compiler, or the same one for another system, gives a working build that
+isn't byte for byte this one.
+
 ## Licence
 
-MIT, like the rest of this repository. open-legio is MIT, © Noise Engineering. This is an independent
-community firmware, not affiliated with or endorsed by Noise Engineering.
+MIT, like the rest of this repository. open-legio is MIT, © Noise Engineering. A release `.bin` also
+carries a few routines from newlib, the C library in that GCC: [NOTICES.txt](NOTICES.txt) lists
+everything compiled into it, with the notices each licence asks a binary to carry
+(`python3 common/tools/notices.py secret_legio` writes it). This is an independent community
+firmware, not affiliated with or endorsed by Noise Engineering.

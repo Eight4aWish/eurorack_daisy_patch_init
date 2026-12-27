@@ -29,6 +29,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 DAISY = ROOT / "deps" / "daisy"
 ALCHEMY = ROOT / "deps" / "alchemy-sdk"
 MUTABLE = ROOT / "deps" / "mutable" / "eurorack"
+OPEN_LEGIO = ROOT / "deps" / "open-legio"
 
 
 def own_mit():
@@ -137,6 +138,62 @@ def beads_notice():
             "the Codec::Frame declaration only).\n" + rest)
 
 
+# newlib, the C library in open-legio's GCC 13.3.1 (Arm GNU Toolchain 13.3.Rel1, newlib 4.4.0).
+# What Secret on Legio links was read off its map, 2026-12-27: expf, exp2f, powf, sinf, cosf and
+# their tables (Arm), tanhf, expm1f and fabsf (Sun's fdlibm), memset and errno (Red Hat). The
+# texts are newlib-4.4.0's own, from newlib/libm/common/sf_pow.c, newlib/libm/math/sf_tanh.c
+# and COPYING.NEWLIB part (1); the toolchain ships no sources to read them from.
+NEWLIB_ARM = """Copyright (c) 2017-2018 Arm Ltd.  All rights reserved.
+
+SPDX-License-Identifier: BSD-3-Clause
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in the
+   documentation and/or other materials provided with the distribution.
+3. The name of the company may not be used to endorse or promote
+   products derived from this software without specific prior written
+   permission.
+
+THIS SOFTWARE IS PROVIDED BY ARM LTD ``AS IS'' AND ANY EXPRESS OR IMPLIED
+WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+IN NO EVENT SHALL ARM LTD BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED
+TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+"""
+NEWLIB_SUN = """Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+
+Developed at SunPro, a Sun Microsystems, Inc. business.
+Permission to use, copy, modify, and distribute this
+software is freely granted, provided that this notice
+is preserved.
+"""
+NEWLIB_REDHAT = """Copyright (c) 1994-2009  Red Hat, Inc. All rights reserved.
+
+This copyrighted material is made available to anyone wishing to use,
+modify, copy, or redistribute it subject to the terms and conditions
+of the BSD License.   This program is distributed in the hope that
+it will be useful, but WITHOUT ANY WARRANTY expressed or implied,
+including the implied warranties of MERCHANTABILITY or FITNESS FOR
+A PARTICULAR PURPOSE.  A copy of this license is available at
+http://www.opensource.org/licenses. Any Red Hat trademarks that are
+incorporated in the source code or documentation are not subject to
+the BSD License and may only be used or replicated with the express
+permission of Red Hat, Inc.
+"""
+LIBGCC_NOTE = ("libgcc (GCC's runtime support: 64-bit division and double arithmetic), the Free\n"
+               "Software Foundation, GPL-3.0 with the GCC Runtime Library Exception, which asks\n"
+               "for no notices with a binary compiled by GCC. Listed for completeness.")
+
 BEADS = ("Mutable Instruments Beads and stmlib", "Emilie Gillet; Fred's Lab", "MIT", beads_notice)
 
 APPS = {
@@ -151,6 +208,24 @@ APPS = {
             *libdaisy(ALCHEMY / "vendor" / "libDaisy"),
         ],
         "not_affiliated": "Hermetic Modular, Electrosmith, STMicroelectronics or Arm",
+    },
+    "secret_legio": {
+        "dir": "legio_chaos", "title": "Secret on Legio", "bin": "secret_legio.bin",
+        "src": "legio_chaos/, common/chaos_core/ and deps/open-legio/",
+        "components": [
+            ("Secret and chaos_core", "David Baghurst", "MIT", own_mit),
+            ("open-legio (Legio board support)", "Noise Engineering", "MIT",
+             file(OPEN_LEGIO / "LICENSE.md")),
+            ("newlib maths: expf, exp2f, powf, sinf, cosf and their tables", "Arm Ltd",
+             "BSD-3-Clause", lambda: NEWLIB_ARM),
+            ("newlib maths: tanhf, expm1f, fabsf (fdlibm)", "Sun Microsystems",
+             "fdlibm notice", lambda: NEWLIB_SUN),
+            ("newlib C library: memset, errno", "Red Hat", "newlib licence (BSD)",
+             lambda: NEWLIB_REDHAT),
+        ],
+        "usb_note": False,          # open-legio's USB is its own code, no ST library
+        "extra_notes": [LIBGCC_NOTE],
+        "not_affiliated": "Noise Engineering, Electrosmith or Arm",
     },
     "wish": {
         "dir": "daisy_beads", "title": "Wish", "bin": "wish.bin",
@@ -270,12 +345,16 @@ def notices(key):
     for name, holder, lic, _ in app["components"]:
         out.append(f"  - {name.splitlines()[0].strip()}")
         out.append(f"      {holder} · {lic}")
-    usb_note = USB_NOTE
-    if app.get("usb_host"):
-        usb_note = usb_note.replace("STM32 USB Device Library (in libDaisy)",
-                                    "STM32 USB Device and Host Libraries (in libDaisy)") \
-                           .replace("Its clause 2", "Their clause 2")
-    out += ["  - " + usb_note.replace("\n", "\n    "), ""]
+    notes = []
+    if app.get("usb_note", True):
+        usb_note = USB_NOTE
+        if app.get("usb_host"):
+            usb_note = usb_note.replace("STM32 USB Device Library (in libDaisy)",
+                                        "STM32 USB Device and Host Libraries (in libDaisy)") \
+                               .replace("Its clause 2", "Their clause 2")
+        notes.append(usb_note)
+    notes += app.get("extra_notes", [])
+    out += ["  - " + n.replace("\n", "\n    ") for n in notes] + [""]
     out += [f"Not affiliated with, or endorsed by, {app['not_affiliated']}.", ""]
     for name, holder, lic, text in app["components"]:
         out += ["", RULE, f"{name} — {holder} — {lic}", "", text().rstrip(), ""]

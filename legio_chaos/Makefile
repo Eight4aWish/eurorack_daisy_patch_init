@@ -2,9 +2,9 @@
 #
 #   make setup        once, after cloning: open-legio's pinned GCC 13.3.1 into
 #                     deps/open-legio/tools (needs node 24 or newer)
-#   make              build -> build/ship/secret.bin
+#   make              build -> build/ship/secret_legio.bin
 #   make CONFIG=test  asserts on, and open-legio's USB log (cpu load once a second)
-#   make flash        write build/ship/secret.bin over USB DFU (dfu-util); the
+#   make flash        write build/ship/secret_legio.bin over USB DFU (dfu-util); the
 #                     module in DFU mode first, see README.md
 #   make dfu-list     show every DFU device attached
 #   make test-host    the panel and the voice on this computer, no hardware
@@ -34,7 +34,7 @@ OBJCOPY    := $(GCC_DIR)/arm-none-eabi-objcopy
 SIZE       := $(GCC_DIR)/arm-none-eabi-size
 
 BUILD  := build/$(CONFIG)
-TARGET := secret
+TARGET := secret_legio
 
 CPU := -mthumb -mcpu=cortex-m7 -mtune=cortex-m7 -mfloat-abi=hard -mfpu=fpv5-d16
 
