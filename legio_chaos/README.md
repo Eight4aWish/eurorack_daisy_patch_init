@@ -4,10 +4,10 @@
 Hermetic Modular Alchemy Lab). This folder puts it on Noise Engineering's **Legio**, a 6HP Daisy
 Seed2 DFM platform. It uses the same twenty-four models and the same `common/chaos_core` DSP, unchanged.
 
-**Released v1.0.0, 2026-12-27** (tag `secret_legio-v1.0.0`): `secret_legio-v1.0.0.bin` with its NOTICES.
-This folder on `main` has the LEDs that v1.1.0 will carry: the left LED shows the bank and the right one the
-model. v1.0.0 shows the model on the left and the edit menu on the right.
-It compiles to 110,692 bytes of the 131,072 allowed, and its panel logic passes `make test-host`. Guide:
+**Released v1.1.0, 2026-12-28** (tag `secret_legio-v1.1.0`): `secret_legio-v1.1.0.bin` with its NOTICES.
+v1.1.0 shows the bank on the left LED and the model on the right one. v1.0.0 (2026-12-27) showed the model
+on the left and the edit menu on the right.
+It compiles to 110,500 bytes of the 131,072 allowed, and its panel logic passes `make test-host`. Guide:
 https://eight4awish.com/modules/secret-legio/
 
 ## The panel
@@ -90,11 +90,11 @@ itself. Holding the encoder at power-on is open-legio's hardware test mode, not 
 
 ## Building the release file
 
-`secret_legio-v1.0.0.bin` is a clean build from its tag. On an Apple Silicon Mac, with the GCC open-legio
+`secret_legio-v1.1.0.bin` is a clean build from its tag. On an Apple Silicon Mac, with the GCC open-legio
 pins (Arm GNU Toolchain 13.3.Rel1, darwin-arm64), these steps give the same file byte for byte:
 
 ```sh
-git clone --branch secret_legio-v1.0.0 https://github.com/Eight4aWish/eurorack_daisy_patch_init.git
+git clone --branch secret_legio-v1.1.0 https://github.com/Eight4aWish/eurorack_daisy_patch_init.git
 cd eurorack_daisy_patch_init
 git submodule update --init deps/open-legio
 make -C legio_chaos setup
