@@ -58,7 +58,7 @@ and encoder state. There is no sync input.
 ## Build
 
 ```sh
-git submodule update --init deps/open-legio deps/mutable/eurorack
+git submodule update --init deps/open-legio && git submodule update --init --recursive deps/mutable/eurorack
 make -C legio_braids setup       # once: open-legio's pinned GCC 13.3.1 (needs node 24 or newer)
 make -C legio_braids             # build/ship/joy_legio.bin
 make -C legio_braids CONFIG=test # asserts on, and open-legio's USB log
@@ -95,7 +95,7 @@ pins (Arm GNU Toolchain 13.3.Rel1, darwin-arm64), these steps give the same file
 ```sh
 git clone --branch joy_legio-v1.0.0 https://github.com/Eight4aWish/eurorack_daisy_patch_init.git
 cd eurorack_daisy_patch_init
-git submodule update --init deps/open-legio deps/mutable/eurorack
+git submodule update --init deps/open-legio && git submodule update --init --recursive deps/mutable/eurorack
 make -C legio_braids setup
 make -C legio_braids
 shasum -a 256 legio_braids/build/ship/joy_legio.bin
