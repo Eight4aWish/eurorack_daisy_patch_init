@@ -6,8 +6,9 @@ Engineering's **Legio**, a 6HP Daisy Seed2 DFM platform. The DSP is Braids' own,
 96 kHz in its own blocks of 24, as on Joy and [Joy Lite](../daisy_joy_lite/README.md). The panel uses the same
 gestures as [Secret on Legio](../legio_chaos/README.md).
 
-**Not released, and not yet flashed.** It compiles to 122,020 bytes of the 131,072 allowed, at `-O2` as
-Joy is built. A clean build gives the same bytes twice, and its panel logic passes `make test-host`.
+**Released v1.0.0, 2026-12-28** (tag `joy_legio-v1.0.0`): `joy_legio-v1.0.0.bin` with its NOTICES. It
+compiles to 122,020 bytes of the 131,072 allowed, at `-O2` as Joy is built, and its panel logic passes
+`make test-host`. Guide: https://eight4awish.com/modules/joy-legio/
 
 ## The panel
 
@@ -79,14 +80,34 @@ The host test builds Braids with `TEST` defined, which swaps stmlib's two Arm in
 
 ## Flash
 
-As [Secret on Legio](../legio_chaos/README.md#flash): from Chrome with the
-[Daisy Web Programmer](https://flash.daisy.audio), or `make -C legio_braids flash` with `dfu-util`, the
-Seed in DFU mode (hold BOOT, tap RESET, let go of BOOT). Write down which Noise Engineering firmware is
-on the module first. It can be put back at any time, free, from
+As [Secret on Legio](../legio_chaos/README.md#flash). Without a compiler, the release's `.bin` goes on
+from Chrome with the [Daisy Web Programmer](https://flash.daisy.audio): put the Seed in DFU mode (hold
+BOOT, tap RESET, let go of BOOT), connect, choose the file under "Or select a file from your computer",
+and Program. From the source, `make -C legio_braids flash` does the same with `dfu-util`. Write down
+which Noise Engineering firmware is on the module first. It can be put back at any time, free, from
 [their firmware page](https://noiseengineering.us/portal/firmware/).
+
+## Building the release file
+
+`joy_legio-v1.0.0.bin` is a clean build from its tag. On an Apple Silicon Mac, with the GCC open-legio
+pins (Arm GNU Toolchain 13.3.Rel1, darwin-arm64), these steps give the same file byte for byte:
+
+```sh
+git clone --branch joy_legio-v1.0.0 https://github.com/Eight4aWish/eurorack_daisy_patch_init.git
+cd eurorack_daisy_patch_init
+git submodule update --init deps/open-legio deps/mutable/eurorack
+make -C legio_braids setup
+make -C legio_braids
+shasum -a 256 legio_braids/build/ship/joy_legio.bin
+```
+
+Any folder will do. Another compiler, or the same one for another system, gives a working build that
+isn't byte for byte this one.
 
 ## Licence
 
 MIT, like the rest of this repository. Braids is MIT, © Emilie Gillet (Mutable Instruments). open-legio
-is MIT, © Noise Engineering. This is an independent community firmware, not affiliated with or endorsed
-by Noise Engineering or Mutable Instruments.
+is MIT, © Noise Engineering. A release `.bin` also carries a few routines from newlib, the C library in
+that GCC: [NOTICES.txt](NOTICES.txt) lists everything compiled into it, with the notices each licence
+asks a binary to carry (`python3 common/tools/notices.py joy_legio` writes it). This is an independent
+community firmware, not affiliated with or endorsed by Noise Engineering or Mutable Instruments.

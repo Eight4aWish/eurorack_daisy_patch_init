@@ -131,7 +131,7 @@ def mit_years(years, path):
     return f"Copyright {years} Emilie Gillet.\n\n" + text[text.index("Permission is hereby granted"):]
 
 
-# Joy and Joy Lite: the 19 Braids and stmlib files in each build are 2012-2014.
+# Joy, Joy Lite and Joy on Legio: the 19 Braids and stmlib files in each build are 2012-2014.
 BRAIDS = ("Mutable Instruments Braids and stmlib", "Emilie Gillet", "MIT",
           lambda: mit_years("2012-2014", MUTABLE / "braids" / "macro_oscillator.cc"))
 
@@ -183,6 +183,21 @@ APPS = {
         "usb_note": False,          # open-legio's USB is its own code, no ST library
         "newlib": "4.4.0", "map": "legio_chaos/build/ship/secret_legio.map",
         "not_affiliated": "Noise Engineering, Electrosmith or Arm",
+    },
+    "joy_legio": {
+        # The same 19 Braids and stmlib files as Joy (2012-2014, MIT), read from the
+        # compiler's own -M list on 2026-12-28: -isystem keeps them out of the .d files.
+        "dir": "legio_braids", "title": "Joy on Legio", "bin": "joy_legio.bin",
+        "src": "legio_braids/, common/joy_dsp.h, deps/mutable/eurorack/ and deps/open-legio/",
+        "components": [
+            ("Joy on Legio", "David Baghurst", "MIT", own_mit),
+            BRAIDS,
+            ("open-legio (Legio board support)", "Noise Engineering", "MIT",
+             file(OPEN_LEGIO / "LICENSE.md")),
+        ],
+        "usb_note": False,          # open-legio's USB is its own code, no ST library
+        "newlib": "4.4.0", "map": "legio_braids/build/ship/joy_legio.map",
+        "not_affiliated": "Mutable Instruments, Noise Engineering, Electrosmith or Arm",
     },
     "wish": {
         "newlib": "4.3.0", "map": "daisy_beads/build/wish.map",

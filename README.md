@@ -20,6 +20,7 @@ Firmwares offered as finished modules are named after the nursery rhyme
 | **Wish** | [`daisy_beads/`](daisy_beads/) | v1.0.0 | Mutable Instruments Beads, on the Hermetic Modular Alchemy SDK | MIT |
 | **Wish on Daisy patch.Init()** | [`daisy_beads_patch_init/`](daisy_beads_patch_init/) | v1.1.0 | Mutable Instruments Beads, for a stock patch.init() | MIT |
 | **Secret on Legio** | [`legio_chaos/`](legio_chaos/) | v1.1.0 | Secret, on Noise Engineering's open-legio | MIT |
+| **Joy on Legio** | [`legio_braids/`](legio_braids/) | v1.0.0 | Mutable Instruments Braids, on Noise Engineering's open-legio | MIT |
 
 **Joy** and **Joy Lite** are the same macro-oscillator generation, on shared calibration
 and DSP. Joy v1.5.0 (2026-12-18) has the per-module calibration and libDaisy v9.0.0; Joy Lite's
@@ -28,7 +29,7 @@ OLED navigator; Joy Lite is screenless — a curated 16 models (the ones Plaits
 doesn't cover) navigated by LED + button + toggle.
 
 These are independent community works for the Electrosmith Daisy Patch Init, Secret
-and Wish for the Hermetic Modular Alchemy Lab, and Secret for the Noise Engineering Legio. Product
+and Wish for the Hermetic Modular Alchemy Lab, and Secret and Joy for the Noise Engineering Legio. Product
 names of other makers are used only to describe each firmware's origin — **not affiliated with, or
 endorsed by, Mutable Instruments, Electrosmith, Hermetic Modular or Noise Engineering.**
 
@@ -109,7 +110,7 @@ make DAISY_ROOT=/path/to/daisy
 - `daisy_beads_patch_init/` – **Wish on Daisy patch.Init()** — **released v1.1.0, 2026-12-18** (v1.0.0 2026-10-12): Wish on a **stock** patch.init(), no screen. The same Beads DSP, pot laws and load governor as `daisy_beads/`, which it builds from; four knobs on three layers (PLAY, TONE, and RANDOM while B7 is held), FREEZE on B7, SEED and FREEZE on the gate inputs, Beads' grain gates on GATE OUT 1, and Joy's V/OCT calibration. See its [README](daisy_beads_patch_init/README.md)
 - `daisy_chaos/` – **Secret** — **released v1.3.0, 2026-12-17** (v1.2.0 2026-12-10, v1.1.0 2026-10-12, v1.0.0 2026-10-02), twenty-four models on two buttons: chaotic-attractor oscillator for the Hermetic Modular **Alchemy Lab** (V2), with V/Oct and a TAME control that settles each model on one of its own periodic orbits (delayed feedback control). Successor to the Teensy **Chaos** module in `eurorack_modules`. Unlike the other apps it builds against the Alchemy SDK's own pinned libDaisy (`deps/alchemy-sdk`, MIT). See its [README](daisy_chaos/README.md) and [docs/SECRET.md](docs/SECRET.md)
 - `legio_chaos/` – **Secret on Legio** — **released v1.1.0, 2026-12-28**: Secret's twenty-four models on Noise Engineering's 6HP **Legio**. It has two knobs with CV, an encoder and two three-way switches; the encoder picks the models, CHAR, TUNE or the AD and SR envelope, as the switches say. The left LED shows the bank and the right one the model, or what is being edited. It builds on Noise Engineering's open-legio (`deps/open-legio`, MIT) rather than libDaisy, with their pinned GCC 13.3.1, and fits their 128 KB limit at 110,500 bytes. `make test-host` checks the panel on a computer. See its [README](legio_chaos/README.md)
-- `legio_braids/` – **Joy on Legio** — built, not yet flashed or released: all 48 of Joy's models, in its eight banks, on the **Legio**, with Secret on Legio's gestures. The left switch picks banks 1–4 or 5–8 and the encoder steps through them, or sets FM depth, TUNE or the attack and decay, as the switches say. The left LED shows the bank and the right one the model. TIMBRE and COLOR are on the knobs, FM on In L, its depth starting at none. Braids' DSP runs unchanged at its own 96 kHz, on open-legio like Secret, and fits at 122,020 bytes. `make test-host` checks the panel, the pitch and every model on a computer. See its [README](legio_braids/README.md)
+- `legio_braids/` – **Joy on Legio** — **released v1.0.0, 2026-12-28**: all 48 of Joy's models, in its eight banks, on the **Legio**, with Secret on Legio's gestures. The left switch picks banks 1–4 or 5–8 and the encoder steps through them, or sets FM depth, TUNE or the attack and decay, as the switches say. The left LED shows the bank and the right one the model. TIMBRE and COLOR are on the knobs, FM on In L, its depth starting at none. Braids' DSP runs unchanged at its own 96 kHz, on open-legio like Secret, and fits at 122,020 bytes. `make test-host` checks the panel, the pitch and every model on a computer. See its [README](legio_braids/README.md)
 - `noise_test/` – **temporary test firmware, not a module**: one schedule of output silence, a tone and pass-through, with the screen off, still and redrawing, for the stock patch.init, the OLED patch.init and the hand-built Seed module, for the noise comparison in `eurorack_electronics/docs/noise_test.md`. See its [README](noise_test/README.md)
 - `seed_check/` – **a bench check, not a module**: is a Daisy Seed alive after it comes off a board? On USB alone it checks the clock, all 64 MB of SDRAM, two QSPI sectors, the codec and D0–D30 for shorts and solder bridges, and reboots into DFU on any byte from the PC. The Seed from the retired Seed MultiFX passes. See its [README](seed_check/README.md)
 
@@ -135,7 +136,7 @@ the ports here are community works and are not official or endorsed.
 | libDaisy, DaisySP | Electrosmith | MIT |
 | DaisySP-LGPL (linked by `daisy_interval_osc`, `daisy_multiosc`) | Electrosmith + upstreams | LGPL-2.1 |
 | Alchemy SDK (`deps/alchemy-sdk`, linked by `daisy_chaos` / **Secret** and `daisy_beads` / **Wish**) – Alchemy Lab board support and framework | Hermetic Modular ([`alchemy-sdk`](https://github.com/hermetic-modular/alchemy-sdk)) | MIT. Everything compiled into `secret.bin` and `wish.bin`, with the notices a binary must carry: [`daisy_chaos/NOTICES.txt`](daisy_chaos/NOTICES.txt), [`daisy_beads/NOTICES.txt`](daisy_beads/NOTICES.txt) |
-| open-legio (`deps/open-legio`, linked by `legio_chaos` / **Secret on Legio** and `legio_braids` / **Joy on Legio**) – Legio board support, linker script and build tools | Noise Engineering ([`open-legio`](https://github.com/noiseeng/open-legio)) | MIT. Everything compiled into `secret_legio.bin`, newlib's few routines included: [`legio_chaos/NOTICES.txt`](legio_chaos/NOTICES.txt) |
+| open-legio (`deps/open-legio`, linked by `legio_chaos` / **Secret on Legio** and `legio_braids` / **Joy on Legio**) – Legio board support, linker script and build tools | Noise Engineering ([`open-legio`](https://github.com/noiseeng/open-legio)) | MIT. Everything compiled into `secret_legio.bin` and `joy_legio.bin`, newlib's few routines included: [`legio_chaos/NOTICES.txt`](legio_chaos/NOTICES.txt), [`legio_braids/NOTICES.txt`](legio_braids/NOTICES.txt) |
 | `daisy_chaos/panel/` (**Secret** faceplate) – the KiCad front-panel template it is made from | Hermetic Modular ([`alchemy-sdk/panel`](https://github.com/hermetic-modular/alchemy-sdk)) | MIT ([notice](daisy_chaos/panel/LICENSE-hermetic.txt)) |
 | `daisy_braids_oled` (**Joy**), `daisy_joy_lite` (**Joy Lite**) and `legio_braids` (**Joy on Legio**) – Braids DSP | Émilie Gillet (Mutable Instruments, [`eurorack`](https://github.com/pichenettes/eurorack)) | MIT |
 | `daisy_beads` (**Wish**) and `daisy_beads_patch_init` (**Wish on Daisy patch.Init()**) – Beads DSP, and the one header it changes ([`src/upstream/`](daisy_beads/src/upstream/)) | Émilie Gillet (Mutable Instruments, [`eurorack`](https://github.com/pichenettes/eurorack)) | MIT |
@@ -159,13 +160,13 @@ Notes:
   GPL text is [`daisy_grids/COPYING`](daisy_grids/COPYING).
 - **Notices with every release binary.** A `.bin` is our code compiled together with
   libDaisy, ST's HAL and CMSIS (and, by app, the Alchemy SDK, DaisySP or Braids), or for
-  Secret on Legio with open-legio, and with the parts of newlib, the compiler's C library,
+  Secret and Joy on Legio with open-legio, and with the parts of newlib, the compiler's C library,
   that it uses. Those licences ask for their notices to go with a binary as well as with
   the source. [`common/tools/notices.py`](common/tools/notices.py) writes
   `<app>/NOTICES.txt` from the licence files in the sources each build uses, and newlib's
   from the files the build's link map shows it took. Each release attaches it as
-  `<tag>-NOTICES.txt` (Secret, Joy, Joy Lite and Sorrow since 2026-10-02; Wish and Wish
-  patch.Init() from their first releases).
+  `<tag>-NOTICES.txt` (Secret, Joy, Joy Lite and Sorrow since 2026-10-02; Wish, Wish
+  patch.Init(), Secret on Legio and Joy on Legio from their first releases).
 - **LGPL.** `daisy_interval_osc` links Electrosmith's `DaisySP-LGPL`. Because
   full source is published here, LGPL relinking obligations are satisfied. If
   you distribute prebuilt binaries (e.g. attaching `.bin` files to a release),
