@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 David Baghurst
 //
-// legio_braids on a computer: the panel and the voice (src/engine.cpp) driven block
+// legio_joy (Joy on Legio) on a computer: the panel and the voice (src/engine.cpp) driven block
 // by block as the board drives them, with no hardware. `make test-host`.
 //
 // It checks what the panel does, not how it sounds: the drone before the first
@@ -16,7 +16,7 @@
 #include <cmath>
 #include <cstdio>
 
-using namespace braids_legio;
+using namespace joy_legio;
 
 namespace {
 
@@ -138,15 +138,18 @@ int main() {
     Check(Same(r.leds.left, kRed) && Same(r.leds.right, kRed),
           "flip up: back to the top half where it was left");
 
-    // FM depth, with the left switch in the middle: left LED dark, the right dimmer
-    // as the depth comes down.
+    // FM depth, with the left switch in the middle: none at power-on, the left LED
+    // dark, the right brighter as the depth goes up.
     p.swl = 1;
     r = Play(p, 50.0f);
     const int before = r.leds.right.b;
     p.detents = -10;
     r = Play(p, 100.0f);
-    Check(Off(r.leds.left) && r.leds.right.b < before, "FM depth down ten clicks: the right LED dimmer");
+    Check(r.leds.right.b == before, "FM depth starts at none: ten clicks down change nothing");
     p.detents = 10;
+    r = Play(p, 100.0f);
+    Check(Off(r.leds.left) && r.leds.right.b > before, "FM depth up ten clicks: the right LED brighter");
+    p.detents = -10;
     Play(p, 50.0f);
     p.swl = 2;
     r = Play(p, 100.0f);
@@ -204,6 +207,10 @@ int main() {
     p.swr = 1;
     p.fm = 0.2f;
     r = Play(p, 1000.0f);
+    Check(std::fabs(Cents(r.hz, hz0)) < 15.0f, "FM in, depth at none: no FM");
+    p.swl = 1; p.detents = 64; Play(p, 20.0f);
+    p.swl = 2;
+    r = Play(p, 1000.0f);
     Check(std::fabs(Cents(r.hz, hz0) - 600.0f) < 20.0f, "FM +0.2 of full scale at full depth: six semitones up");
     p.fm = -0.2f;
     r = Play(p, 1000.0f);
@@ -211,8 +218,7 @@ int main() {
     p.swl = 1; p.detents = -64; Play(p, 20.0f);
     p.swl = 2;
     r = Play(p, 1000.0f);
-    Check(std::fabs(Cents(r.hz, hz0)) < 15.0f, "FM depth at zero: no FM");
-    p.swl = 1; p.detents = 64; Play(p, 20.0f);
+    Check(std::fabs(Cents(r.hz, hz0)) < 15.0f, "FM depth back to none: no FM");
     p.fm = 0.0f;
 
     // All 48 models: each its own pair of LEDs, and finite across its knobs and the

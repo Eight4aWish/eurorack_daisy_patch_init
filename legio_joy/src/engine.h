@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 David Baghurst
 //
-// Braids on the Legio: the panel and the voice, with no board code in it.
+// Joy on the Legio: the panel and the voice, with no board code in it.
 //
-// legio_braids.cpp is Noise Engineering's board (open-legio) and nothing else; it
+// legio_joy.cpp is Noise Engineering's board (open-legio) and nothing else; it
 // hands this one block's controls and takes back a block of samples and two LED
 // colours. The split is about compiler flags: the board is built with open-legio's
 // own, -ffast-math among them, and Braids with the flags Joy builds it with, so
@@ -12,7 +12,7 @@
 
 #include <stdint.h>
 
-namespace braids_legio {
+namespace joy_legio {
 
 // Braids' own block, and the rate its tables are worked out for: at 48 kHz every
 // model plays an octave sharp.
@@ -40,4 +40,4 @@ void init(float sampleRate);
 // One block: the controls in, n (at most kBlockSize) samples out, -1..+1.
 Leds block(const Panel& p, float* out, int n);
 
-}  // namespace braids_legio
+}  // namespace joy_legio

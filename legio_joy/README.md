@@ -1,12 +1,12 @@
-# legio_braids: Braids on Legio
+# legio_joy: Joy on Legio
 
-**Braids** is Mutable Instruments' macro oscillator, here with all 48 of its models, in the eight banks
-of [Joy](../daisy_braids_oled/README.md#oscillator-banks). This folder puts it on Noise Engineering's
-**Legio**, a 6HP Daisy Seed2 DFM platform. The DSP is Braids' own, unchanged, at its own 96 kHz in its
-own blocks of 24, as on Joy and [Joy Lite](../daisy_joy_lite/README.md). The panel uses the same
+**Joy on Legio** is [Joy](../daisy_braids_oled/README.md#oscillator-banks), the macro oscillator from
+Mutable Instruments' Braids, with all 48 models in Joy's eight banks. This folder puts it on Noise
+Engineering's **Legio**, a 6HP Daisy Seed2 DFM platform. The DSP is Braids' own, unchanged, at its own
+96 kHz in its own blocks of 24, as on Joy and [Joy Lite](../daisy_joy_lite/README.md). The panel uses the same
 gestures as [Secret on Legio](../legio_chaos/README.md).
 
-**Not released, and not yet flashed.** It compiles to 122,024 bytes of the 131,072 allowed, at `-O2` as
+**Not released, and not yet flashed.** It compiles to 122,020 bytes of the 131,072 allowed, at `-O2` as
 Joy is built. A clean build gives the same bytes twice, and its panel logic passes `make test-host`.
 
 ## The panel
@@ -46,8 +46,9 @@ holds open while the gate is high. It starts at a 1 ms attack and a half-second 
 envelope. Unmuting brings the drone back until the next gate. The percussive models (PLUCKED, the
 PERCUS bank) sound only when struck, by a gate or by changing model.
 
-**FM** is Braids' at its full depth when FM depth is all the way up, where it starts: 30 semitones at
-full scale, as on Joy (`joy::kFmDepthSemitones`). In L is AC-coupled, so it takes audio and LFOs, not a
+**FM depth** starts at none, so the audio on In L can be blended in from nothing. All the way up it is
+Braids' full depth, 30 semitones at full scale, which is where Joy has it fixed
+(`joy::kFmDepthSemitones`). In L is AC-coupled, so it takes audio and LFOs, not a
 steady offset. Like Braids, it changes the pitch once a block, 4,000 times a second.
 
 **Not here,** as on Secret: nothing is kept over a power cycle. The board saves only its own calibration
@@ -57,10 +58,10 @@ and encoder state. There is no sync input.
 
 ```sh
 git submodule update --init deps/open-legio deps/mutable/eurorack
-make -C legio_braids setup       # once: open-legio's pinned GCC 13.3.1 (needs node 24 or newer)
-make -C legio_braids             # build/ship/braids_legio.bin
-make -C legio_braids CONFIG=test # asserts on, and open-legio's USB log
-make -C legio_braids test-host   # the panel and the voice on this computer, no hardware
+make -C legio_joy setup       # once: open-legio's pinned GCC 13.3.1 (needs node 24 or newer)
+make -C legio_joy             # build/ship/joy_legio.bin
+make -C legio_joy CONFIG=test # asserts on, and open-legio's USB log
+make -C legio_joy test-host   # the panel and the voice on this computer, no hardware
 ```
 
 It builds on Noise Engineering's [open-legio](https://github.com/noiseeng/open-legio), pinned as a
@@ -70,7 +71,7 @@ limit, and the link fails past it. All 48 models leave 8.8 KB free. `BRAIDS_OPT=
 it is ever needed.
 
 There are two sets of flags:
-- **`src/legio_braids.cpp`, the board half,** uses open-legio's own flags from its `build.json`.
+- **`src/legio_joy.cpp`, the board half,** uses open-legio's own flags from its `build.json`.
 - **`src/engine.cpp` and Braids** use Joy's, from libDaisy's core Makefile: `-O2`, IEEE floats and
   `-fshort-enums`. So Braids is compiled as it is on the patch.Init.
 
@@ -79,7 +80,7 @@ The host test builds Braids with `TEST` defined, which swaps stmlib's two Arm in
 ## Flash
 
 As [Secret on Legio](../legio_chaos/README.md#flash): from Chrome with the
-[Daisy Web Programmer](https://flash.daisy.audio), or `make -C legio_braids flash` with `dfu-util`, the
+[Daisy Web Programmer](https://flash.daisy.audio), or `make -C legio_joy flash` with `dfu-util`, the
 Seed in DFU mode (hold BOOT, tap RESET, let go of BOOT). Write down which Noise Engineering firmware is
 on the module first. It can be put back at any time, free, from
 [their firmware page](https://noiseengineering.us/portal/firmware/).

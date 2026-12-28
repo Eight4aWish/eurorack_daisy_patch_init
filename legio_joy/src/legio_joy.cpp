@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 David Baghurst
 //
-// Braids on the Noise Engineering Legio: the board half.
+// Joy on the Noise Engineering Legio: the board half.
 //
 // Noise Engineering's open-legio board (deps/open-legio, MIT) runs a DSP struct:
 // control() once a block, then operator() once a frame. This one hands each block's
@@ -24,7 +24,7 @@
 
 namespace legio
 {
-	struct vi_braids
+	struct vi_joy
 	{
 		using stereo = std::array<float, 2>;
 
@@ -40,7 +40,7 @@ namespace legio
 
 		// Braids' own rate and block: its tables are worked out for 96 kHz.
 		constexpr static uint32_t		RATE		= 96000;
-		constexpr static uint32_t		FRAME_COUNT = braids_legio::kBlockSize;
+		constexpr static uint32_t		FRAME_COUNT = joy_legio::kBlockSize;
 		constexpr static numerus::color COLOR_LEFT	= {0xFF, 0xFF, 0xFF};   // ANALOG's white
 		constexpr static numerus::color COLOR_RIGHT = {0xFF, 0x60, 0x00};   // its first model's orange
 		constexpr static bool			ENC_ACCEL	= false;
@@ -63,18 +63,18 @@ namespace legio
 		}
 	};
 
-	using board_t = lac::legio_brd<vi_braids, vi_braids::RATE>;
+	using board_t = lac::legio_brd<vi_joy, vi_joy::RATE>;
 
 	template <class alloc_t>
-	void vi_braids::set_frame_rate(float fps, alloc_t*)
-	{ braids_legio::init(fps); }
+	void vi_joy::set_frame_rate(float fps, alloc_t*)
+	{ joy_legio::init(fps); }
 
-	inline legio_out vi_braids::control(const controls& ctl)
+	inline legio_out vi_joy::control(const controls& ctl)
 	{
 		// The encoder's clicks, which legio_inp doesn't carry (see legio_chaos).
 		const int32_t detents = (int32_t)board_t::that->hui.enc.motion_detent;
 
-		braids_legio::Panel p;
+		joy_legio::Panel p;
 		p.k1	  = ctl.in.k1;
 		p.k2	  = ctl.in.k2;
 		p.voct	  = ctl.in.fp;
@@ -86,7 +86,7 @@ namespace legio
 		p.gate	  = ctl.in.sync_gate;
 		fmSum	  = 0.0f;
 
-		const braids_legio::Leds l = braids_legio::block(p, out.data(), (int)FRAME_COUNT);
+		const joy_legio::Leds l = joy_legio::block(p, out.data(), (int)FRAME_COUNT);
 		next					   = 0;
 
 		return legio_out{numerus::color{l.left.r, l.left.g, l.left.b}, numerus::color{l.right.r, l.right.g, l.right.b}};
@@ -94,4 +94,4 @@ namespace legio
 } // namespace legio
 
 int main()
-{ return lac::legio_main<legio::vi_braids, legio::vi_braids::RATE>(); }
+{ return lac::legio_main<legio::vi_joy, legio::vi_joy::RATE>(); }

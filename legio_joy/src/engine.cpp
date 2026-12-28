@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 David Baghurst
 //
-// Braids on the Noise Engineering Legio: the panel and the voice.
+// Joy on the Noise Engineering Legio: the panel and the voice.
 //
 // The DSP is Mutable Instruments' Braids (deps/mutable/eurorack, MIT), all 48
 // models, unchanged, at its own 96 kHz in its own blocks of 24, as on Joy. The
 // models are Joy's eight banks, in Joy's order. This file maps the Legio's panel
 // onto it, with the same gestures as Secret on the Legio (David, 2026-12-28;
-// legio_braids/README.md):
+// legio_joy/README.md):
 //
 //   knob 1 + CV 1   TIMBRE
 //   knob 2 + CV 2   COLOR
@@ -19,8 +19,9 @@
 //                   Down: banks 5-8, PHYSIC, PERCUS, WAVES, NOISE (21 models). A
 //                   flip to either end goes back to the model that half was left
 //                   on, and the encoder steps through the half, one model a click,
-//                   wrapping. Middle: the encoder sets FM depth, and the model
-//                   last chosen keeps playing.
+//                   wrapping. Middle: the encoder sets FM depth, none at
+//                   power-on so the audio can be blended in (David, 2026-12-28),
+//                   and the model last chosen keeps playing.
 //   right switch    middle: as the left switch says. Up: the encoder is TUNE, fine
 //                   only, a whole tone either side, a press back to true. Down: the
 //                   envelope, ATTACK and then DECAY, a press to go from one to the
@@ -48,7 +49,7 @@
 #include <stddef.h>
 #include <string.h>
 
-namespace braids_legio {
+namespace joy_legio {
 namespace {
 
 using Shape = braids::MacroOscillatorShape;
@@ -177,7 +178,7 @@ int     pos[2]       = {0, 0};        // each half's place, 0..its count - 1
 float   tuneSemis    = 0.0f;          // TUNE, semitones from true
 float   envN[2]      = {0.0f, 0.3f};  // ATTACK, DECAY, 0..1: 1 ms and 0.5 s
 uint8_t envPage      = 0;             // 0 ATTACK, 1 DECAY
-float   fmDepth      = 1.0f;          // 0..1 of Braids' full depth, Joy's fixed value
+float   fmDepth      = 0.0f;          // 0..1 of Braids' full depth: none at power-on, to blend in
 bool    muted        = false;
 float   muteGain     = 1.0f;
 bool    gatePrev     = false;
@@ -293,4 +294,4 @@ Leds block(const Panel& p, float* out, int n) {
     return Lights(p);
 }
 
-}  // namespace braids_legio
+}  // namespace joy_legio

@@ -1,10 +1,10 @@
-# legio_braids -- Braids, all 48 models in Joy's eight banks, for the Noise Engineering Legio
+# legio_joy -- Joy on Legio: Braids' 48 models in Joy's eight banks, for the Noise Engineering Legio
 #
 #   make setup        once, after cloning: open-legio's pinned GCC 13.3.1 into
 #                     deps/open-legio/tools (needs node 24 or newer)
-#   make              build -> build/ship/braids_legio.bin
+#   make              build -> build/ship/joy_legio.bin
 #   make CONFIG=test  asserts on, and open-legio's USB log (cpu load once a second)
-#   make flash        write build/ship/braids_legio.bin over USB DFU (dfu-util); the
+#   make flash        write build/ship/joy_legio.bin over USB DFU (dfu-util); the
 #                     module in DFU mode first, see README.md
 #   make dfu-list     show every DFU device attached
 #   make test-host    the panel and the voice on this computer, no hardware
@@ -15,7 +15,7 @@
 # 128 KB is the limit; the link fails past it.
 #
 # Two sets of flags:
-#   - src/legio_braids.cpp, the board: open-legio's own (its build.json, ship and
+#   - src/legio_joy.cpp, the board: open-legio's own (its build.json, ship and
 #     test configs), -ffast-math and -Werror included.
 #   - src/engine.cpp and Braids: Joy's, libDaisy's core Makefile's (-O2, IEEE
 #     floats, -fshort-enums), so Braids is compiled as it is on the patch.Init.
@@ -33,7 +33,7 @@ OBJCOPY    := $(GCC_DIR)/arm-none-eabi-objcopy
 SIZE       := $(GCC_DIR)/arm-none-eabi-size
 
 BUILD  := build/$(CONFIG)
-TARGET := braids_legio
+TARGET := joy_legio
 
 CPU := -mthumb -mcpu=cortex-m7 -mtune=cortex-m7 -mfloat-abi=hard -mfpu=fpv5-d16
 
@@ -85,7 +85,7 @@ LDFLAGS  := $(CPU) -nostdlib -nodefaultlibs -Wl,--gc-sections -Wl,--no-warn-rwx-
     -T$(LDSCRIPT) -Wl,-Map,$(BUILD)/$(TARGET).map
 LDLIBS   := -lm -lc -lgcc
 
-OBJS := $(BUILD)/engine.o $(BRAIDS_OBJS) $(BUILD)/legio_braids.o
+OBJS := $(BUILD)/engine.o $(BRAIDS_OBJS) $(BUILD)/legio_joy.o
 ifneq ($(OL_EXTRA),)
 OBJS += $(BUILD)/log.o
 endif
@@ -112,7 +112,7 @@ vpath %.cc $(sort $(dir $(BRAIDS_SRCS)))
 $(BUILD)/%.o: %.cc | $(BUILD) $(CXX)
 	$(CXX) $(BRAIDS_FLAGS) $(BRAIDS_INCS) -MMD -MP -c $< -o $@
 
-$(BUILD)/legio_braids.o: src/legio_braids.cpp src/engine.h | $(BUILD) $(CXX)
+$(BUILD)/legio_joy.o: src/legio_joy.cpp src/engine.h | $(BUILD) $(CXX)
 	$(CXX) $(OL_FLAGS) $(OL_DEFS) $(OL_INCS) -Isrc -MMD -MP -c $< -o $@
 
 $(BUILD)/log.o: $(OL_EXTRA) | $(BUILD) $(CXX)
