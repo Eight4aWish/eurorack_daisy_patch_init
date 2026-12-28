@@ -1,4 +1,4 @@
-# legio_joy -- Joy on Legio: Braids' 48 models in Joy's eight banks, for the Noise Engineering Legio
+# legio_braids -- Joy on Legio: Braids' 48 models in Joy's eight banks, for the Noise Engineering Legio
 #
 #   make setup        once, after cloning: open-legio's pinned GCC 13.3.1 into
 #                     deps/open-legio/tools (needs node 24 or newer)

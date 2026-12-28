@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 David Baghurst
 //
-// legio_joy (Joy on Legio) on a computer: the panel and the voice (src/engine.cpp) driven block
+// legio_braids (Joy on Legio) on a computer: the panel and the voice (src/engine.cpp) driven block
 // by block as the board drives them, with no hardware. `make test-host`.
 //
 // It checks what the panel does, not how it sounds: the drone before the first

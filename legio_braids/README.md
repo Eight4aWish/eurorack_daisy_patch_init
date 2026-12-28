@@ -1,4 +1,4 @@
-# legio_joy: Joy on Legio
+# legio_braids: Joy on Legio
 
 **Joy on Legio** is [Joy](../daisy_braids_oled/README.md#oscillator-banks), the macro oscillator from
 Mutable Instruments' Braids, with all 48 models in Joy's eight banks. This folder puts it on Noise
@@ -58,10 +58,10 @@ and encoder state. There is no sync input.
 
 ```sh
 git submodule update --init deps/open-legio deps/mutable/eurorack
-make -C legio_joy setup       # once: open-legio's pinned GCC 13.3.1 (needs node 24 or newer)
-make -C legio_joy             # build/ship/joy_legio.bin
-make -C legio_joy CONFIG=test # asserts on, and open-legio's USB log
-make -C legio_joy test-host   # the panel and the voice on this computer, no hardware
+make -C legio_braids setup       # once: open-legio's pinned GCC 13.3.1 (needs node 24 or newer)
+make -C legio_braids             # build/ship/joy_legio.bin
+make -C legio_braids CONFIG=test # asserts on, and open-legio's USB log
+make -C legio_braids test-host   # the panel and the voice on this computer, no hardware
 ```
 
 It builds on Noise Engineering's [open-legio](https://github.com/noiseeng/open-legio), pinned as a
@@ -80,7 +80,7 @@ The host test builds Braids with `TEST` defined, which swaps stmlib's two Arm in
 ## Flash
 
 As [Secret on Legio](../legio_chaos/README.md#flash): from Chrome with the
-[Daisy Web Programmer](https://flash.daisy.audio), or `make -C legio_joy flash` with `dfu-util`, the
+[Daisy Web Programmer](https://flash.daisy.audio), or `make -C legio_braids flash` with `dfu-util`, the
 Seed in DFU mode (hold BOOT, tap RESET, let go of BOOT). Write down which Noise Engineering firmware is
 on the module first. It can be put back at any time, free, from
 [their firmware page](https://noiseengineering.us/portal/firmware/).

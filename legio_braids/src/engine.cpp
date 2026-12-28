@@ -7,7 +7,7 @@
 // models, unchanged, at its own 96 kHz in its own blocks of 24, as on Joy. The
 // models are Joy's eight banks, in Joy's order. This file maps the Legio's panel
 // onto it, with the same gestures as Secret on the Legio (David, 2026-12-28;
-// legio_joy/README.md):
+// legio_braids/README.md):
 //
 //   knob 1 + CV 1   TIMBRE
 //   knob 2 + CV 2   COLOR
