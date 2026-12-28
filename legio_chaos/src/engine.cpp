@@ -22,9 +22,12 @@
 //                   The right switch wins when both are off the middle.
 //   encoder press   with the right switch in the middle: mute.
 //
-//   left LED        the model, in the Alchemy Lab's twelve slot colours
-//   right LED       the edit menu: TUNE, AD or SR; CHAR for a second after a turn;
-//                   red while muted; otherwise the envelope while gated
+//   left LED        the bank: white for the pitched twelve, red for the wild ones.
+//                   Dark in an edit mode: TUNE, the envelope, or CHAR.
+//   right LED       the model in the bank, in the Alchemy Lab's twelve slot colours;
+//                   in an edit mode, the setting: TUNE, AD, SR or CHAR.
+//   muted           both LEDs dark, unless an edit mode is showing its setting
+//                   (David, 2026-12-28)
 //
 // GATE as Joy Lite's (David, 2026-12-21): the voice drones until the first gate,
 // which hands the VCA to the envelope. Unmuting brings the drone back until the
@@ -64,9 +67,6 @@ constexpr float kTuneMaxSemis  = TuneKnob::kSemitones;
 // Mute, and its undoing, as a fade this long: short enough to read as immediate.
 constexpr float kMuteRampMs = 5.0f;
 
-// How long the right LED shows CHAR after the encoder sets it.
-constexpr float kCharShowS = 1.0f;
-
 // How much of a block to spend, as on the Alchemy Lab (secret.cpp): the step caps
 // put each model's worst block at about 65% of that board's, the same H750 at
 // 480 MHz, and Secret spends about 80%.
@@ -96,8 +96,9 @@ constexpr Rgb kTuneCentre  = {0x00, 0xFF, 0x00};   // exactly C3
 constexpr Rgb kAdColor     = {0xFF, 0xC0, 0x00};
 constexpr Rgb kSrColor     = {0x00, 0xC0, 0xFF};
 constexpr Rgb kCharColor   = {0x40, 0xA0, 0xFF};
-constexpr Rgb kEnvColor    = {0x80, 0x80, 0x80};
-constexpr Rgb kMutedColor  = {0xFF, 0x00, 0x00};   // Noise Engineering's: muted is red
+// The left LED's bank colours.
+constexpr Rgb kPitchedColor = {0xFF, 0xFF, 0xFF};  // white
+constexpr Rgb kWildColor    = {0xFF, 0x00, 0x00};  // red
 constexpr Rgb kOff         = {0x00, 0x00, 0x00};
 
 Voice voice;
@@ -115,7 +116,6 @@ float    muteGain       = 1.0f;
 bool     gateSeen       = false;          // a gate since power-on or the last unmute
 bool     gatePrev       = false;
 int32_t  swlPrev        = -1;
-uint32_t charShowLeft   = 0;              // samples left of showing CHAR
 
 // The Cortex-M7's cycle counter, for the load governor. open-legio doesn't use it.
 // Built for a computer (tools/panel_test.cpp) it reads 0, and the governor never acts.
@@ -184,10 +184,7 @@ void ReadPanel(const Panel& p) {
             if (!muted) gateSeen = false;                    // drone until the next gate
         }
         if (p.swl == SW_MID) {                               // CHAR
-            if (d != 0) {
-                charN = Clamp01(charN + (float)d * kValueStep);
-                charShowLeft = (uint32_t)(kCharShowS * sampleRate);
-            }
+            charN = Clamp01(charN + (float)d * kValueStep);
         } else if (d != 0) {                                 // the bank's models
             const int32_t s = ((int32_t)slot[list] + d) % (int32_t)kListSize;
             slot[list] = (uint8_t)(s < 0 ? s + (int32_t)kListSize : s);
@@ -198,23 +195,21 @@ void ReadPanel(const Panel& p) {
     gatePrev = p.gate;
 }
 
+// Playing, the left LED is the bank and the right the model in it. In an edit mode
+// the left is dark and the right shows the setting. Muted and playing, both are dark.
 Leds Lights(const Panel& p) {
-    Leds l;
-    l.left = kSlotColors[slot[list] % kListSize];
+    Leds l{kOff, kOff};
     if (p.swr == SW_UP) {
         const float a = fabsf(tuneSemis);
         l.right = a < 0.5f * kTuneStepSemis ? kTuneCentre
                                             : Scale(kTuneColor, 0.15f + 0.85f * a / kTuneMaxSemis);
     } else if (p.swr == SW_DOWN) {
         l.right = Scale(envPage ? kSrColor : kAdColor, 0.1f + 0.9f * env[envPage]);
-    } else if (muted) {
-        l.right = kMutedColor;
-    } else if (charShowLeft > 0) {
+    } else if (p.swl == SW_MID) {
         l.right = Scale(kCharColor, 0.1f + 0.9f * charN);
-    } else if (gateSeen) {
-        l.right = Scale(kEnvColor, voice.envLevel());
-    } else {
-        l.right = kOff;
+    } else if (!muted) {
+        l.left  = list == LIST_WILD ? kWildColor : kPitchedColor;
+        l.right = kSlotColors[slot[list] % kListSize];
     }
     return l;
 }
@@ -265,7 +260,6 @@ Leds block(const Panel& p, float* outL, float* outR, int n) {
 
     GovernLoad(Cycles() - t0, n);
 
-    charShowLeft = charShowLeft > (uint32_t)n ? charShowLeft - (uint32_t)n : 0u;
     return Lights(p);
 }
 

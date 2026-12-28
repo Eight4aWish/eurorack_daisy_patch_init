@@ -6,8 +6,9 @@
 //
 // It checks what the panel does, not how it sounds: the drone before the first
 // gate, the envelope after it, mute and unmute, the banks wrapping, CHAR, TUNE and
-// the envelope menu by the LEDs they light, and every model kept finite across its
-// knobs and the V/OCT range.
+// the envelope menu by the LEDs they light (the left LED the bank, the right the
+// model, the left dark in an edit mode, both dark when muted), and every model kept
+// finite across its knobs and the V/OCT range.
 
 #include "engine.h"
 
@@ -63,7 +64,7 @@ Run Play(Panel& p, float ms) {
 }
 
 constexpr Rgb kOrange = {0xFF, 0x60, 0x00}, kYellow = {0xFF, 0xFF, 0x40}, kTeal = {0x00, 0xFF, 0xC0};
-constexpr Rgb kRed = {0xFF, 0x00, 0x00}, kGreen = {0x00, 0xFF, 0x00};
+constexpr Rgb kRed = {0xFF, 0x00, 0x00}, kGreen = {0x00, 0xFF, 0x00}, kWhite = {0xFF, 0xFF, 0xFF};
 
 }  // namespace
 
@@ -71,11 +72,17 @@ int main() {
     init(kSr, 480.0e6f);
     Panel p = Base();
 
+    // Power-on with the left switch in the middle: CHAR's edit mode.
+    Run r = Play(p, 50.0f);
+    Check(Off(r.leds.left) && !Off(r.leds.right) && r.leds.right.b > r.leds.right.r,
+          "left switch middle: CHAR, left LED dark, right LED blue");
+
     // Drone until the first gate.
-    Run r = Play(p, 1000.0f);
+    p.swl = 2;
+    r = Play(p, 1000.0f);
     Check(r.finite && r.rms > 0.01f, "no gate yet: the voice drones");
-    Check(Same(r.leds.left, kOrange), "left LED: Rossler's orange, the first pitched model");
-    Check(Off(r.leds.right), "right LED: dark while droning");
+    Check(Same(r.leds.left, kWhite), "left LED: the bank, white for the pitched twelve");
+    Check(Same(r.leds.right, kOrange), "right LED: the model, Rossler's orange");
 
     // The first gate hands the VCA to the envelope; after it, silence.
     p.gate = true;
@@ -90,38 +97,44 @@ int main() {
     p.press = true;
     Play(p, 50.0f);
     r = Play(p, 200.0f);
-    Check(r.rms < 1.0e-4f && Same(r.leds.right, kRed), "a press mutes, and the right LED goes red");
+    Check(r.rms < 1.0e-4f && Off(r.leds.left) && Off(r.leds.right), "a press mutes, and both LEDs go dark");
     p.press = true;
     Play(p, 50.0f);
     r = Play(p, 500.0f);
-    Check(r.rms > 0.01f && !Same(r.leds.right, kRed), "a second press unmutes: drone again, no gate needed");
+    Check(r.rms > 0.01f && Same(r.leds.left, kWhite) && Same(r.leds.right, kOrange),
+          "a second press unmutes: drone again, no gate needed, both LEDs back");
 
     // The banks: one model a click, wrapping; a flip jumps to the bank's last model.
     p.swl = 2; p.detents = 13;
     r = Play(p, 100.0f);
-    Check(Same(r.leds.left, kYellow), "pitched, 13 clicks on from slot 0: slot 1, Van der Pol's yellow");
+    Check(Same(r.leds.right, kYellow), "pitched, 13 clicks on from slot 0: slot 1, Van der Pol's yellow");
     p.swl = 0;
     r = Play(p, 100.0f);
-    Check(Same(r.leds.left, kOrange), "flip down: the wild bank, at its slot 0, Genesio-Tesi's orange");
+    Check(Same(r.leds.left, kRed) && Same(r.leds.right, kOrange),
+          "flip down: the wild bank in red, at its slot 0, Genesio-Tesi's orange");
     p.detents = -1;
     r = Play(p, 100.0f);
-    Check(Same(r.leds.left, kTeal), "one click back from slot 0: slot 11, Hindmarsh-Rose's teal");
+    Check(Same(r.leds.right, kTeal), "one click back from slot 0: slot 11, Hindmarsh-Rose's teal");
     p.swl = 2;
     r = Play(p, 100.0f);
-    Check(Same(r.leds.left, kYellow), "flip up: back to the pitched bank where it was left");
+    Check(Same(r.leds.left, kWhite) && Same(r.leds.right, kYellow),
+          "flip up: back to the pitched bank where it was left");
 
-    // CHAR, with the left switch in the middle: the right LED shows it for a second.
-    p.swl = 1; p.detents = 3;
+    // CHAR, with the left switch in the middle: left LED dark, the right brighter as CHAR goes up.
+    p.swl = 1;
+    r = Play(p, 50.0f);
+    const int before = r.leds.right.b;
+    p.detents = 10;
     r = Play(p, 100.0f);
-    Check(!Off(r.leds.right) && r.leds.right.b > r.leds.right.r, "CHAR turned: the right LED shows it, blue");
-    r = Play(p, 1100.0f);
-    Check(Off(r.leds.right), "a second later: dark again (droning)");
-    Check(Same(r.leds.left, kYellow), "CHAR left the model alone");
+    Check(Off(r.leds.left) && r.leds.right.b > before, "CHAR up ten clicks: the right LED brighter");
+    p.swl = 2;
+    r = Play(p, 100.0f);
+    Check(Same(r.leds.right, kYellow), "CHAR left the model alone");
 
     // TUNE, right switch up.
     p.swr = 2;
     r = Play(p, 50.0f);
-    Check(Same(r.leds.right, kGreen), "TUNE at C3: green");
+    Check(Same(r.leds.right, kGreen) && Off(r.leds.left), "TUNE at C3: green, left LED dark");
     p.detents = 10;
     r = Play(p, 50.0f);
     Check(!Same(r.leds.right, kGreen) && r.leds.right.r > 0, "TUNE ten clicks up: amber");
@@ -137,7 +150,7 @@ int main() {
     // The envelope menu, right switch down: AD, a press, SR.
     p.swr = 0;
     r = Play(p, 50.0f);
-    Check(r.leds.right.r > 0 && r.leds.right.b == 0, "envelope menu: AD, yellow");
+    Check(r.leds.right.r > 0 && r.leds.right.b == 0 && Off(r.leds.left), "envelope menu: AD, yellow, left LED dark");
     p.press = true;
     r = Play(p, 50.0f);
     Check(r.leds.right.b > 0 && r.leds.right.r == 0, "a press: SR, blue");

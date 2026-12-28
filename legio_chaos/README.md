@@ -5,6 +5,8 @@ Hermetic Modular Alchemy Lab). This folder puts it on Noise Engineering's **Legi
 Seed2 DFM platform. It uses the same twenty-four models and the same `common/chaos_core` DSP, unchanged.
 
 **Released v1.0.0, 2026-12-27** (tag `secret_legio-v1.0.0`): `secret_legio-v1.0.0.bin` with its NOTICES.
+This folder on `main` has the LEDs that v1.1.0 will carry: the left LED shows the bank and the right one the
+model. v1.0.0 shows the model on the left and the edit menu on the right.
 It compiles to 110,692 bytes of the 131,072 allowed, and its panel logic passes `make test-host`. Guide:
 https://eight4awish.com/modules/secret-legio/
 
@@ -19,8 +21,9 @@ https://eight4awish.com/modules/secret-legio/
 | Left switch | **Up:** the twelve pitched models. **Down:** the twelve wild ones. A flip to either end returns to the model that bank was left on, and the encoder steps through it, one model a click, wrapping. **Middle:** the encoder sets **CHAR**, and the bank chosen last keeps playing. |
 | Right switch | **Middle:** the encoder does what the left switch says. **Up:** the encoder is **TUNE**, a whole tone either side of C3 in 1.5-cent clicks; a press goes back to C3. **Down:** the envelope, **AD** then **SR**; a press moves from one to the other. When both switches are off the middle, the right switch wins. |
 | Encoder press | With the right switch in the middle: **mute**. |
-| Left LED | The model, in the Alchemy Lab's twelve slot colours, the same on both banks |
-| Right LED | TUNE in amber, turning green exactly at C3. AD in yellow, SR in blue, each brighter as it goes up. CHAR in blue for a second after a turn. Red while muted. Otherwise, the envelope while gated. |
+| Left LED | The bank: **white** for the twelve pitched models, **red** for the twelve wild ones. Dark in an edit mode: TUNE, the envelope, or CHAR. |
+| Right LED | The model in the bank, in the Alchemy Lab's twelve slot colours, the same on both banks. In an edit mode, the setting: TUNE in amber, turning green exactly at C3; AD in yellow and SR in blue, each brighter as it goes up; CHAR in blue, brighter as it goes up. |
+| Muted | Both LEDs dark. An edit mode still shows its setting. |
 
 AD and SR are the Alchemy Lab's two envelope macros. AD sets the attack (0.5 ms to 1 s) and the decay
 (2 ms to 2 s) together. SR sets the sustain and the release (2 ms to 4 s) together.
